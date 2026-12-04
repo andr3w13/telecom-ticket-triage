@@ -1,0 +1,7 @@
+# Инференс intent + sub-intent в пайплайне (triage.classification.predictor.ClassificationModule).
+# Пути к обученным моделям (скачать с Google Drive / HF Hub в models/).
+# Если transformer не скачан, можно указать baseline: models/intent_baseline, models/sub_intent_baseline.
+intent_model_dir: models/intent_transformer
+sub_intent_model_dir: models/sub_intent_transformer
+hierarchical: true   # sub-intent выбирается только среди подклассов предсказанного intent
+device: cpu

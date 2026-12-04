@@ -1,0 +1,27 @@
+# Transformer для intent (обучение только в Colab на GPU).
+# roberta-base: стабилен в fp16 на T4, быстрее DeBERTa-v3 на CPU (важно для p95 < 300 ms в демо).
+# Сравнение с microsoft/deberta-v3-base — абляция в ноутбуке (переопределение model_name).
+task: intent
+label_field: intent
+label_prefix_field: null
+model_type: transformer
+model_name: roberta-base
+use_context: true          # реплика + до 3 предыдущих реплик (обрезка контекста слева)
+max_context_turns: 3
+max_length: 256
+epochs: 6
+lr: 2.0e-5
+batch_size: 16
+weight_decay: 0.01
+warmup_ratio: 0.1
+early_stopping_patience: 2
+class_weighting: balanced  # balanced | sqrt | none
+max_class_weight: 10.0
+fp16: true
+keep_checkpoints: false
+seed: 42
+data_dir: data/processed
+output_dir: models/intent_transformer
+metrics_path: reports/metrics/intent_transformer.json
+figures_dir: reports/figures
+errors_dir: reports/errors

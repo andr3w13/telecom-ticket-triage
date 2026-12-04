@@ -1,0 +1,22 @@
+# Baseline для intent: TF-IDF (word 1-2 + char_wb 2-5) + LogisticRegression, class_weight=balanced.
+# C выбирается по macro-F1 на val (test не используется для подбора).
+task: intent
+label_field: intent
+label_prefix_field: null
+model_type: tfidf_logreg
+model_name: tfidf_logreg
+use_context: false        # baseline: только реплика клиента (абляция с контекстом — в ноутбуке)
+max_context_turns: 3
+C_grid: [0.5, 1.0, 2.0, 5.0, 10.0]
+tfidf:
+  word_ngram_range: [1, 2]
+  char_ngram_range: [2, 5]
+  min_df: 1
+  word_max_features: 50000
+  char_max_features: 100000
+seed: 42
+data_dir: data/processed
+output_dir: models/intent_baseline
+metrics_path: reports/metrics/intent_baseline.json
+figures_dir: reports/figures
+errors_dir: reports/errors
