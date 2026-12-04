@@ -1,0 +1,183 @@
+# Intent: billing (taxonomy v1). KB-030 (fraudulent charges) is security_fraud/account_compromised.
+
+- kb_id: KB-027
+  title: Unrecognized charge on the bill
+  intent: billing
+  sub_intents: [unexpected_charge]
+  basis: corpus
+  symptoms:
+    - There is a charge on my bill I don't recognize
+    - My bill is higher than usual and I don't know why
+    - I was charged for something I didn't use
+    - What is this extra charge for?
+  steps:
+    - Open the itemized bill in the agent console (or ask the customer to open Union Mobile app > Billing > View bill details) and find the charge with the customer.
+    - Check the common causes - data overage (KB-028), roaming (KB-059), a new add-on or subscription (KB-029), a one-time fee, or prorated charges after a plan change (KB-032).
+    - Explain what the charge is and when it was added. Most charges show the date and the line they belong to.
+    - If the charge is valid, explain how to avoid it next time (usage alerts, removing an add-on).
+    - If the charge is a Union Mobile error, remove it or apply a credit (KB-034).
+    - Charges can be disputed within 60 days of the bill date.
+  preconditions: Postpaid account with an issued bill.
+  escalation: Send to Billing L2 if the charge cannot be explained from the itemized bill, is older than 60 days, or is larger than one month of plan charges. If the customer did not authorize the charge at all, use KB-030.
+
+- kb_id: KB-028
+  title: Data overage charge on the bill
+  intent: billing
+  sub_intents: [unexpected_charge]
+  basis: corpus
+  symptoms:
+    - I was charged extra for going over my data limit
+    - Overage fee on my bill
+    - I'm sure I didn't use that much data but I was charged for it
+  steps:
+    - Check the usage records for the billing cycle and show the customer when the allowance was exceeded.
+    - Explain how overage is charged on their plan (pay-per-use data or automatic data top-ups).
+    - If this is the first overage on the account in 12 months, a one-time courtesy credit can be offered according to the credit limits in the agent console.
+    - Set up usage alerts so it does not happen again (KB-019).
+    - Suggest a plan with more data or a plan that slows data instead of charging overage (KB-046).
+  preconditions: The bill shows an overage or extra data charge.
+  escalation: Send to Billing L2 if the customer disputes the usage records themselves or asks for a credit above the agent limit.
+
+- kb_id: KB-029
+  title: Charged for a feature or subscription you did not order
+  intent: billing
+  sub_intents: [unexpected_charge, refund]
+  basis: corpus
+  symptoms:
+    - I'm being charged for a feature I never activated
+    - There is a subscription on my bill I didn't sign up for
+    - Charged for call waiting or another add-on I don't use
+    - Premium text or content charge on my bill
+  steps:
+    - Find the feature or subscription in the account and check when and how it was added (app, store, agent, third-party purchase).
+    - If the customer does not want it, remove the feature now so future bills are not charged.
+    - If it was added without the customer's request or by a Union Mobile error, refund the charges as an account credit (KB-034).
+    - For third-party content charged to the phone bill, turn on Content purchase block in the account features.
+    - Confirm the next bill amount without the feature.
+  preconditions: The feature is visible on the bill or the account.
+  escalation: Send to Billing L2 when the refund covers more than 3 months or the third-party provider must be contacted.
+
+- kb_id: KB-030
+  title: Suspicious or fraudulent charges on the account
+  intent: security_fraud
+  sub_intents: [account_compromised]
+  basis: corpus
+  symptoms:
+    - I think there is fraudulent activity on my account
+    - Charges for a line or phone I never ordered
+    - Someone made purchases on my account
+  steps:
+    - Verify the customer's identity fully before discussing account details.
+    - List the suspicious items - new lines, device orders, purchases, plan changes - with dates.
+    - Change the account PIN and app password with the customer (KB-073, KB-074).
+    - Turn on port-out protection and an account note "possible fraud".
+    - If a SIM change was made without the customer, follow KB-102.
+    - Do not remove disputed charges yourself; open a fraud case.
+  preconditions: The customer did not authorize the charges or changes.
+  escalation: Always open a case for the Fraud team (priority high). Tell the customer the Fraud team contacts them within 2 business days and charges under investigation are not collected until the case is closed.
+
+- kb_id: KB-031
+  title: How to read your Union Mobile bill
+  intent: billing
+  sub_intents: [bill_explanation]
+  basis: general
+  symptoms:
+    - Can you explain my bill?
+    - I don't understand the sections on my bill
+    - What is the difference between monthly charges and usage charges?
+  steps:
+    - Open the bill with the customer (Union Mobile app > Billing > View bill details).
+    - Account summary - previous balance, payments received, new charges and the total due date.
+    - Monthly charges - plan price and add-ons, charged one month in advance.
+    - Usage charges - extra data, international calls or roaming, charged for the past month.
+    - One-time charges and credits - fees, device payments, refunds and courtesy credits.
+    - Taxes and surcharges are listed at the end (KB-033).
+    - Offer paperless billing and bill alerts in the app.
+  preconditions: Postpaid customer with at least one issued bill.
+  escalation: No escalation for explanations. If an item is wrong, use KB-027.
+
+- kb_id: KB-032
+  title: First bill or bill after a plan change is higher (prorated charges)
+  intent: billing
+  sub_intents: [bill_explanation]
+  basis: corpus
+  symptoms:
+    - My first bill is much higher than the plan price
+    - Bill went up after I changed my plan
+    - What are partial month charges?
+  steps:
+    - Explain that plans are billed one month in advance. The first bill includes a partial (prorated) charge for the days from activation to the start of the billing cycle plus the next full month.
+    - After a plan change in the middle of the cycle, the bill shows a credit for unused days of the old plan and a charge for the remaining days of the new plan.
+    - Show these lines on the bill as "Partial month" or "Prorated" items.
+    - Confirm that the following bill returns to the normal monthly price.
+  preconditions: The customer activated service or changed the plan during a billing cycle.
+  escalation: Send to Billing L2 only if the prorated amounts do not match the activation or change dates.
+
+- kb_id: KB-033
+  title: Taxes, surcharges and fees on the bill
+  intent: billing
+  sub_intents: [bill_explanation]
+  basis: general
+  symptoms:
+    - Why do I pay more than the advertised plan price?
+    - What are these taxes and fees?
+    - Regulatory fee on my bill
+  steps:
+    - Explain that government taxes and regulatory surcharges are added on top of the plan price and are listed in the Taxes and Surcharges section.
+    - Their amounts depend on the service address and can change when local rates change.
+    - Check that the service address on the account is correct, because the wrong address can lead to the wrong tax rate (KB-070).
+    - One-time fees (activation fee, late fee, SIM replacement) are listed separately with their name.
+  preconditions: Postpaid bill.
+  escalation: Send to Billing L2 if the customer claims tax exemption or the service address was wrong for more than one bill.
+
+- kb_id: KB-034
+  title: Request a refund or account credit
+  intent: billing
+  sub_intents: [refund]
+  basis: corpus
+  symptoms:
+    - I want a refund for a charge
+    - Can I get my money back?
+    - I was told I would get a credit but didn't receive it
+  steps:
+    - Confirm the charge and the reason for the refund (billing error, feature not ordered, service problem).
+    - For approved refunds, apply an account credit. Credits appear on the account within 24 hours and are used for the next bill.
+    - If the customer asks for money back to the card instead, a card refund is possible only when the account has a credit balance; it takes 5-10 business days.
+    - Tell the customer the amount and the date they will see it, and add a note with the reason.
+    - If a promised credit is missing, check the account notes and apply it if it was approved.
+  preconditions: The charge was paid or is on the current bill.
+  escalation: Send to Billing L2 for refunds above the agent credit limit in the console, refunds for bills older than 60 days, or when the customer asks for a cheque.
+
+- kb_id: KB-035
+  title: Charged twice for the same bill or payment
+  intent: billing
+  sub_intents: [refund]
+  basis: general
+  symptoms:
+    - My card was charged twice
+    - I paid my bill and the payment went through two times
+    - Duplicate payment on my bank statement
+  steps:
+    - Check the payment history in the agent console for two payments with the same amount and date.
+    - If only one payment is on the account, the second one is probably a pending bank authorization; it usually disappears within 3-5 business days.
+    - If both payments were received, the extra amount stays as a credit balance for the next bill, or can be refunded to the card (5-10 business days).
+    - Turn off AutoPay temporarily if a manual payment and AutoPay ran on the same day (KB-042).
+  preconditions: The customer sees two charges from Union Mobile.
+  escalation: Send to Payments L2 if the duplicate payment is not visible in the console but appears as settled on the bank statement after 5 business days.
+
+- kb_id: KB-036
+  title: Refund of the remaining balance after cancelling service
+  intent: billing
+  sub_intents: [refund]
+  basis: corpus
+  symptoms:
+    - I cancelled and want a refund for the rest of the month
+    - Will I get money back for unused service?
+    - Prorated refund after cancellation
+  steps:
+    - Check the cancellation date and the last bill.
+    - Monthly service is refunded for the unused days of the current cycle (prorated), minus any fees or device balances that are still due.
+    - The final bill shows the prorated credit. If the result is a credit balance, it is refunded to the last payment method within 5-10 business days.
+    - Remind the customer that device installment balances are not refunded and become due (see KB-078).
+  preconditions: Service was cancelled or ported out (KB-078, KB-097).
+  escalation: Send to Billing L2 if the final bill shows a credit but no refund was received after 10 business days.

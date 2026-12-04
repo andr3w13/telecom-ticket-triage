@@ -1,0 +1,217 @@
+{
+  "task": "retrieval",
+  "model": "bm25_intent",
+  "config": {
+    "kb_path": "kb/kb.jsonl",
+    "kb_source_dir": "kb/source",
+    "coverage_path": "kb/COVERAGE.md",
+    "taxonomy_path": "configs/taxonomy.yaml",
+    "kb_taxonomy_version": 1,
+    "top_k": 5,
+    "method": "bm25",
+    "fallback_to_bm25": true,
+    "index_fields": {
+      "title": 1,
+      "symptoms": 1
+    },
+    "query": {
+      "use_context": true,
+      "context_speakers": [
+        "client"
+      ],
+      "max_context_turns": 3,
+      "short_message_words": 8
+    },
+    "bm25": {
+      "k1": 1.2,
+      "b": 0.75,
+      "stem": true,
+      "score_norm_k": 12.0
+    },
+    "dense": {
+      "model": "BAAI/bge-base-en-v1.5",
+      "query_instruction": "Represent this sentence for searching relevant passages: ",
+      "passage_prefix": "",
+      "batch_size": 32,
+      "device": null,
+      "max_seq_length": 512,
+      "index_fields": null,
+      "cache_dir": "data/cache/retrieval"
+    },
+    "hybrid": {
+      "rrf_k": 60,
+      "weights": {
+        "bm25": 1.0,
+        "dense": 1.0
+      }
+    },
+    "rerank": {
+      "enabled": false,
+      "model": "BAAI/bge-reranker-base",
+      "top_n": 20,
+      "batch_size": 32,
+      "max_length": 512,
+      "index_fields": {
+        "title": 1,
+        "symptoms": 1,
+        "steps": 1
+      }
+    },
+    "use_intent_filter": true,
+    "intent_filter": {
+      "mode": "boost",
+      "boost": 0.3,
+      "min_candidates": 1,
+      "skip_intents": [
+        "other"
+      ]
+    },
+    "refusal_score_threshold": null
+  },
+  "seed": 42,
+  "git_commit": "19cef77a2db763a0076dd74a275faf7c22a03c6a",
+  "split": "dev",
+  "metrics": {
+    "n": 371,
+    "recall@1": 0.8409703504043127,
+    "recall@3": 0.967654986522911,
+    "recall@5": 0.9757412398921833,
+    "recall@10": 0.9946091644204852,
+    "strict_recall@1": 0.7066486972147349,
+    "strict_recall@3": 0.8939802336028752,
+    "strict_recall@5": 0.9290206648697216,
+    "strict_recall@10": 0.967654986522911,
+    "mrr@10": 0.9010514268600524,
+    "n_unanswerable": 26,
+    "by_source": {
+      "corpus": {
+        "n": 246,
+        "recall@1": 0.8252,
+        "recall@5": 0.9837,
+        "mrr@10": 0.8931
+      },
+      "paraphrase": {
+        "n": 120,
+        "recall@1": 0.875,
+        "recall@5": 0.9583,
+        "mrr@10": 0.9174
+      },
+      "paraphrase_context": {
+        "n": 5,
+        "recall@1": 0.8,
+        "recall@5": 1.0,
+        "mrr@10": 0.9
+      }
+    },
+    "by_intent": {
+      "account": {
+        "n": 23,
+        "recall@1": 0.8696,
+        "recall@5": 1.0,
+        "mrr@10": 0.9348
+      },
+      "billing": {
+        "n": 21,
+        "recall@1": 0.619,
+        "recall@5": 1.0,
+        "mrr@10": 0.7778
+      },
+      "call_quality": {
+        "n": 17,
+        "recall@1": 0.8824,
+        "recall@5": 0.9412,
+        "mrr@10": 0.9183
+      },
+      "device_support": {
+        "n": 40,
+        "recall@1": 0.95,
+        "recall@5": 0.975,
+        "mrr@10": 0.9661
+      },
+      "digital_services": {
+        "n": 45,
+        "recall@1": 0.9556,
+        "recall@5": 1.0,
+        "mrr@10": 0.9674
+      },
+      "equipment": {
+        "n": 52,
+        "recall@1": 0.8654,
+        "recall@5": 1.0,
+        "mrr@10": 0.9231
+      },
+      "lost_stolen": {
+        "n": 12,
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 1.0
+      },
+      "messaging": {
+        "n": 9,
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 1.0
+      },
+      "mobile_data": {
+        "n": 24,
+        "recall@1": 0.7917,
+        "recall@5": 0.9583,
+        "mrr@10": 0.875
+      },
+      "network_coverage": {
+        "n": 21,
+        "recall@1": 0.619,
+        "recall@5": 1.0,
+        "mrr@10": 0.7817
+      },
+      "payment": {
+        "n": 15,
+        "recall@1": 0.8,
+        "recall@5": 0.9333,
+        "mrr@10": 0.8444
+      },
+      "plan_change": {
+        "n": 26,
+        "recall@1": 0.8077,
+        "recall@5": 0.9615,
+        "mrr@10": 0.8766
+      },
+      "roaming": {
+        "n": 26,
+        "recall@1": 0.7308,
+        "recall@5": 0.9231,
+        "mrr@10": 0.8083
+      },
+      "security_fraud": {
+        "n": 22,
+        "recall@1": 0.8182,
+        "recall@5": 0.9091,
+        "mrr@10": 0.8763
+      },
+      "sim_esim": {
+        "n": 18,
+        "recall@1": 0.8333,
+        "recall@5": 1.0,
+        "mrr@10": 0.9167
+      }
+    },
+    "refusal": {
+      "n_answerable": 371,
+      "n_unanswerable": 26,
+      "mean_best_score_answerable": 0.51413789103448,
+      "mean_best_score_unanswerable": 0.3810308014097544,
+      "auroc": 0.7812046444121916,
+      "suggested_threshold": 0.4128,
+      "balanced_accuracy": 0.7555,
+      "answerable_kept": 0.8571,
+      "unanswerable_refused": 0.6538
+    },
+    "latency": {
+      "p50_ms": 0.6986000007600524,
+      "p95_ms": 0.9877799999230773,
+      "mean_ms": 0.7213297229498755
+    },
+    "latency_note": "end-to-end search per query on the eval machine; model caches may make repeated runs faster",
+    "intent_source": "gold"
+  }
+}

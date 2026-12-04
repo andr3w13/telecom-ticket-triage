@@ -1,0 +1,110 @@
+# Intent: roaming.
+
+- kb_id: KB-055
+  title: Turn on international roaming before you travel
+  intent: roaming
+  sub_intents: [activate_roaming]
+  basis: corpus
+  symptoms:
+    - I'm travelling abroad next week, will my phone work?
+    - How do I activate roaming?
+    - Set up my phone for an international trip
+    - Enable international roaming on my account
+  steps:
+    - Check that roaming is enabled on the line in the console or Union Mobile app > Plan > Roaming. Turn it on if it is off.
+    - Check that the phone works on networks in the destination country (the app shows supported countries and partner networks).
+    - Suggest a travel pass or check the per-country rates before the trip (KB-056).
+    - On the phone, turn on Data Roaming only when needed. iPhone - Settings > Cellular > Cellular Data Options > Data Roaming. Android - Settings > Connections > Mobile networks > Data roaming.
+    - Add a travel note on the account with travel dates so that unusual usage abroad is not blocked as fraud.
+    - Recommend setting usage alerts before leaving (KB-019).
+  preconditions: Postpaid line in good standing, or prepaid line with roaming balance.
+  escalation: Send to Roaming L2 if roaming cannot be enabled on the account (for example, account too new or credit limit).
+
+- kb_id: KB-056
+  title: Travel passes and roaming rates by country
+  intent: roaming
+  sub_intents: [activate_roaming, roaming_charges]
+  basis: corpus
+  symptoms:
+    - How much does it cost to use my phone abroad?
+    - Do you have a daily travel pass?
+    - What are the roaming rates for my destination?
+  steps:
+    - Open Union Mobile app > Roaming > Rates and choose the destination country to see per-minute, per-text and per-MB prices.
+    - Offer a travel pass for the country - a daily pass charged only on the days the phone is used abroad, or a pass for the whole trip with fixed data.
+    - Add the pass in the app (Roaming > Travel passes) or in the console before departure.
+    - Explain that usage outside the pass is charged at pay-per-use rates.
+  preconditions: Roaming is enabled on the line (KB-055).
+  escalation: No escalation needed.
+
+- kb_id: KB-057
+  title: Phone has no service abroad
+  intent: roaming
+  sub_intents: [roaming_not_working]
+  basis: corpus
+  symptoms:
+    - My phone doesn't work since I landed abroad
+    - No service while travelling
+    - I can't make calls in another country
+  steps:
+    - Confirm that roaming is enabled on the line (KB-055).
+    - Restart the phone after arrival so it searches for local partner networks.
+    - Set network selection to automatic, or select a partner network manually (Settings > Mobile networks > Network operators).
+    - Check that the phone supports the frequencies used in the destination country.
+    - If calls work but data does not, use KB-058.
+    - Suggest Wi-Fi Calling over hotel Wi-Fi as a workaround (KB-090).
+  preconditions: The customer is outside the home country.
+  escalation: Send to Roaming L2 if roaming is enabled and the phone does not connect to any partner network after a restart. Record the country, city and the networks the phone sees.
+
+- kb_id: KB-058
+  title: Mobile data not working abroad
+  intent: roaming
+  sub_intents: [roaming_not_working]
+  basis: corpus
+  symptoms:
+    - Calls work abroad but data doesn't
+    - No internet while roaming
+    - Data roaming is on but nothing loads
+  steps:
+    - Check that Data Roaming is on in the phone settings (KB-055).
+    - Check that the travel pass is active or that the roaming data limit has not been reached in the app.
+    - Check the APN settings (KB-018); some phones need the APN reselected after connecting to a partner network.
+    - Turn Airplane mode on and off, then select another partner network.
+  preconditions: The customer is abroad and voice service works.
+  escalation: Send to Roaming L2 if data fails on all partner networks with Data Roaming on and an active pass.
+
+- kb_id: KB-059
+  title: Unexpected roaming charges on the bill
+  intent: roaming
+  sub_intents: [roaming_charges]
+  basis: corpus
+  symptoms:
+    - I got a huge bill after my trip
+    - Roaming charges I didn't expect
+    - I was charged for roaming even though I used Wi-Fi
+  steps:
+    - Open the roaming usage on the bill (country, date, type of usage).
+    - Check whether a travel pass was active and whether the usage happened outside it.
+    - Explain that apps can use data in the background when Data Roaming is on, even if the customer mostly used Wi-Fi.
+    - If usage happened while the phone was on a ship or plane network, explain that these are charged at special rates.
+    - For a first roaming bill shock, a one-time courtesy credit may be offered according to console limits.
+  preconditions: The bill contains roaming charges.
+  escalation: Send to Billing L2 for disputes above the courtesy credit limit or if the customer says they were not abroad on those dates (possible fraud - KB-030).
+
+- kb_id: KB-060
+  title: Avoid high roaming charges
+  intent: roaming
+  sub_intents: [roaming_charges]
+  basis: corpus
+  symptoms:
+    - How can I use my phone abroad without big charges?
+    - Can I use a local SIM card when I travel?
+    - Tips to save money on roaming
+  steps:
+    - Buy a travel pass before the trip (KB-056).
+    - Turn off Data Roaming when it is not needed and use Wi-Fi.
+    - Download maps and music before the trip.
+    - Use Wi-Fi Calling for calls home where it is supported (KB-090).
+    - A local SIM card from the destination country works only if the phone is unlocked (KB-093). Keep the Union Mobile SIM safe to use it again at home.
+  preconditions: The customer plans to travel.
+  escalation: No escalation needed.

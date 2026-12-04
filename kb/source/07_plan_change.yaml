@@ -1,0 +1,163 @@
+# Intent: plan_change (taxonomy v1). KB-047 (device upgrade eligibility) is equipment/purchase_upgrade.
+
+- kb_id: KB-046
+  title: Upgrade to a bigger plan
+  intent: plan_change
+  sub_intents: [upgrade]
+  basis: corpus
+  symptoms:
+    - I want a plan with more data
+    - Upgrade my plan to unlimited
+    - My current plan is not enough for me
+  steps:
+    - Review the customer's usage for the last 3 months to recommend the right plan.
+    - Compare the current plan and the options in Union Mobile app > Plan > Change plan, including price, data, hotspot and roaming features.
+    - An upgrade can start today (prorated on the next bill, KB-032) or at the start of the next billing cycle - let the customer choose.
+    - Confirm the new monthly price including discounts and the date the change takes effect.
+    - Send the plan change confirmation by text or email.
+  preconditions: Active postpaid line. Prepaid customers change plans in Prepaid > Change plan.
+  escalation: Send to Sales L2 for business accounts or plans not shown in the app.
+
+- kb_id: KB-047
+  title: Phone upgrade eligibility
+  intent: equipment
+  sub_intents: [purchase_upgrade]
+  basis: corpus
+  symptoms:
+    - Am I eligible for a new phone?
+    - I want to upgrade my phone to a newer model
+    - When can I get a device upgrade?
+    - Do I have to pay off my current phone before upgrading?
+  steps:
+    - Check upgrade eligibility in the console or Union Mobile app > Devices > Upgrade. It depends on the remaining device balance and the account standing.
+    - If the device is not paid off, explain the remaining balance and the option to pay it off to upgrade now.
+    - Help the customer choose and order the new phone, with device financing if needed (KB-106).
+    - Offer a trade-in of the old phone to lower the price (KB-111).
+    - If the customer has a device protection plan, it can be moved to the new phone (KB-110).
+  preconditions: Postpaid account in good standing.
+  escalation: Send to Sales L2 if the eligibility shown in the app and in the console do not match.
+
+- kb_id: KB-048
+  title: Downgrade to a cheaper plan
+  intent: plan_change
+  sub_intents: [downgrade]
+  basis: corpus
+  symptoms:
+    - I want a cheaper plan
+    - I'm using less data than I thought and want to pay less
+    - Switch to a smaller plan
+  steps:
+    - Review the last 3 months of usage and suggest a plan that still fits it.
+    - Explain what the customer loses with the cheaper plan (for example hotspot data, 5G, roaming features, multi-line discounts).
+    - Downgrades take effect at the start of the next billing cycle so the customer keeps the current plan until then.
+    - Check whether the current plan has a promotion or device discount that ends if the plan is changed.
+    - Make the change in the app (Plan > Change plan) or the console and confirm the new price.
+  preconditions: Active line, no contract that requires a minimum plan.
+  escalation: Send to Retention L2 if the customer is considering cancelling instead of downgrading.
+
+- kb_id: KB-049
+  title: Add or remove an add-on
+  intent: plan_change
+  sub_intents: [add_on]
+  basis: corpus
+  symptoms:
+    - I want to add international calling to my plan
+    - Cancel the add-on I don't use
+    - How do I add an extra feature to my line?
+    - Remove the data boost plan from my account
+  steps:
+    - Open Union Mobile app > Plan > Add-ons to see what is available for the line.
+    - Recurring add-ons (international calling, extra hotspot data, roaming passes) are charged monthly until removed; one-time add-ons are charged once.
+    - Adding - select the add-on, check the price and start date, confirm.
+    - Removing - select the active add-on and choose Remove. It stays active until the end of the billing cycle and is not charged after that.
+    - Confirm the change by text and tell the customer how the next bill changes.
+  preconditions: Active line.
+  escalation: No escalation needed unless the add-on cannot be removed in the app or console.
+
+- kb_id: KB-050
+  title: Add a new line to a family plan
+  intent: plan_change
+  sub_intents: [add_on]
+  basis: corpus
+  symptoms:
+    - I want to add my daughter to my family plan
+    - Add a line to my account
+    - How much does an extra line cost?
+  steps:
+    - Only the account owner or an authorized user (KB-077) can add a line.
+    - Check how many lines the plan allows and the price per extra line in the console.
+    - Choose a new number, or bring an existing number from another carrier (KB-094).
+    - Order a SIM or eSIM for the new line and explain activation (KB-061, KB-067).
+    - Explain the first bill with prorated charges for the new line (KB-032).
+  preconditions: Postpaid family or multi-line plan in good standing.
+  escalation: Send to Sales L2 if the account has reached the maximum number of lines or needs a credit check.
+
+- kb_id: KB-051
+  title: Compare plans and check what your plan includes
+  intent: plan_change
+  sub_intents: [plan_info]
+  basis: corpus
+  symptoms:
+    - What does my plan include?
+    - How much data do I have on my plan?
+    - What plans do you offer?
+    - Does my plan include hotspot or roaming?
+  steps:
+    - Open the customer's plan in Union Mobile app > Plan > Plan details. It lists data allowance, hotspot data, 5G access, roaming and add-ons.
+    - For comparisons, show the current plan next to other plans in Plan > Change plan.
+    - Do not quote prices from memory; use the price shown in the app or console, which includes current discounts.
+    - If the customer wants to change, use KB-046 (upgrade) or KB-048 (downgrade).
+  preconditions: None.
+  escalation: No escalation needed.
+
+- kb_id: KB-052
+  title: Data-only plans for tablets, hotspots and smartwatches
+  intent: plan_change
+  sub_intents: [plan_info]
+  basis: corpus
+  symptoms:
+    - Do you have a data plan for my tablet?
+    - Can I add a smartwatch to my plan?
+    - I need a plan for a mobile hotspot device
+  steps:
+    - Data-only plans and connected-device plans are added as a separate line on the account.
+    - Check that the device is compatible (KB-087) and supports a SIM or eSIM.
+    - Smartwatches with cellular use a number-share add-on linked to the phone line; set it up from the watch app on the phone.
+    - Order a SIM or eSIM for the device and activate it (KB-061, KB-067).
+  preconditions: Account in good standing; compatible device.
+  escalation: Send to Sales L2 for business fleets of devices.
+
+- kb_id: KB-053
+  title: How data rollover works
+  intent: plan_change
+  sub_intents: [plan_info]
+  basis: corpus
+  symptoms:
+    - Does my unused data carry over to next month?
+    - How does the data rollover plan work?
+    - Can I use rollover data abroad or for hotspot?
+  steps:
+    - Check in Plan details whether the plan includes Data Rollover.
+    - Unused plan data from one month moves to the next month and is used first. Rollover data is kept for 1 billing cycle only.
+    - Data Boosts and promotional data do not roll over.
+    - Rollover data can be used for hotspot and roaming only if the plan includes hotspot or roaming.
+    - If the customer changes plans, rollover data is lost when the new plan has no rollover.
+  preconditions: Plan with Data Rollover.
+  escalation: No escalation needed.
+
+- kb_id: KB-054
+  title: "Discounts and promotions: check eligibility"
+  intent: plan_change
+  sub_intents: [plan_info]
+  basis: corpus
+  symptoms:
+    - Am I eligible for any discounts?
+    - Are there any promotions for existing customers?
+    - Can I get a cheaper price on my plan?
+  steps:
+    - Check the Offers section in the Union Mobile app or the console; it shows only offers the account is eligible for.
+    - Common conditions are AutoPay with paperless billing (KB-040), multiple lines, and plan type.
+    - Explain the conditions and how long the discount lasts before applying it.
+    - Do not promise offers that are not shown in the console.
+  preconditions: None.
+  escalation: Send to Retention L2 if the customer asks to match a competitor offer.

@@ -1,0 +1,115 @@
+{
+  "task": "retrieval",
+  "model": "bm25_intent_noise",
+  "config": {
+    "kb_path": "kb/kb.jsonl",
+    "kb_source_dir": "kb/source",
+    "coverage_path": "kb/COVERAGE.md",
+    "taxonomy_path": "configs/taxonomy.yaml",
+    "kb_taxonomy_version": 1,
+    "top_k": 5,
+    "method": "bm25",
+    "fallback_to_bm25": true,
+    "index_fields": {
+      "title": 1,
+      "symptoms": 1
+    },
+    "query": {
+      "use_context": true,
+      "context_speakers": [
+        "client"
+      ],
+      "max_context_turns": 3,
+      "short_message_words": 8
+    },
+    "bm25": {
+      "k1": 1.2,
+      "b": 0.75,
+      "stem": true,
+      "score_norm_k": 12.0
+    },
+    "dense": {
+      "model": "BAAI/bge-base-en-v1.5",
+      "query_instruction": "Represent this sentence for searching relevant passages: ",
+      "passage_prefix": "",
+      "batch_size": 32,
+      "device": null,
+      "max_seq_length": 512,
+      "index_fields": null,
+      "cache_dir": "data/cache/retrieval"
+    },
+    "hybrid": {
+      "rrf_k": 60,
+      "weights": {
+        "bm25": 1.0,
+        "dense": 1.0
+      }
+    },
+    "rerank": {
+      "enabled": false,
+      "model": "BAAI/bge-reranker-base",
+      "top_n": 20,
+      "batch_size": 32,
+      "max_length": 512,
+      "index_fields": {
+        "title": 1,
+        "symptoms": 1,
+        "steps": 1
+      }
+    },
+    "use_intent_filter": true,
+    "intent_filter": {
+      "mode": "boost",
+      "boost": 0.3,
+      "min_candidates": 1,
+      "skip_intents": [
+        "other"
+      ]
+    },
+    "refusal_score_threshold": null
+  },
+  "seed": 42,
+  "git_commit": "19cef77a2db763a0076dd74a275faf7c22a03c6a",
+  "split": "dev",
+  "metrics": {
+    "intent_noise_sweep": {
+      "0.0": {
+        "recall@1": 0.841,
+        "recall@3": 0.9677,
+        "recall@5": 0.9757,
+        "mrr@10": 0.9011
+      },
+      "0.1": {
+        "recall@1": 0.8302,
+        "recall@3": 0.9623,
+        "recall@5": 0.973,
+        "mrr@10": 0.8928
+      },
+      "0.2": {
+        "recall@1": 0.814,
+        "recall@3": 0.9569,
+        "recall@5": 0.973,
+        "mrr@10": 0.8839
+      },
+      "0.3": {
+        "recall@1": 0.814,
+        "recall@3": 0.9488,
+        "recall@5": 0.9677,
+        "mrr@10": 0.8808
+      },
+      "0.5": {
+        "recall@1": 0.7817,
+        "recall@3": 0.9461,
+        "recall@5": 0.9677,
+        "mrr@10": 0.8614
+      },
+      "no_intent_filter": {
+        "recall@1": 0.7601,
+        "recall@3": 0.9299,
+        "recall@5": 0.9596,
+        "mrr@10": 0.8476
+      }
+    }
+  },
+  "note": "gold intent replaced by a random wrong intent with probability p"
+}

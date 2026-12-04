@@ -1,0 +1,164 @@
+# Intent: payment.
+
+- kb_id: KB-037
+  title: Card payment declined or failed
+  intent: payment
+  sub_intents: [payment_failed]
+  basis: corpus
+  symptoms:
+    - My payment was declined
+    - I tried to pay my bill but it didn't go through
+    - Payment failed in the app
+    - Card was rejected when paying the bill
+  steps:
+    - Ask for the exact error message and the payment channel (app, website, agent).
+    - Check that the card number, expiry date and security code are correct and the card has not expired.
+    - Check that the billing address and ZIP code match the address the bank has for the card.
+    - Ask the customer to check with the bank for a hold or a limit on online payments.
+    - Try another payment method (another card or bank account) or pay with the agent.
+    - Once paid, check that the payment appears in the payment history.
+  preconditions: The customer is trying to make a one-time payment. For AutoPay failures, use KB-041.
+  escalation: Send to Payments L2 if the bank confirms the card is fine but Union Mobile keeps declining it, with the time of each attempt and the error message.
+
+- kb_id: KB-038
+  title: Payment made but not showing on the account
+  intent: payment
+  sub_intents: [payment_failed]
+  basis: general
+  symptoms:
+    - I paid but my balance still shows the amount due
+    - My payment is not on my account
+    - Money left my bank but the bill is not paid
+  steps:
+    - Ask for the payment date, amount, method and confirmation number.
+    - Card and app payments usually post within 1 hour; bank account payments take 1-3 business days.
+    - Search the payment history and pending payments in the agent console.
+    - If the payment was made to a wrong account number, collect the confirmation number and bank statement for a payment trace.
+    - Add a note so the account is not suspended while the payment is traced.
+  preconditions: The customer has proof of payment.
+  escalation: Send a payment trace to Payments L2 if the payment is not posted after 3 business days.
+
+- kb_id: KB-039
+  title: Overdue balance and service suspended for non-payment
+  intent: payment
+  sub_intents: [payment_failed]
+  basis: corpus
+  symptoms:
+    - My service was cut off because I didn't pay
+    - My bill is overdue and I can't pay it all now
+    - Late fee on my account
+    - Phone was suspended for an unpaid bill
+  steps:
+    - Check the overdue amount and the suspension date in the console.
+    - Take a payment for the overdue amount. Service is restored automatically within 2 hours after the overdue amount is paid.
+    - If the customer cannot pay in full, offer a payment arrangement - split the overdue amount into up to 2 payments within 30 days, if the account is eligible in the console.
+    - Explain any late fee shown on the bill and when it is charged.
+    - Suggest AutoPay to avoid future late payments (KB-040).
+  preconditions: The account has an overdue balance.
+  escalation: Send to Collections L2 if the account is not eligible for an arrangement, the balance is older than 60 days, or service is not restored 2 hours after payment.
+
+- kb_id: KB-040
+  title: Set up AutoPay
+  intent: payment
+  sub_intents: [autopay]
+  basis: corpus
+  symptoms:
+    - I want my bill paid automatically every month
+    - How do I set up automatic payments?
+    - What is the difference between AutoPay and paying each invoice?
+  steps:
+    - Explain that AutoPay charges the saved card or bank account automatically on the bill due date; with invoicing the customer pays each bill manually.
+    - In the Union Mobile app go to Billing > AutoPay > Turn on, then choose or add a payment method.
+    - Confirm the payment date shown on the screen and the email address for payment receipts.
+    - If the current bill is due within 3 days, ask the customer to pay it manually; AutoPay starts with the next bill.
+    - Check in the console whether the plan has an AutoPay discount and when it starts.
+  preconditions: Postpaid account with a valid card or bank account.
+  escalation: No escalation needed. If AutoPay cannot be turned on in the app, the agent can set it up in the console.
+
+- kb_id: KB-041
+  title: AutoPay payment failed
+  intent: payment
+  sub_intents: [autopay, payment_failed]
+  basis: corpus
+  symptoms:
+    - I got an alert that my automatic payment didn't go through
+    - I thought I had AutoPay but my bill was not paid
+    - AutoPay failed this month
+  steps:
+    - Check the AutoPay status and the reason for the failed payment in the console (expired card, insufficient funds, bank decline, AutoPay turned off).
+    - Confirm the email address for billing alerts and the billing address and payment method with the customer.
+    - Update the payment method if the card expired or changed (KB-045).
+    - Take a one-time payment for the current bill so the account does not become overdue.
+    - If the failure was caused by a Union Mobile system error, a one-time courtesy credit can be offered according to the console limits.
+  preconditions: AutoPay was set up on the account.
+  escalation: Send to Payments L2 if AutoPay fails two months in a row with a valid payment method.
+
+- kb_id: KB-042
+  title: Turn off AutoPay or change the AutoPay payment date
+  intent: payment
+  sub_intents: [autopay]
+  basis: general
+  symptoms:
+    - I want to stop automatic payments
+    - Can I change the day AutoPay takes the money?
+    - AutoPay charged me before I was ready
+  steps:
+    - Union Mobile app > Billing > AutoPay > Turn off. Changes made at least 3 days before the due date apply to the current bill.
+    - Explain that turning off AutoPay can remove an AutoPay discount from the next bill.
+    - To change the payment date, the billing cycle date must be changed in the console; this can be done once every 6 months and creates one prorated bill (KB-032).
+    - Remind the customer to pay manually by the due date.
+  preconditions: AutoPay is on.
+  escalation: No escalation needed.
+
+- kb_id: KB-043
+  title: Top up a prepaid account
+  intent: payment
+  sub_intents: [top_up]
+  basis: corpus
+  symptoms:
+    - How do I add money to my prepaid phone?
+    - I want to recharge my prepaid balance
+    - Buy a refill for my pay-as-you-go line
+  steps:
+    - Union Mobile app > Prepaid > Add money, then pay with a card.
+    - Voucher - scratch the card, then in the app choose Prepaid > Redeem voucher and enter the code.
+    - Agents can take a top-up payment by card in the console.
+    - Offer Auto top-up, which adds a chosen amount when the balance falls below a limit.
+    - Check that the new balance and expiry date are shown in the app after the top-up.
+  preconditions: Prepaid line. Postpaid customers pay bills instead (KB-037).
+  escalation: No escalation needed. If the top-up is not added, use KB-044.
+
+- kb_id: KB-044
+  title: Top-up not added to the prepaid balance
+  intent: payment
+  sub_intents: [top_up]
+  basis: general
+  symptoms:
+    - I paid for a top-up but my balance did not change
+    - Voucher code is not accepted
+    - Recharge failed but money was taken
+  steps:
+    - Ask for the time, amount and payment confirmation or the voucher code.
+    - Check the top-up history in the console. Card top-ups usually appear within 15 minutes.
+    - For voucher errors, check that the code was typed without spaces and has not been used already.
+    - If the top-up is in the history, ask the customer to restart the phone so the balance updates.
+    - If the payment was taken but no top-up exists, add the balance manually only if the console shows the payment as captured.
+  preconditions: Prepaid line.
+  escalation: Send to Payments L2 when the bank shows the money taken but there is no record in the console after 24 hours, or for voucher codes reported as already used.
+
+- kb_id: KB-045
+  title: Update the saved payment method
+  intent: payment
+  sub_intents: [autopay, payment_failed]
+  basis: general
+  symptoms:
+    - My card expired and I need to change it
+    - I got a new bank card
+    - Change the card used for my bill
+  steps:
+    - Union Mobile app > Billing > Payment methods > Add new, then set the new card or bank account as default.
+    - If AutoPay is on, open Billing > AutoPay and select the new payment method there too.
+    - Delete the old card from Payment methods.
+    - If a payment failed with the old card, take a one-time payment with the new one (KB-037).
+  preconditions: The customer can sign in to the app (if not, use KB-074).
+  escalation: No escalation needed.
