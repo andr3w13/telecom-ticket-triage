@@ -1,0 +1,26 @@
+# Transformer для sub-intent: плоские метки "intent/sub_intent" (~45 классов), обучение в Colab.
+# Классов больше и примеров на класс меньше, поэтому больше эпох и чуть выше lr.
+task: sub_intent
+label_field: sub_intent
+label_prefix_field: intent
+model_type: transformer
+model_name: roberta-base
+use_context: true
+max_context_turns: 3
+max_length: 256
+epochs: 10
+lr: 3.0e-5
+batch_size: 16
+weight_decay: 0.01
+warmup_ratio: 0.1
+early_stopping_patience: 3
+class_weighting: balanced
+max_class_weight: 10.0
+fp16: true
+keep_checkpoints: false
+seed: 42
+data_dir: data/processed
+output_dir: models/sub_intent_transformer
+metrics_path: reports/metrics/sub_intent_transformer.json
+figures_dir: reports/figures
+errors_dir: reports/errors

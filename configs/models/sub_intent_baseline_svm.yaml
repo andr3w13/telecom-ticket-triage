@@ -1,0 +1,22 @@
+# Baseline для sub-intent: плоские метки "intent/sub_intent" (одна модель на все ~45 классов).
+# При инференсе sub-intent ограничивается подклассами предсказанного intent (predictor.sub_intent_from_proba).
+task: sub_intent
+label_field: sub_intent
+label_prefix_field: intent  # метка = "<intent>/<sub_intent>", например "mobile_data/slow_speed"
+model_type: tfidf_svm
+model_name: tfidf_svm
+use_context: false
+max_context_turns: 3
+C_grid: [0.05, 0.1, 0.5, 1.0, 2.0]
+tfidf:
+  word_ngram_range: [1, 2]
+  char_ngram_range: [2, 5]
+  min_df: 1
+  word_max_features: 50000
+  char_max_features: 100000
+seed: 42
+data_dir: data/processed
+output_dir: models/sub_intent_baseline_svm
+metrics_path: reports/metrics/sub_intent_baseline_svm.json
+figures_dir: reports/figures
+errors_dir: reports/errors
