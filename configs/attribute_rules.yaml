@@ -1,0 +1,98 @@
+# Правила для sentiment / urgency. Владелец: P3. Код: src/triage/attributes/rules.py
+# Определения уровней и примеры: docs/guidelines_ner_urgency.md.
+# Все regex без учёта регистра. Одинарные кавычки обязательны (в regex есть '\').
+
+levels: [low, medium, high, critical]   # порядок важен: слева направо срочность растёт
+
+# ---------------------------------------------------------------------------
+# 1) Сигналы срочности. Работают как повышение (override) поверх модели,
+#    если в configs/models/attributes.yaml urgency_rules.enabled: true.
+#    Режим raise: итоговый уровень = max(уровень модели, уровень сигнала).
+# ---------------------------------------------------------------------------
+urgency_signals:
+  - name: theft_or_loss
+    level: critical
+    patterns:
+      - '\b(?:stolen|stole|theft|robbed|pickpocket(?:ed)?|snatched)\b'
+      - '\blost\s(?:my\s)?(?:phone|device|iphone|cell\s?phone|mobile|tablet|sim)\b'
+      - '\b(?:phone|device|iphone|tablet)\s(?:was|got|has\sbeen)\s(?:lost|stolen|taken)\b'
+
+  - name: fraud
+    level: critical
+    patterns:
+      - '\b(?:fraud\w*|scam\w*|unauthori[sz]ed|hacked|hacker|identity\stheft|sim\sswap\w*|phishing)\b'
+      - "\\b(?:didn't|did\\snot|never)\\s(?:authori[sz]e[ds]?|order(?:ed)?|request(?:ed)?|sign(?:ed)?\\sup|made|purchased|bought)\\b"
+      - '\bsomeone\s(?:else\s)?(?:is\s|has\s)?(?:using|used|accessed|took\sover|ported)\b'
+
+  - name: total_outage
+    level: critical
+    patterns:
+      - '\bno\s(?:service|signal|connection|network|coverage)\s(?:at\sall|whatsoever|anywhere)\b'
+      - '\b(?:completely|totally|entirely)\s(?:dead|down|out|cut\soff|lost)\b'
+      - '\b(?:total|complete|full)\s(?:outage|blackout|loss\sof\s(?:service|signal))\b'
+      - '\bnothing\s(?:works|is\sworking)\b'
+      - "\\bcan(?:'|no)?t\\s(?:make|place)\\s(?:or\\sreceive\\s)?(?:any\\s)?calls?\\s(?:or|and)\\s(?:use|send|receive|access)\\b"
+
+  - name: emergency
+    level: critical
+    patterns:
+      - '\b(?:emergency|911|112|life\sor\sdeath|ambulance|hospital)\b'
+
+  - name: urgent_request
+    level: high
+    patterns:
+      - '\b(?:urgent(?:ly)?|asap|immediately|right\saway|as\ssoon\sas\spossible|right\snow)\b'
+
+  # Повторное обращение: high, а вместе с негативным sentiment — critical.
+  - name: repeat_contact
+    level: high
+    level_if_negative: critical
+    patterns:
+      - '\b(?:called|contacted|reached\sout|spoke\s(?:to|with)|chatted)\b[^.!?]{0,40}\b(?:\d+|two|three|four|five|several|many|multiple|a\sfew|so\smany)\s(?:times|days\sin\sa\srow)\b'
+      - '\b(?:second|third|fourth|fifth|\d+(?:st|nd|rd|th))\stime\b'
+      - '\b(?:already|again)\s(?:called|contacted|reported|complained|tried\severything)\b'
+      - "\\b(?:still|again)\\s(?:not|no|isn't|hasn't|doesn't|don't|can't|won't|nothing|broken|down|dead)\\b"
+      - '\bkeep\s(?:calling|contacting|having\sthe\ssame)\b'
+      - '\bnobody\s(?:has\s)?(?:fixed|helped|solved|called\sback)\b'
+      - '\b(?:same|this)\sproblem\sagain\b'
+
+  # Крупная сумма вместе со словами про спор/списание.
+  - name: large_amount
+    level: high
+    amount_threshold: 100          # в долларах (или любой валюте — сравнивается число)
+    require_context: '\b(?:charg\w*|bill\w*|overcharg\w*|refund\w*|paid|debit\w*|fee|fees|withdr[ae]w\w*|deducted)\b'
+
+# ---------------------------------------------------------------------------
+# 2) Fallback-предиктор urgency (backend: rules) — только если нет обученной модели.
+#    Уровень = максимум из сигналов выше и ключевых слов ниже; по умолчанию default.
+# ---------------------------------------------------------------------------
+urgency_fallback:
+  default: low
+  high:
+    - "\\b(?:not|isn't|isnt|doesn't|doesnt|won't|wont|can't|cant|cannot|unable\\sto)\\s(?:\\w+\\s)?(?:work\\w*|connect\\w*|send\\w*|receive\\w*|make|call\\w*|load\\w*|access\\w*|activat\\w*)\\b"
+    - '\bno\s(?:internet|data|service|signal|connection|calls?|texts?)\b'
+    - '\b(?:failed|declined|locked|blocked|suspended|disconnected|down|outage)\b'
+    - '\b(?:charged|overcharg\w*|double\scharg\w*|refund|wrong\scharge)\b'
+  medium:
+    - '\b(?:slow\w*|weak|drop\w*|choppy|robotic|static|intermittent\w*|sometimes|buffer\w*|lag\w*|keeps|delay\w*|spotty)\b'
+    - '\b(?:why|higher|increase\w*|went\sup|more\sthan\susual)\b'
+
+# ---------------------------------------------------------------------------
+# 3) Fallback-предиктор sentiment (backend: rules): словари маркеров.
+#    По гайдлайну жалоба на неработающую услугу = negative, вопрос/просьба = neutral,
+#    благодарность/удовлетворение = positive. Итог: positive-хиты минус negative-хиты.
+# ---------------------------------------------------------------------------
+sentiment_lexicon:
+  negative:
+    # жалоба на проблему
+    - "\\b(?:not|isn't|isnt|doesn't|doesnt|won't|wont|can't|cant|cannot|unable\\sto|stopped)\\s(?:\\w+\\s)?(?:work\\w*|connect\\w*|send\\w*|receive\\w*|make|load\\w*|activat\\w*)\\b"
+    - '\b(?:slow|weak|drop(?:s|ping|ped)|choppy|robotic|failed|locked|charged|overcharg\w*|too\sexpensive|dead|outage|no\s(?:signal|service|internet))\b'
+    # эмоции
+    - '\b(?:frustrat\w*|annoy\w*|angry|furious|upset|disappoint\w*|terrible|horrible|awful|worst|ridiculous|unacceptable|useless|pathetic|hate|sick\sof|fed\sup|tired\sof|waste\sof|joke|nightmare|scam\w*|rip\s?off|fraud\w*|unauthori[sz]ed)\b'
+    - "\\b(?:can't\\sbelieve|cannot\\sbelieve|this\\sis\\sinsane|so\\sbad|not\\shappy|very\\sunhappy|unhappy)\\b"
+    - '\b(?:stolen|lost\smy\sphone|robbed)\b'
+    - '!{2,}|\?{2,}'
+    - "\\b(?:still|again)\\s(?:not|no|isn't|doesn't|can't|nothing)\\b"
+  positive:
+    - '\b(?:thank\w*|thx|great|awesome|perfect|excellent|appreciate\w*|love|wonderful|amazing|helpful|fantastic|glad|happy|pleased)\b'
+    - '\b(?:works\snow|that\sfixed\sit|problem\ssolved|all\sgood|much\sbetter)\b'

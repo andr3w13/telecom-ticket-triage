@@ -1,0 +1,17 @@
+# Urgency, transformer. Схема конфига — общая с тренером P2
+# (triage.classification.train.train_transformer). Владелец конфига: P3.
+# Правила-сигналы срочности применяются поверх в AttributesPredictor
+# (configs/models/attributes.yaml -> urgency_rules), абляция — в ноутбуке 20.
+task: urgency
+label_field: urgency
+model_type: transformer
+model_name: roberta-base
+use_context: true         # повторное обращение / «всё ещё не работает» видно из контекста
+max_length: 256
+epochs: 5
+lr: 2.0e-5
+batch_size: 16
+seed: 42
+data_dir: data/processed
+output_dir: models/urgency_transformer
+metrics_path: reports/metrics/urgency_transformer.json

@@ -1,0 +1,18 @@
+# Sentiment, transformer. Схема конфига — общая с тренером P2
+# (triage.classification.train.train_transformer). Владелец конфига: P3.
+task: sentiment
+label_field: sentiment
+model_type: transformer
+# roberta-base — как у NER (один токенизатор, быстрый CPU-инференс).
+# Вариант для сравнения в ноутбуке 20: cardiffnlp/twitter-roberta-base-sentiment-latest
+# (уже обучена на sentiment шумных коротких текстов, те же 3 класса).
+model_name: roberta-base
+use_context: false        # эмоция клиента — в его реплике; контекст агента только шумит
+max_length: 128
+epochs: 4
+lr: 2.0e-5
+batch_size: 32
+seed: 42
+data_dir: data/processed
+output_dir: models/sentiment_transformer
+metrics_path: reports/metrics/sentiment_transformer.json

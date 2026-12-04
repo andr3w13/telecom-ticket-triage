@@ -1,4 +1,9 @@
-# intent -> очередь; urgency -> приоритет и SLA. Владелец: P3.
+# Маршрутизация: intent -> очередь; urgency -> приоритет и SLA. Владелец: P3.
+# Код: src/triage/routing.py (порядок применения правил описан в docstring модуля).
+
+levels: [low, medium, high, critical]   # по возрастанию срочности
+
+default_queue: L1_general
 queues:
   network_coverage: L1_network
   call_quality: L1_network
@@ -14,8 +19,23 @@ queues:
   number_porting: L1_account
   lost_stolen: L2_security
   other: L1_general
+
 priority:
   critical: {priority: P1, sla_minutes: 15}
   high: {priority: P2, sla_minutes: 60}
   medium: {priority: P3, sla_minutes: 240}
   low: {priority: P4, sla_minutes: 1440}
+
+escalation:
+  # 1. Минимальная срочность для интента (кража/потеря — всегда critical).
+  min_urgency_by_intent:
+    lost_stolen: critical
+  # 2. critical -> очередь второй линии (L1_network -> L2_network). L2_* не меняются.
+  critical_to_l2: true
+  # 3. Негативный клиент при high -> приоритет и SLA уровнем выше (P2/60 -> P1/15).
+  #    Очередь не меняется. Порог уверенности нужен, потому что по гайдлайну
+  #    любая жалоба на неработающую услугу = negative, а эскалировать всех не надо.
+  negative_bump:
+    enabled: true
+    urgencies: [high]
+    min_confidence: 0.8

@@ -1,0 +1,273 @@
+# Rule-based NER (regex + газеттиры). Владелец: P3.
+# Определения типов и границы спанов: docs/guidelines_ner_urgency.md.
+#
+# Как работает (src/triage/ner/rules.py):
+#   1. Все фразы из gazetteers ищутся без учёта регистра, по границам слов.
+#      Пробел во фразе совпадает с любым пробелом/дефисом ("wi fi" ~ "wi-fi").
+#   2. Все regex из patterns ищутся без учёта регистра.
+#   3. Пересечения решаются так: длиннее спан — побеждает; при равной длине
+#      побеждает тип, который стоит раньше в label_priority.
+#   4. Спан никогда не включает притяжательные местоимения (my/our/your) —
+#      они просто не входят ни в фразы, ни в regex.
+
+label_priority: [PLAN, DEVICE, NETWORK_TECH, AMOUNT, TIME_PERIOD, SERVICE, LOCATION]
+
+gazetteers:
+  SERVICE:
+    - mobile data
+    - cellular data
+    - data
+    - data service
+    - data connection
+    - internet
+    - mobile internet
+    - home internet
+    - calls
+    - phone calls
+    - international calls
+    - international calling
+    - voice calls
+    - text messages
+    - text messaging
+    - texts
+    - texting
+    - sms
+    - mms
+    - picture messages
+    - group messages
+    - voicemail
+    - visual voicemail
+    - roaming
+    - international roaming
+    - data roaming
+    - hotspot
+    - mobile hotspot
+    - personal hotspot
+    - tethering
+    - caller id
+    - call forwarding
+    - call waiting
+    - conference calling
+    - autopay
+    - auto pay
+    - automatic payments
+    - paperless billing
+    - number porting
+    - port in
+    - port out
+    - streaming
+    - video streaming
+    # найдено в корпусе (talkmap, первые 300k строк)
+    - cloud backup
+    - cloud storage
+    - call recording
+    - iot
+    - iot solutions
+    - calling circle
+    - parental controls
+    - spam call blocking
+  DEVICE:
+    - phone
+    - cell phone
+    - cellphone
+    - mobile phone
+    - smartphone
+    - smart phone
+    - tablet
+    - ipad
+    - laptop
+    - router
+    - modem
+    - smartwatch
+    - smart watch
+    - apple watch
+    - galaxy watch
+    - mobile hotspot device
+    - hotspot device
+    - sim
+    - sim card
+    - esim
+    - e-sim
+    - physical sim
+    - iphone
+    - android phone    # голое "Android" — это ОС ("Android 12"), не тегируем
+    - samsung
+    - samsung phone
+    - pixel
+    - google pixel
+    - motorola
+    - oneplus
+    - huawei
+    - xiaomi
+    - nokia
+    - lg phone
+  NETWORK_TECH:
+    - 2g
+    - 3g
+    - 4g
+    - 5g
+    - 4g lte
+    - 5g uc
+    - 5g ultra wideband
+    - lte
+    - volte
+    - vowifi
+    - wifi
+    - wi fi
+    - wifi calling
+    - wi fi calling
+    - hd voice
+    - apn
+    - apn settings
+    - bluetooth
+    - nfc
+  LOCATION:
+    - home
+    - house
+    - apartment
+    - office
+    - workplace
+    - basement
+    - building
+    - downtown
+    - airport
+    - subway
+    - highway
+    - campus
+    - countryside
+    - rural area
+    - neighborhood
+    - store
+    - mall
+    - hotel
+    # страны (часто в roaming-обращениях)
+    - canada
+    - mexico
+    - usa
+    - united states
+    - uk
+    - united kingdom
+    - england
+    - france
+    - germany
+    - italy
+    - spain
+    - portugal
+    - europe
+    - japan
+    - china
+    - india
+    - australia
+    - brazil
+    - turkey
+    - egypt
+    - thailand
+    - caribbean
+    # крупные города США
+    - new york
+    - los angeles
+    - chicago
+    - houston
+    - phoenix
+    - philadelphia
+    - san antonio
+    - san diego
+    - dallas
+    - austin
+    - seattle
+    - denver
+    - boston
+    - miami
+    - atlanta
+    - las vegas
+    - san francisco
+    - orlando
+    - detroit
+    - portland
+    - nashville
+    # другие города (для роуминга)
+    - london
+    - paris
+    - toronto
+    - cancun
+    - tokyo
+    - rome
+    - barcelona
+    - berlin
+    - dubai
+  PLAN:
+    - unlimited plus
+    - unlimited premium
+    - unlimited basic
+    - union unlimited
+    - travel pass
+    - day pass
+    - international pass
+    - roaming pass
+    - roaming package
+    - international package
+    - data add-on
+    - data booster
+    - data top-up
+
+# Фразы, внутри которых найденные кандидаты отбрасываются (ложные срабатывания):
+# "phone number" -> не DEVICE, "personal data" -> не SERVICE и т.п.
+exclude_phrases:
+  - phone number
+  - phone numbers
+  - home address
+  - personal data
+  - data breach
+  - customer service
+  - service provider
+  - house number
+  - payment plan
+  - incident response plan
+  - action plan
+
+# Regex: (?i) добавляется автоматически. Используйте одинарные кавычки.
+patterns:
+  DEVICE:
+    - '\biphone\s?(?:\d{1,2}|x[rs]?|se)(?:\s?(?:pro\s?max|pro|max|plus|mini))?\b'
+    - '\b(?:samsung\s)?galaxy\s?(?:s|a|note|z\s?(?:flip|fold))\s?\d{0,2}(?:\s?(?:ultra|plus|fe))?\b'
+    - '\b(?:google\s)?pixel\s?\d{1,2}a?(?:\s?(?:pro|xl))?\b'
+    - '\bmoto(?:rola)?\s(?:g|e|edge|razr)(?:\s?\d{1,3})?\b'
+    - '\boneplus\s?\d{1,2}t?(?:\s?pro)?\b'
+    - '\bxiaomi\s(?:mi|redmi)(?:\snote)?\s?\d{1,2}[a-z]?(?:\s?(?:pro|ultra|lite))?\b'
+    - '\blg\s[a-z]\d{1,2}[a-z]{0,2}\b'
+  NETWORK_TECH:
+    - '\b[2-5]g(?:\s?(?:lte|uc|plus))?\b'
+    - '\bwi-?fi(?:\scalling)?\b'
+  AMOUNT:
+    # деньги: $25, $ 25.50, 25 dollars, 30 bucks, 10 euros
+    - '\$\s?\d[\d,]*(?:\.\d{1,2})?'
+    - '\b\d[\d,]*(?:\.\d{1,2})?\s?(?:dollars?|bucks|usd|euros?|eur|pounds?|cents)\b'
+    - '\b(?:a|one|two|three|four|five|ten|twenty|fifty|a hundred|hundred)\s(?:dollars?|bucks)\b'
+    # объёмы и количества: 10GB, 500 MB, 200 minutes, 100 texts
+    - '\b\d+(?:\.\d+)?\s?(?:gb|mb|tb|gigs?|gigabytes?|megabytes?)\b'
+    - '\b\d+\s(?:minutes|mins|texts|messages)\b'
+  PLAN:
+    # "unlimited plan", "prepaid data plan", "10GB plan", "family package"
+    - '\b(?:\d+\s?(?:gb|gig)|[45]g|data|unlimited|prepaid|postpaid|pay[\s-]as[\s-]you[\s-]go|family|basic|premium|advanced|bundled|starter|business(?:-grade|\spro)?|student|senior|international|monthly|annual|cloud\s(?:backup|storage)|calling\scircle|talk\sand\stext|data[\s-]only)(?:\s(?:data|talk|text|plus|max|pro|premium|unlimited|roaming|calling))*\s(?:plan|package|bundle|tariff|pass|subscription)\b'
+    - '\b(?:data|roaming|international|travel)\s(?:add-?on|booster|bundle|pass|package)\b'
+  TIME_PERIOD:
+    # относительные моменты/интервалы
+    - '\b(?:yesterday|today|tonight|this\s(?:morning|afternoon|evening|week|month|year|weekend)|(?:last|next)\s(?:night|week|month|year|weekend|few\sdays|couple\sof\s(?:days|weeks))|the\sday\sbefore\syesterday)\b'
+    - '\b(?:the\s)?(?:past|last|next)\s(?:\d+|a|one|two|three|four|five|six|seven|ten|few|couple(?:\sof)?|several)\s(?:minutes?|hours?|days?|weeks?|months?|years?)\b'
+    - '\b(?:\d+|a|one|two|three|four|five|six|seven|eight|nine|ten|a\sfew|a\scouple(?:\sof)?|several|many)\s(?:minutes?|hours?|days?|weeks?|months?|years?)(?:\sago|\snow|\sstraight|\sin\sa\srow)?\b'
+    - '\b(?:an|one|half\san?)\s(?:hour|day|week|month)(?:\sago)?\b'
+    - '\b(?:every|each)\s(?:day|night|morning|evening|week|month)\b'
+    - '\b(?:last\s|this\s|next\s)?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?(?:\s(?:morning|afternoon|evening|night)s?)?\b'
+    - '\b(?:(?:last|this|next)\s)?(?:january|february|march|april|june|july|august|september|october|november|december)(?:\s\d{1,2}(?:st|nd|rd|th)?)?\b'
+    - '\b\d{1,2}/\d{1,2}(?:/\d{2,4})?\b'
+    - '\b\d{1,2}(?::\d{2})?\s?(?:am|pm)\b'
+    - '\b(?:mornings?|evenings?|afternoons?|nights?|weekends?)\b'
+    - '\b(?:recently|lately|all\sday|all\snight|all\sweek)\b'
+    # "for hours", "for weeks now", "for a while now" (сам предлог for в спан не входит)
+    - '(?<=for\s)(?:hours|days|weeks|months|years|a\swhile)(?:\snow)?\b'
+    - '\b(?:hours|days|weeks|months)\snow\b'
+    - '\b(?:last|this|next)\sbilling\s(?:cycle|period)\b'
+  LOCATION:
+    # почтовый индекс США (5 цифр) — только сразу после "zip" / "zip code"
+    - '(?<=zip\s)\d{5}\b'
+    - '(?<=zip\scode\s)\d{5}\b'
