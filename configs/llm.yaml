@@ -1,6 +1,31 @@
-# Открытая модель с Hugging Face, должна помещаться в Colab T4 (при необходимости 4-bit).
-model_id: null          # TODO: выбрать на этапе 0
+# LLM для генерации черновиков. Владелец: P5.
+# Открытая модель с Hugging Face, должна помещаться в Colab T4 (16 GB, без bf16).
+#
+# backend:
+#   mock         — детерминированный экстрактивный ответ из статей (CPU, без модели). Для тестов и offline-демо.
+#   cache        — offline-повтор: берёт ответы реальной модели (model_id) из кеша; при промахе — mock.
+#   transformers — реальная модель на GPU (Colab). Если GPU/torch нет, драфт вернётся с отказом llm_unavailable.
+# Переопределение без правки файла: переменные окружения TRIAGE_LLM_BACKEND и TRIAGE_LLM_PROFILE.
+backend: mock
+
+# Основная модель: Qwen2.5-7B-Instruct (Apache-2.0), 4-bit NF4 ~5.5 GB VRAM на T4.
+# Обоснование выбора — в docs/handoff/P5_generation_demo.md.
+model_id: Qwen/Qwen2.5-7B-Instruct
 load_in_4bit: true
-max_new_tokens: 512
-temperature: 0.0
+max_new_tokens: 256
+temperature: 0.0        # 0 = greedy, ответы повторяемы и кешируемы
+top_p: 1.0
+seed: 42
+allow_cpu: false        # true — разрешить transformers на CPU (очень медленно, только для отладки)
+
 cache_dir: data/cache/llm
+use_cache: true
+
+# Альтернативные профили (TRIAGE_LLM_PROFILE=fast). Поля профиля перекрывают поля выше.
+profiles:
+  fast:                  # быстрее на T4, чуть хуже следует инструкциям
+    model_id: Qwen/Qwen2.5-3B-Instruct
+    load_in_4bit: false  # fp16 ~6.5 GB; на T4 это быстрее, чем 4-bit
+  phi:
+    model_id: microsoft/Phi-3.5-mini-instruct
+    load_in_4bit: true

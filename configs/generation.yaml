@@ -1,0 +1,45 @@
+# Генерация черновика ответа, проверка groundedness, отказ, API-лимиты. Владелец: P5.
+
+max_articles: 3             # сколько лучших статей retrieval передаём в промпт
+max_context_turns: 3        # сколько последних реплик диалога передаём в промпт
+refusal_marker: INSUFFICIENT_CONTEXT   # модель отвечает этим словом, если статьи не покрывают вопрос
+escalation_hint: "Recommend escalation to L2 support."
+
+refusal:
+  # Порог по лучшему score retrieval. Шкала зависит от метода P4 (BM25 / cosine / RRF / reranker),
+  # поэтому по умолчанию выключено (null). Калибруется на dev-части eval-набора в notebooks/40_p5_generation_eval.ipynb.
+  min_retrieval_score: null
+  # Если доля неподтверждённых предложений-утверждений в ответе модели больше порога — отказ.
+  max_unsupported_ratio: 0.34
+  # intent == other и уверенность классификатора ниже порога — отказ (не про проблему).
+  other_intent_min_confidence: 0.6
+
+postprocess:
+  unsupported_action: remove   # remove — вырезать неподтверждённые предложения; mark — оставить с пометкой [UNVERIFIED]
+  auto_cite: true              # подтверждённое предложение без ссылки получает ссылку на статью, которая его подтверждает
+
+groundedness:
+  method: lexical              # lexical (CPU) | nli (cross-encoder, GPU/Colab) | hybrid (nli ИЛИ сильное лексическое совпадение)
+  lexical_threshold: 0.5       # доля значимых слов предложения, найденных в статье
+  hybrid_lexical_threshold: 0.8
+  nli_model: cross-encoder/nli-deberta-v3-base
+  nli_threshold: 0.5           # вероятность entailment
+  strict_numbers: true         # числа из предложения обязаны встречаться в статье (защита от выдуманных цен/кодов)
+
+eval:
+  eval_path: data/eval/generation_eval.jsonl
+  # Пока KB от P4 нет, eval-набор размечен по фикстуре. После переразметки — kb/kb.jsonl.
+  kb_path: tests/fixtures/generation_kb_sample.jsonl
+  retriever: simple_bm25       # simple_bm25 (встроенный, для eval) | p4 (triage.retrieval.Retriever)
+  top_k: 3
+  report_split: test           # метрики считаются на test; пороги подбираются на dev
+  judge_method: null           # метод groundedness для оценки (null = как в pipeline); на Colab — nli
+  metrics_dir: reports/metrics
+  predictions_dir: reports/generation
+
+api:
+  max_text_chars: 4000
+  max_context_turns: 20        # более длинная история обрезается до последних реплик
+  max_turn_chars: 2000
+  min_latin_ratio: 0.8         # доля латинских букв; ниже — считаем, что текст не на английском
+  allowed_speakers: [agent, client]
