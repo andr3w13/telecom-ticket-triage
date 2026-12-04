@@ -67,7 +67,7 @@
     "refusal_score_threshold": null
   },
   "seed": 42,
-  "git_commit": "a435131609c44fb0e0bf75a4dc56df9609721055",
+  "git_commit": "5fa51288e73868d351140db9cf166d50e93bb056",
   "split": "dev",
   "metrics": {
     "intent_noise_sweep": {

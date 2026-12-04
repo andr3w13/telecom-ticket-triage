@@ -67,7 +67,7 @@
     "refusal_score_threshold": null
   },
   "seed": 42,
-  "git_commit": "a435131609c44fb0e0bf75a4dc56df9609721055",
+  "git_commit": "5fa51288e73868d351140db9cf166d50e93bb056",
   "split": "dev",
   "metrics": {
     "n": 238,
@@ -193,9 +193,9 @@
       "unanswerable_refused": 0.6
     },
     "latency": {
-      "p50_ms": 0.8187000003090361,
-      "p95_ms": 1.2690500008829984,
-      "mean_ms": 0.8833133080369349
+      "p50_ms": 0.9093999997276114,
+      "p95_ms": 1.4866099998471327,
+      "mean_ms": 0.9772787072209216
     },
     "latency_note": "end-to-end search per query on the eval machine; model caches may make repeated runs faster",
     "intent_source": "gold"
