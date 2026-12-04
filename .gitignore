@@ -12,6 +12,7 @@ venv/
 
 # Project brief
 task.md
+CLAUDE.md
 
 # Data (processed/*.jsonl and kb/ are committed)
 data/raw/*
