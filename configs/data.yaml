@@ -1,13 +1,44 @@
+# Data pipeline config (owner: P1). All paths are relative to the repo root.
 dataset: talkmap/telecom-conversation-corpus
-raw_dir: data/raw
-interim_dir: data/interim
+hf_repo_type: dataset
+raw_files:
+  main: telecom_200k.csv                         # 220,091 conversations, 3.6M turns, ~715 MB
+  supplemental: telecom_corpus_supplimental.csv  # 8,323 extra conversations, almost all "cancel my service" (not sampled)
+raw_dir: data/raw          # can be overridden with env TRIAGE_RAW_DIR
+interim_dir: data/interim  # parquet copies of the raw CSV + candidate cache (not committed)
 processed_dir: data/processed
+annotation_dir: data/annotation
+parquet:
+  main: conversations.parquet
+  supplemental: conversations_supplemental.parquet
 seed: 42
+
+# Informativeness filter for client turns (src/triage/data/preprocess.py::turn_category)
+filter:
+  min_chars: 15
+  min_words: 4
+  max_chars: 1200
+
+# Candidate pool: random subset of conversations scanned for sampling (rare topics need a big pool)
+pool:
+  n_conversations: 100000
+
 sample:
-  n_conversations: 2500
-  n_messages: 4500
-  context_turns: 3
+  n_conversations: 2500           # distinct conversations in the whole sample (silver + gold)
+  n_messages: 4500                # client turns to label with the LLM (silver + gold candidates)
+  gold_candidates: 600            # turns reserved for the gold test set, ONE per conversation
+  gold_min_per_topic: 20          # floor per pre-label class in gold (so rare classes exist in test)
+  min_per_topic: 150              # floor per pre-label class in silver (turns, approx.)
+  max_turns_per_conversation: 3   # silver: up to 3 turns from the same conversation
+  other_share: 0.06               # courtesy turns (greeting / thanks) added on purpose for class `other`
+  context_turns: 3                # previous turns (any speaker) stored as context
+  context_max_chars: 400          # long agent turns in the context are truncated
+
 split:
   group_by: conversation_id
   val_size: 0.15
   gold_test_size: 600
+
+annotation:
+  n_annotators: 5
+  overlap_per_pair: 15            # 10 pairs x 15 = 150 rows labelled by two people (Cohen's kappa)

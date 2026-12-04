@@ -1,5 +1,20 @@
-# v0 — гипотеза. v1 фиксируется после EDA (CP1).
-version: 0
+# Taxonomy v1 (proposed by P1 after EDA, see docs/eda.md). Becomes final after the team approves it at CP1.
+#
+# Changes v0 -> v1 (why: docs/eda.md, section "Таксономия v1"):
+#   + equipment          NEW  (~16% of conversations: accessories, repair, insurance, trade-in, buying devices)
+#   + digital_services   NEW  (~21%: streaming/TV, cloud, IoT/smart home, apps, mobile payments, VPN & security apps)
+#   + security_fraud     NEW  (~4-7%: spam/scam calls, hacked accounts, privacy concerns)
+#   - number_porting     REMOVED (0 real examples in a 20k-conversation sample; "port" there = charging port)
+#                        number_porting/port_out -> account/cancellation, number_porting/port_in -> plan_change/plan_info
+#   sim_esim:        puk_locked -> replacement, esim_transfer -> activation (0 examples of PUK / eSIM in the corpus)
+#   device_support:  + call_features (call forwarding / waiting / caller ID / Wi-Fi calling / conference calls)
+#   other:           + unclear (a request whose topic cannot be determined even with the context)
+#   All other v0 intents and sub-intents are unchanged (names are kept, so v0 code keeps working).
+#
+# Format: `intents` is {intent: [sub_intents]} exactly as in v0. Descriptions are used in the LLM labeling
+# prompt and in docs/annotation_guidelines.md. `v0_to_v1` is machine-readable for migrating KB / configs.
+version: 1
+status: proposed
 intents:
   network_coverage: [no_signal, weak_signal_area, outage]
   call_quality: [dropped_calls, poor_audio, cannot_call]
@@ -9,12 +24,113 @@ intents:
   payment: [payment_failed, autopay, top_up]
   plan_change: [upgrade, downgrade, add_on, plan_info]
   roaming: [activate_roaming, roaming_not_working, roaming_charges]
-  sim_esim: [activation, replacement, puk_locked, esim_transfer]
+  sim_esim: [activation, replacement]
   account: [personal_data, access_pin, ownership, cancellation]
-  device_support: [settings, voicemail, hotspot, new_device_setup]
-  number_porting: [port_in, port_out]
+  device_support: [settings, voicemail, hotspot, new_device_setup, call_features]
+  equipment: [purchase_upgrade, accessories, repair_warranty, insurance_claim, trade_in_return]
+  digital_services: [streaming_tv, cloud_storage, iot_smart_home, apps_issue, mobile_payments, security_services]
+  security_fraud: [spam_scam, account_compromised, privacy_concern]
   lost_stolen: [block_sim, device_blocking]
-  other: [greeting, thanks, off_topic]
+  other: [greeting, thanks, off_topic, unclear]
 sentiment: [negative, neutral, positive]
 urgency: [low, medium, high, critical]
 entities: [SERVICE, DEVICE, TIME_PERIOD, LOCATION, AMOUNT, NETWORK_TECH, PLAN]
+
+intent_descriptions:
+  network_coverage: "Network availability at a place: no signal, weak signal in an area, network outage."
+  call_quality: "Voice calls: calls drop, bad audio, cannot make or receive calls."
+  mobile_data: "Mobile internet / data: no internet, slow speed, APN settings, data usage and limits (incl. home internet / mobile broadband devices)."
+  messaging: "SMS / MMS: texts not sent or not received, picture/group messages."
+  billing: "The bill and charges: unexpected or wrong charges, explaining the bill or balance, refunds and credits."
+  payment: "Paying money in: failed payments, autopay / paperless billing, prepaid top-up."
+  plan_change: "Tariff plans: upgrade, downgrade, add-ons and bundles (incl. international calling packs used at home), questions about plans, prices, promotions, contracts."
+  roaming: "Using the phone abroad: activating roaming / travel packs / international SIM, roaming not working, roaming charges."
+  sim_esim: "SIM card or eSIM itself: activation of a new SIM/eSIM/line, SIM replacement, SIM not detected or locked (PUK)."
+  account: "Account administration: personal data, login / PIN / password / 2FA access, ownership and users, cancelling the service."
+  device_support: "How-to and settings of the phone/tablet: Wi-Fi/Bluetooth/software settings, voicemail, hotspot/tethering, setting up a new device, call features."
+  equipment: "Physical goods: buying or upgrading a device, accessories, repair and warranty, device insurance / protection claims, trade-in, returns and orders."
+  digital_services: "Value-added digital services sold with the line: video/music streaming and TV, cloud storage/backup, IoT and smart home, apps and location services, mobile payments and gift cards, VPN / security / parental-control services."
+  security_fraud: "Security incidents and worries: spam or scam calls/texts, hacked or compromised account, suspicious activity, privacy concerns."
+  lost_stolen: "A device or SIM was lost or stolen: blocking the SIM/line, blocking or locating the device."
+  other: "Not a support request: greeting, thanks / goodbye, off-topic, or a request whose topic cannot be determined."
+
+sub_intent_descriptions:
+  network_coverage:
+    no_signal: "No service / no bars at all."
+    weak_signal_area: "Weak or unstable signal in a specific place (home, office, basement, area)."
+    outage: "A network-wide or area-wide outage, service is down for everyone / since a moment."
+  call_quality:
+    dropped_calls: "Calls drop or disconnect in the middle."
+    poor_audio: "Echo, static, choppy or muffled audio during calls."
+    cannot_call: "Cannot make or receive calls at all, calls do not go through."
+  mobile_data:
+    no_internet: "Mobile data / internet does not work at all, cannot connect (incl. 5G/LTE not connecting)."
+    slow_speed: "Internet works but is slow, buffering, high latency."
+    apn_settings: "APN / access point / network configuration for data."
+    data_limit: "Data usage, data cap, running out of data, throttling, overage, rollover."
+  messaging:
+    sms_not_sent: "Cannot send text messages, or a generic SMS problem."
+    sms_not_received: "Does not receive text messages or their notifications."
+    mms: "Picture / video / group messages."
+  billing:
+    unexpected_charge: "A charge the customer does not expect or disputes (overcharge, extra fee, bill too high)."
+    bill_explanation: "Wants the bill, a charge, the balance or the billing cycle explained; copy of statement."
+    refund: "Asks for a refund, credit or reimbursement."
+  payment:
+    payment_failed: "Payment did not go through, card declined, how/where to pay, payment methods."
+    autopay: "Automatic payments, recurring payments, paperless billing set-up."
+    top_up: "Prepaid balance top-up / recharge."
+  plan_change:
+    upgrade: "Move to a bigger / more expensive plan, more data."
+    downgrade: "Move to a cheaper / smaller plan."
+    add_on: "Add or remove an add-on, bundle, package or feature (incl. international calling from home)."
+    plan_info: "Questions about plans, what is included, prices, promotions, discounts, loyalty, contract terms."
+  roaming:
+    activate_roaming: "Prepare for travel: enable roaming, buy a travel / international data pack, international SIM."
+    roaming_not_working: "Phone, data or calls do not work while abroad."
+    roaming_charges: "Charges or rates for usage abroad."
+  sim_esim:
+    activation: "Activate a new SIM, eSIM or line; eSIM transfer."
+    replacement: "Replace a lost/damaged SIM, SIM not detected, SIM locked / PUK."
+  account:
+    personal_data: "Update name, address, email or other personal details."
+    access_pin: "Login, password, PIN, two-factor authentication, locked out of the online account."
+    ownership: "Account holder change, authorised users, adding/removing lines or users, business account admin."
+    cancellation: "Cancel the service, a line or the contract; leave for another provider (incl. porting the number out)."
+  device_support:
+    settings: "Phone/tablet settings and software: Wi-Fi, Bluetooth pairing, updates, battery drain, camera, crashes, performance."
+    voicemail: "Voicemail set-up, access, transcription."
+    hotspot: "Mobile hotspot / tethering."
+    new_device_setup: "Setting up a new phone, transferring data/contacts to it."
+    call_features: "Call forwarding, call waiting, caller ID, call blocking, conference calls, Wi-Fi calling set-up."
+  equipment:
+    purchase_upgrade: "Buy a new device, device upgrade eligibility, financing, order status / delivery."
+    accessories: "Accessories (cases, chargers, power banks, headphones, speakers, wearables, VR) - buying them or problems with them."
+    repair_warranty: "Damaged or broken device, repair, warranty, technician visit."
+    insurance_claim: "Device insurance / protection plan: coverage questions, filing a claim."
+    trade_in_return: "Trade-in, recycling, returning or exchanging a product."
+  digital_services:
+    streaming_tv: "Video/music streaming, mobile TV, channels, DVR, gaming and entertainment subscriptions."
+    cloud_storage: "Cloud storage, backup and restore, file sharing, sync."
+    iot_smart_home: "IoT devices and plans, smart home, connected car, IoT platforms and developer tools."
+    apps_issue: "Apps on the phone (social media, email, calendar, navigation, location / geofencing, translation, health apps)."
+    mobile_payments: "Mobile wallet, contactless / QR / biometric payments, P2P payments, digital gift cards."
+    security_services: "Security / privacy products: VPN, antivirus, identity protection, parental controls, content filtering."
+  security_fraud:
+    spam_scam: "Spam, robocalls, scam or phishing calls/texts."
+    account_compromised: "Account or device hacked, unauthorised access or purchases, suspicious activity, identity theft."
+    privacy_concern: "Worries about privacy and safety of personal data (no concrete incident yet)."
+  lost_stolen:
+    block_sim: "Lost/stolen phone or SIM: block the SIM / line, suspend service, get a replacement."
+    device_blocking: "Block (blacklist) or locate / remotely lock or wipe the lost device."
+  other:
+    greeting: "Only a greeting or identification small talk without a request."
+    thanks: "Thanks, goodbye, confirmation that everything is resolved."
+    off_topic: "Not related to telecom support."
+    unclear: "There is a request or complaint, but the topic cannot be determined even with the context."
+
+v0_to_v1:
+  number_porting/port_in: plan_change/plan_info
+  number_porting/port_out: account/cancellation
+  sim_esim/puk_locked: sim_esim/replacement
+  sim_esim/esim_transfer: sim_esim/activation
