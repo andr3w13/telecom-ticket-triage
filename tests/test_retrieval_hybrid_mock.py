@@ -83,6 +83,17 @@ def test_rerank_reorders_top_n_and_reports_probabilities(fake_models):
     assert r.name == "hybrid_intent_rerank"
 
 
+def test_intent_prior_decides_rerank_pool(fake_models):
+    cfg = load_config("retrieval")
+    r = Retriever.load(
+        {**cfg, "method": "hybrid", "rerank": {**cfg["rerank"], "enabled": True, "top_n": 5},
+         "use_intent_filter": True, "intent_filter": {"mode": "filter"}}
+    )
+    items = r.score_all("my bill is too high", intent="roaming")
+    assert all(it["intent"] == "roaming" for it in items[:5])  # the 5 reranked candidates are roaming articles
+    assert all(it["score"] == 0.0 for it in items[5:])
+
+
 def test_with_overrides_reuses_loaded_encoder(fake_models):
     r = Retriever.load({**load_config("retrieval"), "method": "hybrid"})
     assert FakeEncoder.instances == 1

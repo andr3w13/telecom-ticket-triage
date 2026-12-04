@@ -223,6 +223,15 @@ class Retriever:
             return None
         return mask
 
+    def _apply_intent(self, key: np.ndarray, mask: np.ndarray | None) -> np.ndarray:
+        """Apply the intent prior to non-negative ranking keys (scores are not touched)."""
+        if mask is None:
+            return key
+        f = self.cfg.get("intent_filter", {}) or {}
+        if f.get("mode", "boost") == "filter":
+            return key + np.where(mask, key.max() + 1.0, 0.0)  # in-intent first, others as fallback
+        return key * np.where(mask, 1.0 + float(f.get("boost", 0.3)), 1.0)
+
     def score_all(self, query: str, intent: str | None = None) -> list[dict[str, Any]]:
         """Score every article and return them ranked, with all intermediate scores.
 
@@ -231,6 +240,10 @@ class Retriever:
         """
         key, reported, parts = self._first_stage(query)
         key, reported = key.astype(float).copy(), reported.astype(float).copy()
+        mask = self._intent_mask(intent)
+        # The intent prior is applied to the first stage too, so that it also decides which
+        # articles get into the reranker's candidate pool.
+        key = self._apply_intent(key, mask)
 
         rerank_cfg = self.cfg.get("rerank", {}) or {}
         if rerank_cfg.get("enabled") and self.c.reranker is not None:
@@ -240,20 +253,14 @@ class Retriever:
             rr = np.zeros(len(self.articles), dtype=float)
             rr[cand] = probs
             parts["rerank"] = rr
-            # Reranked candidates always stay above the rest (key >= 1 vs < 1); articles that
+            # Reranked candidates always stay above the rest (key >= 1 vs <= 0.5); articles that
             # were not reranked keep their first-stage order and get reported score 0.
             in_cand = np.zeros(len(key), dtype=bool)
             in_cand[cand] = True
-            key = np.where(in_cand, 1.0 + rr, key / (np.abs(key).max() + 1e-9) * 0.5)
+            cand_key = self._apply_intent(1.0 + rr, mask)
+            rest_key = key / (np.abs(key).max() + 1e-9) * 0.5
+            key = np.where(in_cand, cand_key, rest_key)
             reported = np.where(in_cand, rr, 0.0)
-
-        mask = self._intent_mask(intent)
-        if mask is not None:
-            f = self.cfg.get("intent_filter", {}) or {}
-            if f.get("mode", "boost") == "filter":
-                key = key + np.where(mask, key.max() + 1.0, 0.0)  # in-intent first, others as fallback
-            else:
-                key = key * np.where(mask, 1.0 + float(f.get("boost", 0.3)), 1.0)
 
         order = np.argsort(-key, kind="stable")
         items = []

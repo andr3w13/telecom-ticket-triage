@@ -154,7 +154,8 @@ def write_report(
     if extra:
         report.update(extra)
     path = out_dir / f"retrieval_{name}.json"
-    path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    with path.open("w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     return str(path)
 
 
@@ -193,9 +194,48 @@ def summary_row(name: str, metrics: dict[str, Any]) -> dict[str, Any]:
     for key in ("recall@1", "recall@3", "recall@5", "recall@10", "mrr@10"):
         row[key] = round(metrics.get(key, float("nan")), 4)
     ref = metrics.get("refusal", {})
-    row["refusal_auroc"] = ref.get("auroc")
+    row["refusal_auroc"] = None if ref.get("auroc") is None else round(ref["auroc"], 4)
+    row["refusal_threshold"] = ref.get("suggested_threshold")
     row["p95_ms"] = round(metrics.get("latency", {}).get("p95_ms", float("nan")), 2)
     return row
+
+
+def run_variant(
+    base: Retriever,
+    examples: list[dict[str, Any]],
+    name: str,
+    overrides: dict[str, Any] | None = None,
+    intents: list[str | None] | str | None = None,
+    write: bool = False,
+) -> tuple[dict[str, Any], dict[str, Any], list[dict[str, Any]], Retriever]:
+    """Evaluate one configuration variant (used by the Colab notebook).
+
+    Args:
+        base: loaded retriever whose models are shared with the variant.
+        name: variant name (metric file ``retrieval_<name>.json`` if ``write``).
+        overrides: config changes (see :meth:`Retriever.with_overrides`).
+        intents: ``"gold"`` to use gold intents (and turn the intent filter on), a list of
+            intents, or None (no intent, intent filter off).
+    """
+    overrides = dict(overrides or {})
+    if isinstance(intents, str) and intents == "gold":
+        intents = [ex["intent"] for ex in examples]
+    overrides.setdefault("use_intent_filter", intents is not None)
+    r = base.with_overrides(**overrides)
+    metrics, preds = evaluate(r, examples, list(r.cfg.get("eval", {}).get("ks", [1, 3, 5, 10])), intents=intents)
+    if write:
+        write_report(name, r, metrics)
+        write_predictions(name, r, preds)
+    return summary_row(name, metrics), metrics, preds, r
+
+
+def recall_curve(preds: list[dict[str, Any]], max_k: int = 10) -> dict[int, float]:
+    """Recall@k for k = 1..max_k (helps to choose how many articles to give the generator)."""
+    ans = [p for p in preds if p["answerable"]]
+    return {
+        k: round(float(np.mean([p["hit_rank"] is not None and p["hit_rank"] <= k for p in ans])), 4)
+        for k in range(1, max_k + 1)
+    }
 
 
 def run_eval_retrieval(
