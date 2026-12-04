@@ -175,6 +175,7 @@ def train_ner(cfg: dict) -> dict:
     eval_cfg = dict(cfg, backend="model", model_dir=str(output_dir), fallback_to_rules=False)
     metrics = run_eval_ner(eval_cfg, backend="model",
                            extra={"train_seconds": round(train_seconds, 1)})
+    metrics["train_seconds"] = round(train_seconds, 1)
     return metrics
 
 
