@@ -10,6 +10,9 @@ venv/
 # Secrets
 .env
 
+# Project brief
+task.md
+
 # Data (processed/*.jsonl and kb/ are committed)
 data/raw/*
 data/interim/*
