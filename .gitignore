@@ -21,7 +21,7 @@ data/cache/*
 !data/**/.gitkeep
 
 # Models / artifacts
-models/
+/models/
 *.pt
 *.bin
 *.safetensors
