@@ -1,7 +1,83 @@
-kb_path: kb/kb.jsonl
+# Retrieval + KB. Владелец: P4. Описание решений: docs/handoff/P4_kb_retrieval.md
+#
+# Все score, которые возвращает Retriever.search(), лежат в [0, 1] для любого метода
+# (см. раздел "Шкала score" в handoff). Порядок хитов = ранжирование; для порога отказа
+# берите max(hit.score).
+
+kb_path: kb/kb.jsonl            # контракт: kb/kb.jsonl (KBArticle)
+kb_source_dir: kb/source        # редактируемые YAML-исходники статей (build-kb -> kb.jsonl)
+coverage_path: kb/COVERAGE.md   # генерируется build-kb
+
 top_k: 5
-methods: [bm25, dense, hybrid]
-dense_model: null       # TODO: bge/e5
-reranker_model: null
+# Метод по умолчанию для пайплайна: bm25 | dense | hybrid. Reranker включается отдельно (rerank.enabled).
+# Локально проверен только bm25. После Colab-ноутбука 30_p4 поставить победителя (ожидаемо hybrid).
+method: bm25
+fallback_to_bm25: true          # если sentence-transformers/torch недоступны — откатиться на bm25 (с warning)
+
+# Как статья превращается в текст для индекса: поле -> вес (сколько раз повторить поле для BM25;
+# для dense поле с весом > 0 включается один раз). Доступные поля: title, symptoms, sub_intents,
+# intent, steps, preconditions, escalation. На dev шаги (steps) ухудшают BM25 (R@5 0.958 -> 0.929,
+# MRR 0.82 -> 0.76): в них много общих слов ("restart", "settings"), поэтому индексируем title+symptoms.
+index_fields:
+  title: 1
+  symptoms: 1
+
+# Как из реплики (+ контекста) собрать запрос.
+query:
+  use_context: true
+  context_speakers: [client]    # реплики агента в запрос не берём (приветствия, верификация, шум)
+  max_context_turns: 3          # смотрим не дальше 3 предыдущих реплик диалога
+  short_message_words: 8        # контекст добавляется, только если в реплике < N слов (0 = всегда)
+
+bm25:
+  k1: 1.2
+  b: 0.75
+  stem: true                    # лёгкий суффиксный стемминг (без внешних зависимостей)
+  # score_norm = s / (s + score_norm_k): монотонно переводит BM25 в [0, 1).
+  # k ~ медиана top-1 BM25-score на dev, т.е. 0.5 = "типичное совпадение".
+  score_norm_k: 12.0
+
+dense:
+  model: BAAI/bge-base-en-v1.5
+  query_instruction: "Represent this sentence for searching relevant passages: "
+  passage_prefix: ""            # для e5: query_instruction "query: ", passage_prefix "passage: "
+  batch_size: 32
+  device: null                  # null = cuda если есть, иначе cpu
+  max_seq_length: 512
+  index_fields: null            # null = как index_fields выше; в Colab сравнивается с {title, symptoms, steps}
+  cache_dir: data/cache/retrieval   # эмбеддинги KB (npy), в .gitignore
+
+hybrid:
+  rrf_k: 60
+  weights: {bm25: 1.0, dense: 1.0}
+
+rerank:
+  enabled: false
+  model: BAAI/bge-reranker-base
+  top_n: 20                     # сколько кандидатов первого этапа переранжировать
+  batch_size: 32
+  max_length: 512
+  index_fields: {title: 1, symptoms: 1, steps: 1}   # cross-encoder читает и шаги статьи
+
+# Мягкий учёт intent от классификатора.
 use_intent_filter: true
+intent_filter:
+  mode: boost                   # boost: ranking_key *= (1 + boost) для статей нужного intent
+                                # filter: статьи нужного intent идут первыми, остальные — fallback
+  # boost 0.3 выбран на dev: с gold intent R@5 0.958 -> 0.983, и даже при 50% ошибочных intent
+  # не хуже, чем без фильтра (0.966). Жёсткий filter при 30% ошибок падает до R@5 0.67.
+  boost: 0.3
+  min_candidates: 1             # filter: если статей intent меньше — фильтр не применяется
+  skip_intents: [other]         # для этих intent фильтр не применяется
+
+# Порог отказа (лучший score ниже — нет подходящей статьи). Калибруется на dev (answerable vs
+# unanswerable), см. reports/metrics/retrieval_*.json -> metrics.refusal.
 refusal_score_threshold: null
+
+eval:
+  dev_path: data/eval/retrieval_dev.jsonl
+  ks: [1, 3, 5, 10]
+  metrics_dir: reports/metrics
+  predictions_dir: reports/retrieval
+  seed: 42
+  intent_noise_p: [0.0, 0.1, 0.2, 0.3, 0.5]
