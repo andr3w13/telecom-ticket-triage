@@ -1,0 +1,93 @@
+# Intent: messaging.
+
+- kb_id: KB-022
+  title: Text messages fail to send
+  intent: messaging
+  sub_intents: [sms_not_sent]
+  basis: corpus
+  symptoms:
+    - My texts are not sending
+    - Messages show "Not delivered" or a red exclamation mark
+    - I can receive texts but cannot send them
+    - SMS failed to send
+  steps:
+    - Check that the phone has signal (or Wi-Fi Calling is on) and is not in Airplane mode.
+    - Check the account status; an overdue balance can block outgoing texts (KB-039).
+    - Check that the number is complete and the contact is not blocked.
+    - iPhone - if sending to another iPhone fails, go to Settings > Messages and turn on "Send as SMS".
+    - Restart the phone. Then ask the agent console to refresh the line's messaging settings, which restores the message center number.
+    - If texts to other countries fail, use KB-023.
+  preconditions: The phone has signal and the line is active.
+  escalation: Escalate to L2 Messaging Support if texts still fail after the settings refresh. Include a test number and the exact error.
+
+- kb_id: KB-023
+  title: Cannot text international numbers
+  intent: messaging
+  sub_intents: [sms_not_sent]
+  basis: corpus
+  symptoms:
+    - Texts to friends abroad are not delivered
+    - I can text local numbers but not international ones
+  steps:
+    - Ask the customer to save the number in international format - plus sign, country code, number without the leading 0.
+    - Check that international texting is included in the plan or add the international add-on (KB-049).
+    - Check that international or premium messaging barring is not on in the account features.
+    - If the customer is abroad, this is a roaming issue (KB-057).
+  preconditions: The customer is in the home country and texts a foreign number.
+  escalation: Escalate to L2 Messaging Support if texts to one country fail while international texting is enabled and the format is correct.
+
+- kb_id: KB-024
+  title: Not receiving text messages
+  intent: messaging
+  sub_intents: [sms_not_received]
+  basis: corpus
+  symptoms:
+    - I am not getting texts from some people
+    - Friends say they sent messages but I never got them
+    - Texts stopped arriving after I switched from iPhone to Android
+    - Messages arrive late or not at all
+  steps:
+    - Check that the sender is not blocked and that spam filtering did not move the messages to a spam or unknown senders folder.
+    - Check that the phone storage is not full; delete old conversations if it is.
+    - If the customer moved from an iPhone to another phone, deregister the number from iMessage (on the old iPhone - Settings > Messages > iMessage off, or the Apple deregistration page).
+    - Restart the phone and ask the agent console to refresh the messaging settings.
+    - Ask a friend to send a test text and check if it arrives.
+  preconditions: The line is active and the phone has signal.
+  escalation: Escalate to L2 Messaging Support if test messages from several senders do not arrive after all steps.
+
+- kb_id: KB-025
+  title: Not receiving verification codes or short-code texts
+  intent: messaging
+  sub_intents: [sms_not_received]
+  basis: corpus
+  symptoms:
+    - I don't get the one-time code from my bank
+    - Verification texts never arrive
+    - Short code messages are blocked
+  steps:
+    - Check in the account features that short-code or premium message blocking is off. Some blocking settings also block verification codes.
+    - Check the spam and unknown senders folders on the phone.
+    - Ask the customer to wait 2 minutes and request the code only once; repeated requests can be rate-limited by the sender.
+    - Make sure the number registered with the bank or service is correct and in the right format.
+    - If codes come from abroad while the customer is travelling, check roaming (KB-057).
+  preconditions: Normal texts from people arrive, but codes from services do not.
+  escalation: Escalate to L2 Messaging Support with the sender name and time of the request if blocking is off and codes still do not arrive. For codes from the Union Mobile app itself, use KB-075.
+
+- kb_id: KB-026
+  title: Picture and group messages (MMS) not sending or downloading
+  intent: messaging
+  sub_intents: [mms]
+  basis: corpus
+  symptoms:
+    - Picture messages won't send
+    - Group texts fail or arrive as separate messages
+    - Photos in messages do not download
+    - MMS stuck on downloading
+  steps:
+    - MMS uses mobile data. Turn mobile data on even when using Wi-Fi.
+    - Check the messaging settings. iPhone - Settings > Messages > MMS Messaging and Group Messaging on. Android - Messages app > Settings > Advanced > Auto-download MMS on.
+    - Check the APN settings, including the MMS fields (KB-018).
+    - Very large videos may be too big for MMS; send a smaller file or a link.
+    - Restart the phone and ask the agent console to refresh the messaging settings.
+  preconditions: Normal SMS texts work.
+  escalation: Escalate to L2 Messaging Support if MMS still fails with the correct APN and mobile data on.

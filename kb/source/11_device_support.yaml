@@ -1,0 +1,251 @@
+# Intent: device_support.
+
+- kb_id: KB-080
+  title: Set up voicemail
+  intent: device_support
+  sub_intents: [voicemail]
+  basis: corpus
+  symptoms:
+    - How do I set up my voicemail?
+    - My voicemail box is not set up
+    - People say my voicemail is not activated
+  steps:
+    - Open the Phone app and press and hold 1 on the keypad (or tap Voicemail on iPhone > Set Up Now).
+    - Create a voicemail password of 4 to 10 digits. Do not use 1234 or the account PIN.
+    - Record your name and a greeting, or choose the default greeting.
+    - Make a test call from another phone and leave a message.
+  preconditions: Voicemail is included on the line (shown in the account features).
+  escalation: If the voicemail box cannot be created, use KB-081.
+
+- kb_id: KB-081
+  title: Voicemail not working or voicemail password forgotten
+  intent: device_support
+  sub_intents: [voicemail]
+  basis: corpus
+  symptoms:
+    - I can't access my voicemail
+    - I get a busy signal when I call my voicemail
+    - Forgot my voicemail password
+    - Voicemail messages don't show up
+  steps:
+    - Check that call forwarding settings point to voicemail and were not changed by another app (KB-091).
+    - Reset the voicemail password in the Union Mobile app (Account > Voicemail > Reset password) or in the console.
+    - In the console, send a voicemail settings reset to the phone; this resets voicemail and call forwarding settings and takes a few minutes.
+    - Restart the phone, then call voicemail by pressing and holding 1.
+    - Visual voicemail (iPhone) needs mobile data; turn it on and wait a few minutes for messages to load.
+  preconditions: Voicemail was set up before (otherwise KB-080).
+  escalation: Send to L2 Voice Support if voicemail still fails after the settings reset.
+
+- kb_id: KB-082
+  title: Change the voicemail greeting
+  intent: device_support
+  sub_intents: [voicemail]
+  basis: corpus
+  symptoms:
+    - I want to record a new voicemail greeting
+    - How do I set a custom greeting?
+    - Change my voicemail message
+  steps:
+    - Call voicemail (press and hold 1) and enter the voicemail password.
+    - Open the main menu, choose Personal options, then Greetings.
+    - Record the new greeting, listen to it and save it.
+    - iPhone - Phone app > Voicemail > Greeting > Custom > Record.
+  preconditions: Voicemail is set up.
+  escalation: No escalation needed.
+
+- kb_id: KB-083
+  title: Turn on mobile hotspot (tethering)
+  intent: device_support
+  sub_intents: [hotspot]
+  basis: corpus
+  symptoms:
+    - How do I share my phone's internet with my laptop?
+    - Set up a personal hotspot
+    - Does my plan include hotspot?
+  steps:
+    - Check that the plan includes hotspot data (Union Mobile app > Plan > Plan details). Without it, add a hotspot add-on (KB-049).
+    - iPhone - Settings > Personal Hotspot > Allow Others to Join; set a Wi-Fi password.
+    - Android - Settings > Connections > Mobile Hotspot and Tethering > Mobile Hotspot on; set the network name and password.
+    - Connect the laptop or tablet to the hotspot Wi-Fi network with that password.
+    - Hotspot data is counted against the hotspot allowance; check it in the app Usage tab.
+  preconditions: Mobile data works on the phone (otherwise KB-014).
+  escalation: If devices connect but have no internet, use KB-084.
+
+- kb_id: KB-084
+  title: Hotspot connected but devices have no internet
+  intent: device_support
+  sub_intents: [hotspot]
+  basis: corpus
+  symptoms:
+    - My laptop connects to my hotspot but there is no internet
+    - Hotspot stopped working
+    - Tethering is blocked on my plan
+  steps:
+    - Check that mobile data works on the phone itself.
+    - Check the hotspot allowance in the app; when hotspot data is used up, hotspot is slowed or stopped until the next cycle.
+    - Turn the hotspot off and on, and forget and reconnect the network on the laptop.
+    - Turn off VPN on the phone and Low Data Mode or Data Saver.
+    - Reset network settings on the phone (KB-089).
+  preconditions: Hotspot is included in the plan.
+  escalation: Send to L2 Data Support if hotspot fails with allowance left and mobile data working on the phone.
+
+- kb_id: KB-085
+  title: Set up a new phone on Union Mobile
+  intent: device_support
+  sub_intents: [new_device_setup]
+  basis: corpus
+  symptoms:
+    - I just bought a new phone, how do I set it up?
+    - Move my line to a new phone
+    - Activate my new device
+  steps:
+    - Check the phone is compatible or unlocked (KB-087).
+    - Move the SIM card from the old phone to the new phone, or transfer the eSIM (KB-068).
+    - Turn on the phone and follow the on-screen setup; connect to Wi-Fi when asked.
+    - Transfer data from the old phone (KB-086).
+    - Make a test call, send a text and open a web page on mobile data. If data does not work, check the APN (KB-018).
+    - Set up voicemail again if the phone asks for it (KB-080).
+  preconditions: Line is active.
+  escalation: If the SIM or eSIM is not recognized, use KB-064 or KB-069.
+
+- kb_id: KB-086
+  title: Transfer contacts, photos and data to a new phone
+  intent: device_support
+  sub_intents: [new_device_setup]
+  basis: corpus
+  symptoms:
+    - How do I move my contacts to my new phone?
+    - Transfer photos and apps from my old phone
+    - I want to copy everything to the new device
+  steps:
+    - Back up the old phone first (iPhone - Settings > [your name] > iCloud > iCloud Backup; Android - Settings > Accounts and backup > Back up data).
+    - iPhone to iPhone - use Quick Start by placing the phones next to each other during setup.
+    - Android to Android - during setup choose Copy apps and data, or use the manufacturer's transfer app (for example Smart Switch).
+    - Between iPhone and Android - use the Move to iOS app or the Switch to Android app.
+    - Before giving away or trading in the old phone, sign out of the account lock (Find My iPhone or Google account) and factory reset it.
+  preconditions: Both phones charged and on Wi-Fi.
+  escalation: No escalation needed. Data recovery from broken phones is not covered by this KB.
+
+- kb_id: KB-087
+  title: Check if a phone is compatible or unlocked (IMEI)
+  intent: device_support
+  sub_intents: [new_device_setup]
+  basis: corpus
+  symptoms:
+    - Will my phone work on Union Mobile?
+    - Is my phone unlocked?
+    - Where do I find my IMEI number?
+  steps:
+    - Find the IMEI by dialing *#06# on the phone, or in Settings > About phone (Android) or Settings > General > About (iPhone).
+    - Enter the IMEI in the console compatibility check or in the Union Mobile app (Devices > Check compatibility). It shows 4G, 5G, VoLTE and eSIM support.
+    - Check that the phone is unlocked - a phone locked to another carrier shows "SIM not supported" with a Union Mobile SIM.
+    - If the phone is locked to Union Mobile and the customer wants to use another SIM, use KB-093.
+  preconditions: None.
+  escalation: No escalation needed.
+
+- kb_id: KB-088
+  title: Install a software update on the phone
+  intent: device_support
+  sub_intents: [settings]
+  basis: corpus
+  symptoms:
+    - How do I update my phone software?
+    - I was told to check for updates
+    - Phone is running old software
+  steps:
+    - Connect to Wi-Fi and charge the phone to at least 50%.
+    - iPhone - Settings > General > Software Update > Download and Install.
+    - Android - Settings > Software update (or System > System update) > Download and install.
+    - Restart the phone after the update and check that calls and data work.
+  preconditions: None.
+  escalation: No escalation needed.
+
+- kb_id: KB-089
+  title: Reset network settings
+  intent: device_support
+  sub_intents: [settings]
+  basis: corpus
+  symptoms:
+    - How do I reset network settings?
+    - Restore default mobile network settings
+  steps:
+    - Explain that this erases saved Wi-Fi networks and passwords, Bluetooth pairings and VPN settings, but not photos, apps or contacts.
+    - iPhone - Settings > General > Transfer or Reset iPhone > Reset > Reset Network Settings.
+    - Android - Settings > General management (or System) > Reset > Reset network settings (or Reset Wi-Fi, mobile and Bluetooth).
+    - The phone restarts; reconnect to Wi-Fi and test calls and data.
+  preconditions: Basic steps such as restart and Airplane mode did not help.
+  escalation: No escalation needed.
+
+- kb_id: KB-090
+  title: Turn on Wi-Fi Calling
+  intent: device_support
+  sub_intents: [settings]
+  basis: corpus
+  symptoms:
+    - How do I make calls over Wi-Fi?
+    - Set up Wi-Fi Calling
+    - Wi-Fi Calling option is greyed out
+  steps:
+    - Check that the phone supports Wi-Fi Calling on Union Mobile (KB-087) and that the line has a confirmed emergency address.
+    - Add or update the emergency address in the Union Mobile app (Account > Wi-Fi Calling address).
+    - iPhone - Settings > Phone > Wi-Fi Calling > Wi-Fi Calling on This iPhone.
+    - Android - Settings > Connections > Wi-Fi Calling on (or Phone app > Settings > Wi-Fi Calling).
+    - Restart the phone; the status bar shows "Wi-Fi" next to Union Mobile when it works.
+    - Wi-Fi Calls to home-country numbers are part of the plan; abroad they are charged like calls from home.
+  preconditions: Compatible phone, working Wi-Fi.
+  escalation: Send to L2 Voice Support if the option stays greyed out on a compatible phone after the emergency address is confirmed.
+
+- kb_id: KB-091
+  title: Set up call forwarding and call waiting
+  intent: device_support
+  sub_intents: [settings]
+  basis: corpus
+  symptoms:
+    - How do I forward my calls to another number?
+    - Turn off call forwarding
+    - Call waiting is not working
+  steps:
+    - iPhone - Settings > Phone > Call Forwarding, and Settings > Phone > Call Waiting.
+    - Android - Phone app > Settings > Supplementary services (or Calling accounts) > Call forwarding / Call waiting.
+    - Call forwarding options are Always, When busy, When unanswered and When unreachable. Always forwarding stops the phone from ringing (KB-012).
+    - Forwarded calls to international numbers are charged at international rates.
+    - If changes fail with "Network error", ask the console to refresh voice settings and restart the phone.
+  preconditions: The features are enabled on the line.
+  escalation: Send to L2 Voice Support if settings cannot be changed after the refresh.
+
+- kb_id: KB-092
+  title: Block spam calls and unwanted texts
+  intent: device_support
+  sub_intents: [settings]
+  basis: corpus
+  symptoms:
+    - I keep getting spam calls
+    - How do I block a number?
+    - Robocalls all day from unknown numbers
+    - Unwanted text messages from strangers
+  steps:
+    - Block a single number from the recent calls or messages list (Block this caller / Block contact).
+    - Turn on the free Union Mobile Call Protect feature in the app (Account > Call Protect) to label or block suspected spam calls.
+    - iPhone - Settings > Phone > Silence Unknown Callers. Android - Phone app > Settings > Caller ID and spam protection.
+    - Report spam texts with the Report junk option in the messages app.
+    - Never share codes, PINs or card details with unknown callers; Union Mobile never asks for a full PIN in an unsolicited call.
+  preconditions: None.
+  escalation: If the calls are threatening or the customer has been tricked into sharing account details, follow KB-102 and advise contacting the police.
+
+- kb_id: KB-093
+  title: Unlock your phone to use another carrier's SIM
+  intent: device_support
+  sub_intents: [settings]
+  basis: general
+  symptoms:
+    - I want to unlock my phone
+    - Can I use another SIM card in my Union Mobile phone?
+    - Phone says SIM not supported with a foreign SIM
+  steps:
+    - Check the unlock eligibility in the console - the phone must be fully paid and active on Union Mobile for at least 60 days, and not reported lost or stolen.
+    - Submit the unlock request in the console or in the Union Mobile app (Devices > Unlock).
+    - iPhone unlocks are applied remotely; the customer inserts the other SIM and follows the prompts.
+    - Android phones receive an unlock notification or need a restart with the new SIM inserted.
+    - Unlocks are usually completed within 2 business days.
+  preconditions: Device bought from Union Mobile.
+  escalation: Send to Device Support L2 if the unlock is approved but not applied after 2 business days.

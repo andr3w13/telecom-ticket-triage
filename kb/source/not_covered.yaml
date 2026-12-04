@@ -1,0 +1,134 @@
+# Topics that are deliberately NOT covered by the KB.
+# The generator must refuse (and recommend L2 escalation) for these questions.
+# Most topics come from real client requests in the talkmap corpus (basis: corpus).
+# `nearest_intent` is the taxonomy intent a classifier will probably predict, so these
+# queries are "hard negatives" for retrieval: an article of that intent will be found,
+# but it does not answer the question.
+# Used by: kb/COVERAGE.md (generated), P5 unanswerable eval set, P4 dev set (answerable: false).
+
+- topic: Device insurance and damage claims
+  nearest_intent: device_support
+  basis: corpus
+  reason: Insurance terms, deductibles and claim process are a separate product; agents transfer to the insurance partner.
+  examples:
+    - I'm calling to file a claim for my damaged device under my insurance plan.
+    - How much is the deductible on my device protection plan if I crack my screen?
+- topic: Hardware repair (battery, charging port, screen, camera)
+  nearest_intent: device_support
+  basis: corpus
+  reason: Hardware diagnosis and repair are done by repair centers; KB only says "refer to device repair".
+  examples:
+    - My phone's battery drains in two hours, can you replace it?
+    - My charging port is loose and the phone doesn't charge properly.
+    - The camera on my phone shows a black screen when I open it.
+- topic: Accessories and device purchase advice
+  nearest_intent: plan_change
+  basis: corpus
+  reason: Product catalogue and stock change constantly; no stable instructions.
+  examples:
+    - Which gaming controller accessory works best with my phone?
+    - Do you sell a battery case that fits the Galaxy S21?
+- topic: Third-party apps, games, streaming and cloud services
+  nearest_intent: mobile_data
+  basis: corpus
+  reason: App-level problems (game bugs, cloud storage sync, music downloads) belong to the app developer, not to the operator.
+  examples:
+    - My game keeps freezing and has bugs while I play online.
+    - I can't download songs for offline playback, it says there is not enough storage.
+    - My cloud storage won't sync between my laptop and my phone.
+- topic: Contactless payments and mobile wallet
+  nearest_intent: payment
+  basis: corpus
+  reason: NFC payments in stores are handled by the bank and wallet provider; this is not a payment of the Union Mobile bill.
+  examples:
+    - My contactless payments with my phone keep getting declined at the store.
+    - Google Pay stopped working at the coffee shop.
+- topic: Cyber insurance and identity theft insurance policies
+  nearest_intent: account
+  basis: corpus
+  reason: Insurance coverage questions are outside the support KB.
+  examples:
+    - Does my cyber insurance cover me if my data is stolen while I'm abroad?
+- topic: Power outages, streetlights and other non-telecom utilities
+  nearest_intent: network_coverage
+  basis: corpus
+  reason: Not a telecom service; customer should contact the utility company.
+  examples:
+    - I'm calling to report a power outage at my house, it's been out for an hour.
+    - There's a streetlight near my house that has been out for days.
+- topic: Home internet, fiber and router installation
+  nearest_intent: mobile_data
+  basis: general
+  reason: Fixed broadband is not part of the mobile taxonomy.
+  examples:
+    - When can a technician install fiber internet in my apartment?
+    - My home Wi-Fi router keeps rebooting, can you send a new one?
+- topic: Device financing terms and credit checks
+  nearest_intent: plan_change
+  basis: general
+  reason: Credit decisions and financing contracts need the Sales/Credit team.
+  examples:
+    - Why was my credit check declined when I tried to finance a new phone?
+    - Can I change my device payment plan from 24 to 36 months?
+- topic: Business services (device management, fleet policies, content filtering)
+  nearest_intent: account
+  basis: corpus
+  reason: Business accounts have dedicated account managers and contracts.
+  examples:
+    - I need to set up content filtering on all our company phones.
+    - How do I enroll our employees' devices in mobile device management?
+- topic: Parental controls and child safety settings
+  nearest_intent: device_support
+  basis: corpus
+  reason: Not covered yet; needs a separate product article.
+  examples:
+    - How do I set up parental controls on my child's phone to block websites?
+- topic: Accessibility and assistive technology features
+  nearest_intent: device_support
+  basis: corpus
+  reason: Device-specific accessibility features are not covered.
+  examples:
+    - I'm having trouble with screen reader features on my phone, can you help?
+    - Do you have hearing aid compatible phones and settings for TTY?
+- topic: Emergency calling (911) failures
+  nearest_intent: call_quality
+  basis: general
+  reason: Safety-critical; must always be escalated immediately, never answered from a draft.
+  examples:
+    - My phone couldn't call 911 during an emergency last night.
+- topic: Legal and law-enforcement requests (call records, subpoenas)
+  nearest_intent: account
+  basis: general
+  reason: Handled only by the Legal team.
+  examples:
+    - My lawyer needs my call records from last year for a court case.
+- topic: Complaints about staff and formal complaint process
+  nearest_intent: other
+  basis: corpus
+  reason: Complaints are logged and routed to Customer Relations, no troubleshooting steps exist.
+  examples:
+    - I want to file a formal complaint about the rude representative I spoke with yesterday.
+- topic: Store appointments, store hours and in-store repairs booking
+  nearest_intent: other
+  basis: corpus
+  reason: Store data changes and is not in the KB.
+  examples:
+    - What time does the Union Mobile store downtown close on Sunday?
+- topic: GPS navigation and location apps
+  nearest_intent: device_support
+  basis: corpus
+  reason: App and device location features are not operator services.
+  examples:
+    - My GPS navigation app shows the wrong location all the time.
+- topic: Recycling and disposal of old devices
+  nearest_intent: device_support
+  basis: corpus
+  reason: Recycling programs are not in the KB.
+  examples:
+    - Does Union Mobile have a program to recycle my old broken phone?
+- topic: Smart home, IoT and connected sensors
+  nearest_intent: plan_change
+  basis: corpus
+  reason: IoT connectivity products are outside the consumer KB.
+  examples:
+    - I use connected sensors to monitor my farm and they keep losing connection.

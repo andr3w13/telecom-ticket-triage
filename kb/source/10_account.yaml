@@ -1,0 +1,180 @@
+# Intent: account.
+
+- kb_id: KB-070
+  title: Update name, address or email on the account
+  intent: account
+  sub_intents: [personal_data]
+  basis: corpus
+  symptoms:
+    - I moved and need to change my address
+    - Update my email address on the account
+    - My name is spelled wrong on my bill
+    - Change my billing address
+  steps:
+    - Verify the customer's identity.
+    - Address and email - Union Mobile app > Account > Profile > Edit, or update in the console.
+    - The service address is used for taxes and emergency location, so update it as well as the billing address after a move.
+    - Name corrections need photo ID; a legal name change needs the supporting document and is done in a store or by the console document upload.
+    - Confirm the change by sending a notification to the old and new email address.
+  preconditions: Account holder or authorized user (authorized users cannot change the account holder's name).
+  escalation: Send to Account Services L2 for legal name changes or if the identity check fails.
+
+- kb_id: KB-071
+  title: Change your phone number
+  intent: account
+  sub_intents: [personal_data]
+  basis: corpus
+  symptoms:
+    - I want a new phone number
+    - Can I change my number because of unwanted calls?
+    - Get a different number for my line
+  steps:
+    - Verify the customer's identity.
+    - In the console, choose Change number and offer available numbers in the customer's area code.
+    - Explain that the change is immediate, the old number cannot be recovered later and contacts must be informed.
+    - Restart the phone after the change. Update the number in banking apps and two-factor authentication services.
+    - If the reason is spam calls, also offer call blocking (KB-092).
+  preconditions: Account holder. Prepaid and postpaid lines.
+  escalation: No escalation needed. A fee may apply according to the console; repeated changes go to Account Services L2.
+
+- kb_id: KB-072
+  title: Protect your account and personal data
+  intent: account
+  sub_intents: [personal_data]
+  basis: corpus
+  symptoms:
+    - I'm worried about the security of my account
+    - How do I keep my personal information safe?
+    - I want a copy of the personal data you hold about me
+  steps:
+    - Set a strong account PIN that is not 1234 or a birth date (KB-073) and a unique app password.
+    - Turn on sign-in verification in the app (Account > Security).
+    - Turn on port-out protection so the number cannot be moved without the account holder (Account > Security > Number lock).
+    - Explain that Union Mobile never asks for the full PIN by text or email.
+    - For a copy of personal data, submit a data request in Account > Privacy > Request my data; it is prepared within 30 days.
+  preconditions: Account holder.
+  escalation: If the customer reports a possible account takeover, follow KB-102. Data deletion requests go to the Privacy team.
+
+- kb_id: KB-073
+  title: Forgot or reset the account PIN
+  intent: account
+  sub_intents: [access_pin]
+  basis: corpus
+  symptoms:
+    - I forgot my account PIN
+    - My PIN is not working
+    - How do I change my account PIN?
+  steps:
+    - The account PIN is used to verify identity with support and in stores; it is different from the SIM PIN (KB-066).
+    - If the customer can sign in to the app - Account > Security > Account PIN > Reset.
+    - If not, verify identity with a one-time code sent to the account phone number or email, then set a new 4-8 digit PIN in the console.
+    - Do not read the old PIN to the customer.
+    - After 3 wrong PIN attempts on a call, verification is locked for 30 minutes (KB-074 explains sign-in lockouts).
+  preconditions: The customer can receive a one-time code or bring photo ID to a store.
+  escalation: Send to Account Services L2 if the customer cannot receive codes and cannot visit a store.
+
+- kb_id: KB-074
+  title: Cannot sign in to the Union Mobile app or My Account
+  intent: account
+  sub_intents: [access_pin]
+  basis: corpus
+  symptoms:
+    - I can't log in to my account
+    - I forgot my password for the app
+    - My account is locked after too many attempts
+    - The app says my password is wrong
+  steps:
+    - On the sign-in screen tap "Forgot password" and follow the reset link sent by text or email.
+    - After 5 failed attempts sign-in is locked for 30 minutes; wait and use the reset link instead of guessing.
+    - Check that the customer uses the phone number or email registered on the account.
+    - Update the app, or try signing in on the website in a private browser window.
+    - If the customer no longer has access to the registered email, verify identity and update the email in the console (KB-070).
+  preconditions: Account holder or authorized user with their own login.
+  escalation: Send to Digital Support L2 if the reset link does not arrive or the account stays locked after 30 minutes.
+
+- kb_id: KB-075
+  title: Sign-in verification code not received
+  intent: account
+  sub_intents: [access_pin]
+  basis: corpus
+  symptoms:
+    - I'm not getting the verification code to log in
+    - Two-factor code from Union Mobile never arrives
+    - The app says the code is invalid
+  steps:
+    - Check that the code is sent to the right number or email (Account > Security in the console).
+    - Codes expire after 10 minutes; ask for one new code and use only the latest.
+    - Check the spam folder for emails and the blocked senders list for texts.
+    - If texts are not arriving at all, troubleshoot with KB-024.
+    - As an alternative, send the code by email or verify identity on the call and give a temporary access link.
+  preconditions: Sign-in verification is on.
+  escalation: Send to Digital Support L2 if no code arrives by text or email.
+
+- kb_id: KB-076
+  title: Transfer ownership of a line to another person
+  intent: account
+  sub_intents: [ownership]
+  basis: general
+  symptoms:
+    - I want to transfer my line to my son
+    - Move my number to someone else's account
+    - Change the account holder
+  steps:
+    - Both the current owner and the new owner must agree; the current owner verifies identity and the new owner provides ID and a payment method.
+    - Start the transfer in the console (Transfer of responsibility); the new owner gets a text to accept within 7 days.
+    - The current owner must pay any balance due on the line, including the device installment balance, or the new owner must agree to take it over.
+    - After the transfer, the number moves to the new owner's account and new bills go to them.
+  preconditions: Line in good standing.
+  escalation: Send to Account Services L2 for transfers after the account holder has died, or for business-to-personal transfers.
+
+- kb_id: KB-077
+  title: Add or remove an authorized user
+  intent: account
+  sub_intents: [ownership]
+  basis: general
+  symptoms:
+    - Can my wife manage the account?
+    - Add an authorized user to my account
+    - Remove someone's access to my account
+  steps:
+    - Only the account holder can add or remove authorized users.
+    - Union Mobile app > Account > Users > Add authorized user; enter the person's name and set their own PIN.
+    - Authorized users can make payments, change plans and add lines, but cannot transfer ownership or cancel the account.
+    - To remove a user, select the user and choose Remove; the change is immediate.
+  preconditions: Account holder verified.
+  escalation: No escalation needed.
+
+- kb_id: KB-078
+  title: Cancel Union Mobile service
+  intent: account
+  sub_intents: [cancellation]
+  basis: corpus
+  symptoms:
+    - I want to cancel my service
+    - Close my account
+    - I'm moving and want to cancel my plan
+  steps:
+    - Verify that the caller is the account holder.
+    - Ask about the reason and, if appropriate, offer options - cheaper plan (KB-048), temporary suspension (KB-079), or a fix for the issue.
+    - If the customer wants to keep the number with another carrier, do not cancel - the new carrier ports it out (KB-096). Cancelling first can lose the number.
+    - Explain the final bill - prorated refund for unused days (KB-036), remaining device installment balance, and any early termination fee shown in the console.
+    - Process the cancellation with the date the customer chooses and send the confirmation number.
+  preconditions: Account holder.
+  escalation: Send to Retention L2 if the customer asks for fee waivers or wants to cancel because of a complaint that is not resolved.
+
+- kb_id: KB-079
+  title: Temporarily suspend service instead of cancelling
+  intent: account
+  sub_intents: [cancellation]
+  basis: corpus
+  symptoms:
+    - I'm going away for a few months, can I pause my line?
+    - Suspend my service temporarily
+    - I don't need my phone for a while but want to keep my number
+  steps:
+    - A line can be suspended for up to 90 days once per 12 months to keep the number.
+    - During suspension the line cannot make or receive calls, texts or data, and a reduced monthly fee is charged as shown in the console.
+    - Set the suspension start and end dates; the line restarts automatically on the end date.
+    - For a lost or stolen phone use KB-098 instead (no fee).
+  preconditions: Account holder, account in good standing.
+  escalation: Send to Account Services L2 for suspensions longer than 90 days.

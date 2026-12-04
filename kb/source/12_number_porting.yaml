@@ -1,0 +1,71 @@
+# Intent: number_porting.
+
+- kb_id: KB-094
+  title: Bring your number to Union Mobile (port-in)
+  intent: number_porting
+  sub_intents: [port_in]
+  basis: general
+  symptoms:
+    - I want to switch to Union Mobile and keep my number
+    - How do I transfer my number from my old carrier?
+    - Move my number to Union Mobile
+  steps:
+    - Do not cancel the service with the old carrier; it ends automatically when the transfer completes.
+    - Ask the customer for the account number and the transfer PIN (number transfer PIN) from the old carrier, and the name and address on that account.
+    - Enter the port-in request in the console or app when activating the new SIM or eSIM.
+    - Most transfers complete within 24 hours and can take up to 3 business days. The customer receives a text when it is done.
+    - Restart the phone after the transfer; until then the old SIM keeps working.
+  preconditions: The number is active with the old carrier.
+  escalation: If the transfer is not completed after 3 business days or is rejected, use KB-095.
+
+- kb_id: KB-095
+  title: Number transfer (port-in) delayed or rejected
+  intent: number_porting
+  sub_intents: [port_in]
+  basis: general
+  symptoms:
+    - My number transfer is taking too long
+    - Port request rejected
+    - I still have a temporary number
+  steps:
+    - Check the port status and the rejection reason in the console.
+    - Most rejections come from a wrong account number, transfer PIN, name or ZIP code; correct the data with the customer and resubmit.
+    - If the old carrier's account has port-out protection, the customer must turn it off with the old carrier.
+    - If the request is pending more than 3 business days, add a note and escalate.
+  preconditions: A port-in request was submitted (KB-094).
+  escalation: Send to Porting L2 if the request is pending more than 3 business days or is rejected twice.
+
+- kb_id: KB-096
+  title: Get a transfer PIN to move your number to another carrier (port-out)
+  intent: number_porting
+  sub_intents: [port_out]
+  basis: corpus
+  symptoms:
+    - I'm switching to another provider and want to keep my number
+    - What is my number transfer PIN?
+    - How do I port my number out of Union Mobile?
+  steps:
+    - Verify that the caller is the account holder.
+    - Generate a number transfer PIN in the Union Mobile app (Account > Number transfer PIN) or in the console. It is valid for 7 days.
+    - Give the customer the account number shown on the bill together with the transfer PIN.
+    - If port-out protection (Number lock) is on, the account holder must turn it off first (KB-072).
+    - Tell the customer not to cancel the Union Mobile line; it closes automatically when the new carrier completes the transfer.
+  preconditions: Account holder, line active.
+  escalation: Send to Retention L2 only if the customer asks for an offer to stay. Do not delay the transfer PIN.
+
+- kb_id: KB-097
+  title: Final bill after moving your number to another carrier
+  intent: number_porting
+  sub_intents: [port_out]
+  basis: general
+  symptoms:
+    - I moved my number to another provider, do I still have to pay?
+    - Got a bill after porting out
+    - What happens to my account after switching carriers?
+  steps:
+    - When the transfer completes, the line is closed and a final bill is issued for the last days of service.
+    - The final bill includes prorated service (KB-036), remaining device installment balance and any early termination fee shown in the console.
+    - If other lines remain on the account, the account stays open with those lines.
+    - Recurring add-ons and AutoPay stop for the closed line.
+  preconditions: Port-out completed.
+  escalation: Send to Billing L2 if the customer disputes the final bill.

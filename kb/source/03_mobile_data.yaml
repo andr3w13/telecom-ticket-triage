@@ -1,0 +1,155 @@
+# Intent: mobile_data.
+
+- kb_id: KB-014
+  title: Mobile data not working
+  intent: mobile_data
+  sub_intents: [no_internet]
+  basis: corpus
+  symptoms:
+    - No internet on mobile data, only on Wi-Fi
+    - Web pages and apps do not load on 4G or 5G
+    - Data connection stopped working but calls are fine
+    - Phone shows LTE but nothing loads
+  steps:
+    - Check that mobile data is on. iPhone - Settings > Cellular > Cellular Data. Android - Settings > Connections > Data usage > Mobile data.
+    - Turn Wi-Fi off while testing so the phone really uses mobile data.
+    - Check the usage in the Union Mobile app. If the data allowance is used up, data may be paused or slowed (KB-017, KB-020).
+    - Turn Airplane mode on and off, then restart the phone.
+    - Check the APN settings (KB-018), especially if the phone was bought from another carrier.
+    - Turn off any VPN and test again.
+    - Reset network settings (KB-089).
+  preconditions: The phone has signal and calls work, but mobile data does not. If there is no signal at all, use KB-001.
+  escalation: Escalate to L2 Data Support if data still fails with correct APN, data allowance available and an active line. Record the phone model and the time of the last successful connection.
+
+- kb_id: KB-015
+  title: Mobile data works only in some apps
+  intent: mobile_data
+  sub_intents: [no_internet]
+  basis: general
+  symptoms:
+    - Some apps work on mobile data but others say no connection
+    - App only works on Wi-Fi
+    - Streaming app does not load on data but the browser works
+  steps:
+    - iPhone - Settings > Cellular, scroll to the app list and turn mobile data on for the app.
+    - Android - Settings > Apps > choose the app > Mobile data and Wi-Fi > turn on Background data and Allow data usage while Data Saver is on.
+    - Turn off Data Saver or Low Data Mode and test again.
+    - Check the app's own settings for a "Wi-Fi only" option (common in streaming and backup apps).
+    - Update the app, or clear its cache (Android - Settings > Apps > app > Storage > Clear cache).
+  preconditions: Mobile data works in the browser or other apps.
+  escalation: No network escalation. If one app fails everywhere, the customer should contact the app developer; app problems are not covered by this KB.
+
+- kb_id: KB-016
+  title: Slow mobile data speeds
+  intent: mobile_data
+  sub_intents: [slow_speed]
+  basis: corpus
+  symptoms:
+    - Internet on my phone is very slow
+    - Videos keep buffering on mobile data
+    - Web pages take a long time to load
+    - Data speed dropped recently
+  steps:
+    - Check whether the high-speed allowance is used up in the Union Mobile app (Usage). If yes, speeds are reduced until the next billing cycle - use KB-017.
+    - Run a speed test in two different places to see if slowness is tied to one location (KB-002) or busy hours.
+    - Check the network mode and turn on 5G or LTE (KB-005).
+    - Turn off Low Data Mode, Data Saver and any VPN.
+    - Restart the phone and install pending software updates (KB-088).
+    - Reset network settings if speeds are still slow everywhere (KB-089).
+  preconditions: Mobile data works but is slow.
+  escalation: Escalate to Network Engineering if speed tests are slow in several places, the allowance is not used up and the phone is up to date. Attach speed test results with time and place.
+
+- kb_id: KB-017
+  title: Data slowed down after using the high-speed allowance (throttling)
+  intent: mobile_data
+  sub_intents: [data_limit, slow_speed]
+  basis: corpus
+  symptoms:
+    - I think my data is being throttled
+    - Data became very slow near the end of the month
+    - I got a text saying my high-speed data is used up
+    - Speeds dropped after I used a lot of data
+  steps:
+    - Check the data usage for the current cycle in the agent console or the Union Mobile app (Usage).
+    - Explain that after the plan's high-speed allowance is used, speeds are reduced until the next billing cycle starts.
+    - Show the date when the next cycle starts and full speed returns.
+    - Offer a Data Boost to restore high speed now (KB-020) or a plan with a bigger allowance (KB-046).
+    - If usage looks too high, help the customer find apps that use most data (KB-021).
+  preconditions: The plan has a high-speed data allowance and the customer used it up.
+  escalation: Escalate to Billing L2 if the customer disputes the usage records (for example, usage shown while the phone was switched off).
+
+- kb_id: KB-018
+  title: Set up the Union Mobile APN settings
+  intent: mobile_data
+  sub_intents: [apn_settings]
+  basis: corpus
+  symptoms:
+    - Mobile data does not work on a phone from another carrier
+    - Picture messages and data fail after inserting a new SIM
+    - I was told to check my APN settings
+    - Access point name is missing or wrong
+  steps:
+    - Ask the customer to open the APN screen. Android - Settings > Connections (or Network & internet) > Mobile networks > Access Point Names. iPhone - Settings > Cellular > Cellular Data Network (only shown if the phone allows editing).
+    - On Android, first try Menu > Reset to default; most phones load the Union Mobile APN automatically.
+    - If no Union Mobile APN appears, add a new APN with the values shown in the Union Mobile app under Support > Network settings > APN, then save and select it.
+    - Restart the phone so the new APN is used.
+    - Test mobile data with Wi-Fi off, then send a picture message to test MMS.
+  preconditions: The phone is unlocked or a Union Mobile phone, and the line has data in the plan.
+  escalation: Escalate to L2 Data Support if data does not work with the correct APN on a supported phone. Do not give APN values from memory; use the values in the app or agent console.
+
+- kb_id: KB-019
+  title: Check data usage and set data alerts
+  intent: mobile_data
+  sub_intents: [data_limit]
+  basis: corpus
+  symptoms:
+    - How much data have I used this month?
+    - I keep going over my data limit and don't know why
+    - I want a warning before I run out of data
+    - How do I monitor my data usage?
+  steps:
+    - In the Union Mobile app or My Account on the website, open the Data Usage tab to see usage for the current billing cycle.
+    - Set usage alerts in the Alerts tab, for example at 75% and 90% of the allowance.
+    - On the phone, check per-app usage. Android - Settings > Connections > Data usage > Mobile data usage. iPhone - Settings > Cellular.
+    - Note that phone counters and Union Mobile counters can differ because the billing cycle dates are different; the Union Mobile figure is used for billing.
+    - If the customer often runs out, suggest KB-021 to reduce usage or a bigger plan (KB-046).
+  preconditions: Any plan with a data allowance.
+  escalation: No escalation needed unless the customer disputes the usage, then send to Billing L2.
+
+- kb_id: KB-020
+  title: "Buy extra data: Data Boost and data packs"
+  intent: mobile_data
+  sub_intents: [data_limit]
+  basis: corpus
+  symptoms:
+    - I ran out of data before the end of the month
+    - How can I get more data right now?
+    - I want to buy a data pack
+    - Data stopped after reaching my limit
+  steps:
+    - Check the current usage and the date the next cycle starts.
+    - Offer a one-time Data Boost or data pack from the Union Mobile app (Plan > Add data) or add it in the agent console.
+    - Explain that a Data Boost is charged once on the next bill and expires at the end of the current billing cycle; unused boost data does not roll over.
+    - Confirm the purchase and ask the customer to restart mobile data after a few minutes.
+    - If the customer buys boosts every month, suggest a plan with more data (KB-046).
+  preconditions: Postpaid or prepaid line with an active data plan. Prepaid customers need enough balance (KB-043).
+  escalation: Escalate to Billing L2 if a purchased boost is not applied within 1 hour.
+
+- kb_id: KB-021
+  title: Reduce mobile data usage
+  intent: mobile_data
+  sub_intents: [data_limit]
+  basis: corpus
+  symptoms:
+    - My data runs out too fast
+    - Which apps use the most data?
+    - How can I use less data?
+  steps:
+    - Use Wi-Fi whenever it is available at home and at work.
+    - Find the apps that use most data (KB-019) and turn off mobile data for apps that do not need it.
+    - Turn on Data Saver (Android) or Low Data Mode (iPhone - Settings > Cellular > Cellular Data Options).
+    - Lower video quality in streaming apps and turn off autoplay in social media apps.
+    - Turn off automatic app updates and photo backup over mobile data.
+    - On iPhone, turn off Wi-Fi Assist (Settings > Cellular) so the phone does not switch to mobile data when Wi-Fi is weak.
+  preconditions: Any plan with limited data.
+  escalation: No escalation needed.
