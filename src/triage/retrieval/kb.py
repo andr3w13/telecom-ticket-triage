@@ -192,8 +192,7 @@ def validate_kb(records: list[dict[str, Any]], taxonomy: dict[str, list[str]]) -
     lo, hi = LIMITS["kb_size"]
     if not lo <= len(articles) <= hi:
         warnings.append(f"KB has {len(articles)} articles, target is {lo}-{hi}")
-    if [a.kb_id for a in articles] != sorted(ids):
-        warnings.append("articles are not ordered by kb_id")
+    # Source files are grouped by intent, so kb_ids need not be in order there; kb.jsonl is sorted on write.
 
     return {"errors": errors, "warnings": warnings, "articles": articles, "basis": basis, "coverage": coverage}
 
@@ -223,7 +222,8 @@ def render_coverage_md(report: dict[str, Any], not_covered: list[dict[str, Any]]
         f"- Статей: **{len(arts)}**; опираются на корпус (`basis: corpus`): **{n_corpus}**, "
         f"на общие знания (`basis: general`): **{len(arts) - n_corpus}**.",
         f"- Покрыто sub-intent: **{sum(1 for v in report['coverage'].values() if v)} / {len(report['coverage'])}** "
-        "(все, кроме `other/*`).",
+        "(все, кроме `other/*`)"
+        + (f"; таксономия **v{report['taxonomy_version']}**." if "taxonomy_version" in report else "."),
         "- `basis: corpus` — симптомы и шаги взяты из реальных реплик клиентов и советов агентов корпуса "
         "talkmap (без PII); `general` — общие знания о поддержке мобильной связи.",
         "",
@@ -260,19 +260,40 @@ def render_coverage_md(report: dict[str, Any], not_covered: list[dict[str, Any]]
     return "\n".join(lines)
 
 
-def run_build_kb(config_name: str = "retrieval", check_only: bool = False, strict: bool = True) -> dict[str, Any]:
+def load_taxonomy(path: str | Path = "configs/taxonomy.yaml") -> dict[str, Any]:
+    """Read a taxonomy file: ``{"version": int, "intents": {intent: [sub_intent, ...]}, ...}``.
+
+    A file without ``version`` is treated as v0.
+    """
+    with resolve_path(path).open(encoding="utf-8") as f:
+        tax = yaml.safe_load(f) or {}
+    if not isinstance(tax.get("intents"), dict):
+        raise ValueError(f"{path}: taxonomy file has no 'intents' mapping")
+    tax.setdefault("version", 0)
+    return tax
+
+
+def run_build_kb(
+    config_name: str = "retrieval",
+    check_only: bool = False,
+    strict: bool = True,
+    taxonomy_path: str | Path | None = None,
+) -> dict[str, Any]:
     """CLI hook for ``build-kb``: validate ``kb/source`` and write ``kb/kb.jsonl`` + ``kb/COVERAGE.md``.
 
     Args:
-        config_name: retrieval config name (keys ``kb_path``, ``kb_source_dir``, ``coverage_path``).
+        config_name: retrieval config name (keys ``kb_path``, ``kb_source_dir``, ``coverage_path``,
+            ``taxonomy_path``, ``kb_taxonomy_version``).
         check_only: only validate the existing ``kb.jsonl`` (no source, nothing is written).
         strict: raise ``ValueError`` if validation finds errors.
+        taxonomy_path: override of ``cfg["taxonomy_path"]`` (default ``configs/taxonomy.yaml``).
 
     Returns:
-        The validation report (see :func:`validate_kb`) plus ``written`` paths.
+        The validation report (see :func:`validate_kb`) plus ``written`` paths and ``taxonomy_version``.
     """
     cfg = load_config(config_name)
-    taxonomy = load_config("taxonomy")["intents"]
+    tax_path = taxonomy_path or cfg.get("taxonomy_path", "configs/taxonomy.yaml")
+    tax = load_taxonomy(tax_path)
     kb_path = cfg.get("kb_path", "kb/kb.jsonl")
     source_dir = cfg.get("kb_source_dir", "kb/source")
 
@@ -280,7 +301,15 @@ def run_build_kb(config_name: str = "retrieval", check_only: bool = False, stric
         records = [a.model_dump() for a in load_kb(kb_path)]
     else:
         records = load_kb_source(source_dir)
-    report = validate_kb(records, taxonomy)
+    report = validate_kb(records, tax["intents"])
+    report["taxonomy_version"] = tax["version"]
+    expected = cfg.get("kb_taxonomy_version")
+    if expected is not None and tax["version"] != expected:
+        report["errors"].insert(
+            0,
+            f"taxonomy: {tax_path} is v{tax['version']}, but the KB is labeled for v{expected}; "
+            "use the matching taxonomy file (taxonomy_path=...) or relabel kb/source",
+        )
     for w in report["warnings"]:
         print(f"[build-kb] WARNING {w}")
     for e in report["errors"]:
@@ -298,7 +327,8 @@ def run_build_kb(config_name: str = "retrieval", check_only: bool = False, stric
 
     n_cov = sum(1 for v in report["coverage"].values() if v)
     print(
-        f"[build-kb] articles={len(report['articles'])} sub_intents covered={n_cov}/{len(report['coverage'])} "
+        f"[build-kb] taxonomy=v{tax['version']} ({tax_path}) articles={len(report['articles'])} "
+        f"sub_intents covered={n_cov}/{len(report['coverage'])} "
         f"errors={len(report['errors'])} warnings={len(report['warnings'])}"
     )
     for p in report["written"]:

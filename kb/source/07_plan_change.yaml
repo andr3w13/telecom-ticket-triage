@@ -1,4 +1,4 @@
-# Intent: plan_change.
+# Intent: plan_change (taxonomy v1). KB-047 (device upgrade eligibility) is equipment/purchase_upgrade.
 
 - kb_id: KB-046
   title: Upgrade to a bigger plan
@@ -19,23 +19,23 @@
   escalation: Send to Sales L2 for business accounts or plans not shown in the app.
 
 - kb_id: KB-047
-  title: Phone upgrade eligibility and trade-in
-  intent: plan_change
-  sub_intents: [upgrade]
+  title: Phone upgrade eligibility
+  intent: equipment
+  sub_intents: [purchase_upgrade]
   basis: corpus
   symptoms:
     - Am I eligible for a new phone?
-    - I want to upgrade my phone
-    - Can I trade in my old phone?
+    - I want to upgrade my phone to a newer model
     - When can I get a device upgrade?
+    - Do I have to pay off my current phone before upgrading?
   steps:
     - Check upgrade eligibility in the console or Union Mobile app > Devices > Upgrade. It depends on the remaining device balance and the account standing.
     - If the device is not paid off, explain the remaining balance and the option to pay it off to upgrade now.
-    - For trade-in, ask for the model and condition; the app shows the estimated trade-in value after a short questionnaire.
-    - Explain that the trade-in value is confirmed only after the old phone is inspected.
-    - Remind the customer to back up data and remove the account lock (Find My) from the old phone before trading it in (KB-086).
+    - Help the customer choose and order the new phone, with device financing if needed (KB-106).
+    - Offer a trade-in of the old phone to lower the price (KB-111).
+    - If the customer has a device protection plan, it can be moved to the new phone (KB-110).
   preconditions: Postpaid account in good standing.
-  escalation: Send to Sales L2 if the eligibility shown in the app and in the console do not match. Device insurance and repair questions are not covered by this KB.
+  escalation: Send to Sales L2 if the eligibility shown in the app and in the console do not match.
 
 - kb_id: KB-048
   title: Downgrade to a cheaper plan

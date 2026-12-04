@@ -295,7 +295,8 @@ def run_eval_retrieval(
 
         if noise_sweep:
             r = base.with_overrides(method=method, use_intent_filter=True)
-            all_intents = [i for i in load_config("taxonomy")["intents"] if i != "other"]
+            # wrong intents are drawn from the KB's own intents (= the taxonomy the KB is labeled for)
+            all_intents = sorted({a.intent for a in r.articles})
             sweep = {}
             for p in eval_cfg.get("intent_noise_p", [0.0, 0.1, 0.2, 0.3, 0.5]):
                 m, _ = evaluate(r, examples, ks, intents=noisy_intents(examples, float(p), all_intents, seed))

@@ -1,4 +1,4 @@
-# Intent: sim_esim.
+# Intent: sim_esim (taxonomy v1: puk_locked -> replacement, esim_transfer -> activation).
 
 - kb_id: KB-061
   title: Activate a new Union Mobile SIM card
@@ -76,7 +76,7 @@
 - kb_id: KB-065
   title: "SIM locked: wrong PIN entered and PUK code required"
   intent: sim_esim
-  sub_intents: [puk_locked]
+  sub_intents: [replacement]
   basis: general
   symptoms:
     - My phone asks for a PUK code
@@ -94,7 +94,7 @@
 - kb_id: KB-066
   title: Turn the SIM PIN on or off, or change it
   intent: sim_esim
-  sub_intents: [puk_locked]
+  sub_intents: [replacement]
   basis: general
   symptoms:
     - How do I remove the PIN request when my phone starts?
@@ -111,7 +111,7 @@
 - kb_id: KB-067
   title: Set up an eSIM on your phone
   intent: sim_esim
-  sub_intents: [activation, esim_transfer]
+  sub_intents: [activation]
   basis: general
   symptoms:
     - How do I activate an eSIM?
@@ -130,7 +130,7 @@
 - kb_id: KB-068
   title: Move an eSIM to a new phone
   intent: sim_esim
-  sub_intents: [esim_transfer]
+  sub_intents: [activation]
   basis: general
   symptoms:
     - I got a new phone, how do I move my eSIM?
@@ -148,7 +148,7 @@
 - kb_id: KB-069
   title: eSIM deleted or not working after a phone reset
   intent: sim_esim
-  sub_intents: [esim_transfer]
+  sub_intents: [activation]
   basis: general
   symptoms:
     - I deleted my eSIM by mistake

@@ -1,4 +1,4 @@
-# Intent: billing.
+# Intent: billing (taxonomy v1). KB-030 (fraudulent charges) is security_fraud/account_compromised.
 
 - kb_id: KB-027
   title: Unrecognized charge on the bill
@@ -59,8 +59,8 @@
 
 - kb_id: KB-030
   title: Suspicious or fraudulent charges on the account
-  intent: billing
-  sub_intents: [unexpected_charge]
+  intent: security_fraud
+  sub_intents: [account_compromised]
   basis: corpus
   symptoms:
     - I think there is fraudulent activity on my account

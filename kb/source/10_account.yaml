@@ -1,4 +1,4 @@
-# Intent: account.
+# Intent: account (taxonomy v1). KB-072 (protect personal data) is security_fraud/privacy_concern.
 
 - kb_id: KB-070
   title: Update name, address or email on the account
@@ -39,21 +39,24 @@
 
 - kb_id: KB-072
   title: Protect your account and personal data
-  intent: account
-  sub_intents: [personal_data]
+  intent: security_fraud
+  sub_intents: [privacy_concern]
   basis: corpus
   symptoms:
     - I'm worried about the security of my account
     - How do I keep my personal information safe?
     - I want a copy of the personal data you hold about me
+    - Which apps on my phone can see my location and contacts?
   steps:
     - Set a strong account PIN that is not 1234 or a birth date (KB-073) and a unique app password.
-    - Turn on sign-in verification in the app (Account > Security).
+    - Turn on sign-in verification in the app (Account > Security) and review the list of signed-in devices there.
     - Turn on port-out protection so the number cannot be moved without the account holder (Account > Security > Number lock).
     - Explain that Union Mobile never asks for the full PIN by text or email.
+    - Review app permissions on the phone - iPhone Settings > Privacy & Security, Android Settings > Security and privacy > Permission manager - and turn off location, contacts or camera access the app does not need.
+    - Turn on the screen lock and fingerprint or face unlock so personal data is protected if the phone is lost.
     - For a copy of personal data, submit a data request in Account > Privacy > Request my data; it is prepared within 30 days.
-  preconditions: Account holder.
-  escalation: If the customer reports a possible account takeover, follow KB-102. Data deletion requests go to the Privacy team.
+  preconditions: Account holder (any customer for the phone settings).
+  escalation: If there is a concrete incident (unknown sign-ins, changes the customer did not make), follow KB-102. Data deletion requests go to the Privacy team.
 
 - kb_id: KB-073
   title: Forgot or reset the account PIN

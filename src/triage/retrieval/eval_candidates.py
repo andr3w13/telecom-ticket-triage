@@ -70,6 +70,25 @@ PATTERNS: dict[str, str] = {
     "port_out": r"port (my number )?out|switch(ing)? to (another|a different) (provider|carrier)",
     "block_sim": r"(lost|stolen).{0,30}(phone|device|sim)|block (my )?sim|sim swap",
     "device_blocking": r"track (my|its)|find my (phone|device)|locate|blacklist|imei",
+    # Added for taxonomy v1. New patterns go at the END: the random sampling runs pattern by
+    # pattern, so earlier candidates (and the indices used in build_dev_set.py) stay the same.
+    "call_features": r"conference call|caller id|call waiting|call forwarding|wi-?fi calling",
+    "battery": r"battery",
+    "bluetooth": r"bluetooth",
+    "purchase_upgrade": r"(buy|purchas\w*|order\w*) (a )?(new )?(phone|device)|financ",
+    "accessories": r"accessor|charger|headphone|headset|phone case|power bank",
+    "repair_warranty": r"repair|warranty|broken|cracked|charging port",
+    "insurance_claim": r"insurance|protection plan|file a claim",
+    "trade_in_return": r"trade.?in|recycl|return (my|the|a)\b",
+    "streaming_tv": r"stream|netflix|\btv\b|gaming|\bgames?\b",
+    "cloud_storage": r"cloud|backup",
+    "iot_smart_home": r"smart home|\biot\b|sensor|connected (car|device)|tractor",
+    "apps_issue": r"\bapps?\b|calendar|\bemail\b|\bgps\b|navigation",
+    "mobile_payments": r"contactless|mobile wallet|google pay|apple pay|gift card",
+    "security_services": r"\bvpn\b|antivirus|parental|content filter",
+    "spam_scam": r"scam|phishing|suspicious (email|text|call|link)",
+    "account_compromised": r"hack|unauthori[sz]ed|identity theft",
+    "privacy_concern": r"privacy|personal (data|information)",
 }
 
 _GREETING_NAME = re.compile(

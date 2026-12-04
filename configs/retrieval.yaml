@@ -7,6 +7,9 @@
 kb_path: kb/kb.jsonl            # контракт: kb/kb.jsonl (KBArticle)
 kb_source_dir: kb/source        # редактируемые YAML-исходники статей (build-kb -> kb.jsonl)
 coverage_path: kb/COVERAGE.md   # генерируется build-kb
+# build-kb проверяет intent/sub_intents статей и покрытие по этому файлу таксономии.
+taxonomy_path: configs/taxonomy.yaml
+kb_taxonomy_version: 1          # версия таксономии, под которую размечена KB (v1 от P1, docs/eda.md)
 
 top_k: 5
 # Метод по умолчанию для пайплайна: bm25 | dense | hybrid. Reranker включается отдельно (rerank.enabled).

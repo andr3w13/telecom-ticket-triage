@@ -90,10 +90,10 @@ CORPUS = {
     117: ("payment", "autopay", ["KB-040", "KB-054"]),
     119: ("payment", "autopay", ["KB-040", "KB-054"]),
     126: ("mobile_data", "data_limit", ["KB-020", "KB-043"]),
-    127: ("plan_change", "upgrade", ["KB-047"]),
+    127: ("equipment", "purchase_upgrade", ["KB-047", "KB-106"]),
     128: ("plan_change", "upgrade", ["KB-046", "KB-048"]),
     130: ("plan_change", "upgrade", ["KB-046"]),
-    133: ("plan_change", "upgrade", ["KB-047"]),
+    133: ("equipment", "purchase_upgrade", ["KB-047", "KB-106"]),
     134: ("plan_change", "downgrade", ["KB-048"]),
     136: ("plan_change", "downgrade", ["KB-048"]),
     140: ("plan_change", "downgrade", ["KB-048"]),
@@ -128,9 +128,9 @@ CORPUS = {
     186: ("sim_esim", "replacement", ["KB-063", "KB-064"]),
     188: ("sim_esim", "replacement", ["KB-063"]),
     189: ("sim_esim", "replacement", ["KB-063"]),
-    191: ("sim_esim", "esim_transfer", ["KB-067"]),
-    192: ("sim_esim", "esim_transfer", ["KB-067"]),
-    195: ("sim_esim", "esim_transfer", ["KB-067", "KB-068"]),
+    191: ("sim_esim", "activation", ["KB-067"]),
+    192: ("sim_esim", "activation", ["KB-067"]),
+    195: ("sim_esim", "activation", ["KB-067", "KB-068"]),
     199: ("account", "personal_data", ["KB-070"]),
     204: ("account", "access_pin", ["KB-073"]),
     218: ("account", "cancellation", ["KB-078"]),
@@ -140,12 +140,12 @@ CORPUS = {
     222: ("account", "cancellation", ["KB-078", "KB-096"]),
     223: ("account", "cancellation", ["KB-078", "KB-096"]),
     224: ("lost_stolen", "block_sim", ["KB-098"]),
-    225: ("device_support", "settings", ["KB-091"]),
-    226: ("device_support", "settings", ["KB-091"]),
-    227: ("device_support", "settings", ["KB-092"]),
-    228: ("device_support", "settings", ["KB-092"]),
+    225: ("device_support", "call_features", ["KB-091"]),
+    226: ("device_support", "call_features", ["KB-091"]),
+    227: ("security_fraud", "spam_scam", ["KB-092"]),
+    228: ("security_fraud", "spam_scam", ["KB-092"]),
     229: ("account", "personal_data", ["KB-071", "KB-092"]),
-    231: ("device_support", "settings", ["KB-091"]),
+    231: ("device_support", "call_features", ["KB-091"]),
     232: ("device_support", "voicemail", ["KB-082"]),
     235: ("device_support", "voicemail", ["KB-082"]),
     236: ("device_support", "voicemail", ["KB-080", "KB-081"]),
@@ -156,12 +156,12 @@ CORPUS = {
     241: ("device_support", "hotspot", ["KB-084"]),
     243: ("roaming", "activate_roaming", ["KB-056"]),
     246: ("device_support", "new_device_setup", ["KB-086"]),
-    258: ("number_porting", "port_in", ["KB-094"]),
-    260: ("number_porting", "port_out", ["KB-096"]),
-    262: ("number_porting", "port_out", ["KB-096", "KB-078"]),
-    263: ("number_porting", "port_out", ["KB-096", "KB-078"]),
-    265: ("number_porting", "port_out", ["KB-096"]),
-    266: ("number_porting", "port_out", ["KB-096"]),
+    258: ("plan_change", "plan_info", ["KB-094"]),
+    260: ("account", "cancellation", ["KB-096"]),
+    262: ("account", "cancellation", ["KB-096", "KB-078"]),
+    263: ("account", "cancellation", ["KB-096", "KB-078"]),
+    265: ("account", "cancellation", ["KB-096"]),
+    266: ("account", "cancellation", ["KB-096"]),
     267: ("lost_stolen", "block_sim", ["KB-098"]),
     268: ("lost_stolen", "block_sim", ["KB-098", "KB-099"]),
     270: ("lost_stolen", "block_sim", ["KB-098"]),
@@ -170,21 +170,128 @@ CORPUS = {
     275: ("lost_stolen", "device_blocking", ["KB-099"]),
     280: ("mobile_data", "data_limit", ["KB-019"]),
 }
-# Real corpus requests about topics deliberately absent from the KB (kb/source/not_covered.yaml).
-CORPUS_UNANSWERABLE = {
-    17: ("network_coverage", "outage"),       # power outage
-    50: ("mobile_data", "slow_speed"),        # cloud storage speed
-    99: ("billing", "refund"),                # game subscription refund
-    101: ("billing", "refund"),               # developer API refund
-    108: ("payment", "payment_failed"),       # contactless payment in a shop
-    111: ("payment", "payment_failed"),       # in-app purchase declined
-    121: ("device_support", "settings"),      # battery life
-    125: ("device_support", "settings"),      # battery drain
-    151: ("plan_change", "plan_info"),        # accessory discounts
-    200: ("account", "personal_data"),        # cyber insurance
-    206: ("account", "access_pin"),           # cloud account password
-    269: ("lost_stolen", "block_sim"),        # insurance claim for stolen phone
-    273: ("lost_stolen", "block_sim"),        # buy replacement charger
+# Real corpus requests that were NOT covered by KB v0 (taxonomy v0). With KB v1 (KB-103..KB-120)
+# several became answerable: those have a non-empty relevant list. The block stays here, in the
+# same order, so that the ids of all rows (dev-239..dev-251) do not change.
+# value: (intent, sub_intent, relevant_kb_ids); [] = still unanswerable (kb/source/not_covered.yaml)
+CORPUS_NOT_IN_KB_V0 = {
+    17: ("network_coverage", "outage", []),                                # power outage
+    50: ("digital_services", "cloud_storage", ["KB-115"]),                 # cloud storage speed
+    99: ("digital_services", "streaming_tv", ["KB-114"]),                  # game subscription refund
+    101: ("billing", "refund", []),                                        # developer API refund
+    108: ("digital_services", "mobile_payments", ["KB-118"]),              # contactless payment in a shop
+    111: ("payment", "payment_failed", []),                                # in-app purchase, own card declined
+    121: ("equipment", "accessories", ["KB-107", "KB-103"]),               # higher-capacity battery
+    125: ("device_support", "settings", ["KB-103"]),                       # battery drain
+    151: ("equipment", "accessories", ["KB-107"]),                         # accessory discounts
+    200: ("security_fraud", "privacy_concern", []),                        # cyber insurance
+    206: ("digital_services", "cloud_storage", ["KB-115"]),                # cloud account password
+    269: ("equipment", "insurance_claim", ["KB-110", "KB-098"]),           # insurance claim for stolen phone
+    273: ("equipment", "accessories", ["KB-107"]),                         # buy replacement charger
+}
+# Candidates added for taxonomy v1 (eval_candidates PATTERNS appended at the end: indices 281+).
+# Skipped: 282, 349 (business PBX), 292 (same text as 125), 298 (TV / non-phone device), 295, 299,
+# 308, 339, 343, 350, 358, 367, 369, 371, 381, 385, 387, 388, 392, 397 (vague, off-topic or no
+# request), 366 (duplicate of 365). [] = unanswerable.
+CORPUS_V1 = {
+    281: ("device_support", "call_features", ["KB-091"]),
+    283: ("device_support", "call_features", ["KB-091"]),
+    284: ("device_support", "call_features", ["KB-091"]),
+    285: ("device_support", "call_features", ["KB-105"]),
+    286: ("device_support", "call_features", ["KB-105"]),
+    287: ("device_support", "call_features", ["KB-105"]),
+    288: ("device_support", "settings", ["KB-103"]),
+    289: ("device_support", "settings", ["KB-103", "KB-109"]),
+    290: ("equipment", "accessories", ["KB-108"]),
+    291: ("device_support", "settings", ["KB-103", "KB-109"]),
+    293: ("equipment", "repair_warranty", ["KB-109", "KB-103"]),
+    294: ("device_support", "settings", ["KB-103"]),
+    296: ("device_support", "settings", ["KB-104", "KB-108"]),
+    297: ("device_support", "settings", ["KB-104", "KB-108"]),
+    300: ("device_support", "settings", ["KB-104", "KB-108"]),
+    301: ("device_support", "settings", ["KB-104", "KB-105"]),
+    302: ("equipment", "purchase_upgrade", ["KB-106"]),
+    303: ("security_fraud", "privacy_concern", ["KB-072"]),
+    304: ("equipment", "purchase_upgrade", ["KB-106"]),
+    305: ("equipment", "accessories", ["KB-107", "KB-106"]),
+    306: ("equipment", "trade_in_return", ["KB-111", "KB-106"]),
+    307: ("equipment", "purchase_upgrade", []),                            # credit limit increase
+    309: ("equipment", "accessories", ["KB-108", "KB-106"]),
+    310: ("equipment", "accessories", ["KB-107", "KB-118"]),
+    311: ("equipment", "accessories", ["KB-107"]),
+    312: ("equipment", "accessories", ["KB-107"]),
+    313: ("equipment", "accessories", ["KB-107"]),
+    314: ("equipment", "trade_in_return", ["KB-112"]),
+    315: ("equipment", "accessories", ["KB-108"]),
+    316: ("equipment", "insurance_claim", ["KB-110", "KB-109"]),
+    317: ("equipment", "repair_warranty", ["KB-109"]),
+    318: ("equipment", "repair_warranty", ["KB-109"]),
+    319: ("equipment", "repair_warranty", ["KB-109"]),
+    320: ("equipment", "insurance_claim", ["KB-110", "KB-109"]),
+    321: ("equipment", "repair_warranty", ["KB-109", "KB-110"]),
+    322: ("equipment", "repair_warranty", ["KB-109", "KB-110"]),
+    323: ("equipment", "insurance_claim", ["KB-110"]),
+    324: ("equipment", "insurance_claim", ["KB-110"]),
+    325: ("equipment", "insurance_claim", ["KB-110"]),
+    326: ("equipment", "insurance_claim", ["KB-110"]),
+    327: ("equipment", "insurance_claim", ["KB-110"]),
+    328: ("equipment", "insurance_claim", ["KB-110", "KB-109"]),
+    329: ("equipment", "insurance_claim", ["KB-110", "KB-047"]),
+    330: ("equipment", "trade_in_return", ["KB-111", "KB-107"]),
+    331: ("equipment", "trade_in_return", ["KB-111", "KB-106"]),
+    332: ("equipment", "trade_in_return", ["KB-111"]),
+    333: ("equipment", "trade_in_return", ["KB-111"]),
+    334: ("equipment", "trade_in_return", ["KB-111"]),
+    335: ("equipment", "trade_in_return", ["KB-111"]),
+    336: ("equipment", "trade_in_return", ["KB-111", "KB-106"]),
+    337: ("plan_change", "upgrade", ["KB-046"]),
+    338: ("digital_services", "streaming_tv", []),                         # report content in a game
+    340: ("billing", "unexpected_charge", ["KB-114", "KB-029"]),
+    341: ("digital_services", "streaming_tv", ["KB-113"]),
+    342: ("digital_services", "streaming_tv", ["KB-113", "KB-016"]),
+    344: ("digital_services", "cloud_storage", ["KB-115"]),
+    345: ("digital_services", "streaming_tv", ["KB-114"]),
+    346: ("digital_services", "cloud_storage", ["KB-115"]),
+    347: ("digital_services", "cloud_storage", ["KB-115"]),
+    348: ("digital_services", "cloud_storage", ["KB-115"]),
+    351: ("digital_services", "iot_smart_home", ["KB-116"]),
+    352: ("digital_services", "iot_smart_home", ["KB-116", "KB-115"]),
+    353: ("digital_services", "iot_smart_home", ["KB-116"]),
+    354: ("digital_services", "iot_smart_home", ["KB-116"]),
+    355: ("digital_services", "cloud_storage", ["KB-115", "KB-116"]),
+    356: ("digital_services", "iot_smart_home", ["KB-116"]),
+    357: ("digital_services", "cloud_storage", ["KB-115", "KB-116"]),
+    359: ("digital_services", "apps_issue", ["KB-117"]),
+    360: ("digital_services", "apps_issue", ["KB-117"]),
+    361: ("digital_services", "apps_issue", ["KB-117", "KB-014"]),
+    362: ("digital_services", "apps_issue", ["KB-117"]),
+    363: ("digital_services", "apps_issue", ["KB-117", "KB-115"]),
+    364: ("digital_services", "apps_issue", ["KB-117"]),
+    365: ("digital_services", "mobile_payments", ["KB-118"]),
+    368: ("digital_services", "mobile_payments", ["KB-118"]),
+    370: ("digital_services", "mobile_payments", ["KB-118"]),
+    372: ("digital_services", "security_services", []),                    # parental controls on AR glasses
+    373: ("digital_services", "security_services", ["KB-119", "KB-115"]),
+    374: ("digital_services", "security_services", ["KB-119"]),
+    375: ("digital_services", "security_services", ["KB-119"]),
+    376: ("digital_services", "security_services", ["KB-119"]),
+    377: ("digital_services", "security_services", ["KB-119"]),
+    378: ("digital_services", "security_services", ["KB-119"]),
+    379: ("security_fraud", "spam_scam", ["KB-120"]),
+    380: ("security_fraud", "spam_scam", ["KB-120"]),
+    382: ("security_fraud", "spam_scam", ["KB-120"]),
+    383: ("security_fraud", "spam_scam", ["KB-120"]),
+    384: ("security_fraud", "spam_scam", ["KB-120"]),
+    386: ("security_fraud", "account_compromised", []),                    # cyber insurance
+    389: ("security_fraud", "account_compromised", ["KB-118", "KB-030"]),
+    390: ("security_fraud", "privacy_concern", ["KB-072", "KB-115"]),
+    391: ("lost_stolen", "block_sim", ["KB-098", "KB-110"]),
+    393: ("security_fraud", "privacy_concern", ["KB-072"]),
+    394: ("security_fraud", "privacy_concern", ["KB-072", "KB-119"]),
+    395: ("security_fraud", "privacy_concern", []),                        # cyber insurance
+    396: ("security_fraud", "privacy_concern", ["KB-072"]),
+    398: ("security_fraud", "account_compromised", ["KB-102", "KB-074"]),
+    399: ("security_fraud", "privacy_concern", ["KB-072", "KB-117"]),
 }
 TEXT_FIXES = {
     237: ("Hi, I name is Mona and I'm", "Hi, I'm"),
@@ -223,7 +330,7 @@ P = [
     ("group chats are broken and photos people send me won't download", "messaging", "mms", ["KB-026"]),
     ("there's a $15 charge on my statement and I have no idea what it is", "billing", "unexpected_charge", ["KB-027"]),
     ("I got billed an overage fee for data this month, that seems wrong", "billing", "unexpected_charge", ["KB-028"]),
-    ("someone opened two new lines on my account that I never ordered", "billing", "unexpected_charge", ["KB-030", "KB-102"]),
+    ("someone opened two new lines on my account that I never ordered", "security_fraud", "account_compromised", ["KB-030", "KB-102"]),
     ("can someone walk me through what each section of my statement means", "billing", "bill_explanation", ["KB-031"]),
     ("my first bill is way more than the monthly price I signed up for", "billing", "bill_explanation", ["KB-032"]),
     ("why is my bill $12 higher than the advertised price, what are all these fees", "billing", "bill_explanation", ["KB-033"]),
@@ -239,7 +346,7 @@ P = [
     ("I bought a refill voucher but the code says it's invalid", "payment", "top_up", ["KB-044"]),
     ("my bank sent me a new card, how do I replace the old one on my account", "payment", "autopay", ["KB-045"]),
     ("I want to move to the unlimited plan", "plan_change", "upgrade", ["KB-046"]),
-    ("am I eligible for the new iPhone yet and can I trade in my old one", "plan_change", "upgrade", ["KB-047"]),
+    ("am I eligible for the new iPhone yet and can I trade in my old one", "equipment", "purchase_upgrade", ["KB-047", "KB-111"]),
     ("I barely use my phone, I want a cheaper monthly plan", "plan_change", "downgrade", ["KB-048"]),
     ("please remove the international calling feature I added last month", "plan_change", "add_on", ["KB-049"]),
     ("I want to add my son to my account with his own number", "plan_change", "add_on", ["KB-050"]),
@@ -255,12 +362,12 @@ P = [
     ("I got the new sim in the mail, what do I do with it", "sim_esim", "activation", ["KB-061"]),
     ("my sim card is cracked and the phone doesn't read it anymore", "sim_esim", "replacement", ["KB-063", "KB-064"]),
     ("phone keeps saying no sim card inserted", "sim_esim", "replacement", ["KB-064"]),
-    ("my kid typed the wrong pin three times and now it wants a puk", "sim_esim", "puk_locked", ["KB-065"]),
-    ("how do I get rid of the sim pin prompt every time I restart", "sim_esim", "puk_locked", ["KB-066"]),
-    ("how do I move my esim to my new iphone 15", "sim_esim", "esim_transfer", ["KB-068"]),
-    ("I reset my phone and the esim is gone", "sim_esim", "esim_transfer", ["KB-069"]),
+    ("my kid typed the wrong pin three times and now it wants a puk", "sim_esim", "replacement", ["KB-065"]),
+    ("how do I get rid of the sim pin prompt every time I restart", "sim_esim", "replacement", ["KB-066"]),
+    ("how do I move my esim to my new iphone 15", "sim_esim", "activation", ["KB-068"]),
+    ("I reset my phone and the esim is gone", "sim_esim", "activation", ["KB-069"]),
     ("I moved to a new apartment, need to update my address", "account", "personal_data", ["KB-070"]),
-    ("can I request all the personal data you store about me", "account", "personal_data", ["KB-072"]),
+    ("can I request all the personal data you store about me", "security_fraud", "privacy_concern", ["KB-072"]),
     ("I can't remember the security pin on my account", "account", "access_pin", ["KB-073"]),
     ("the app says my password is wrong and now I'm locked out", "account", "access_pin", ["KB-074"]),
     ("I want to hand over my line to my daughter, she'll pay for it from now on", "account", "ownership", ["KB-076"]),
@@ -271,17 +378,17 @@ P = [
     ("how do I share my phone's internet with my laptop", "device_support", "hotspot", ["KB-083"]),
     ("will the phone I bought on amazon work with your network?", "device_support", "new_device_setup", ["KB-087"]),
     ("how do I check for a system update on my android", "device_support", "settings", ["KB-088"]),
-    ("I want to make calls over my home wifi", "device_support", "settings", ["KB-090"]),
-    ("I keep getting robocalls all day long", "device_support", "settings", ["KB-092"]),
+    ("I want to make calls over my home wifi", "device_support", "call_features", ["KB-090"]),
+    ("I keep getting robocalls all day long", "security_fraud", "spam_scam", ["KB-092"]),
     ("I paid off my phone and want to use it with another carrier's sim", "device_support", "settings", ["KB-093"]),
-    ("I'm moving from another carrier and want to bring my number with me", "number_porting", "port_in", ["KB-094"]),
-    ("my number transfer from my old carrier still isn't done after 4 days", "number_porting", "port_in", ["KB-095"]),
-    ("I need the transfer pin so my new carrier can take my number", "number_porting", "port_out", ["KB-096"]),
-    ("I already moved my number to another company but I still got a bill from you", "number_porting", "port_out", ["KB-097"]),
+    ("I'm moving from another carrier and want to bring my number with me", "plan_change", "plan_info", ["KB-094"]),
+    ("my number transfer from my old carrier still isn't done after 4 days", "plan_change", "plan_info", ["KB-095"]),
+    ("I need the transfer pin so my new carrier can take my number", "account", "cancellation", ["KB-096"]),
+    ("I already moved my number to another company but I still got a bill from you", "account", "cancellation", ["KB-097"]),
     ("someone stole my phone on the bus an hour ago", "lost_stolen", "block_sim", ["KB-098"]),
     ("can you blacklist my stolen phone so the thief can't use it", "lost_stolen", "device_blocking", ["KB-100"]),
     ("I found my phone that I reported lost, can you turn the line back on", "lost_stolen", "block_sim", ["KB-101"]),
-    ("I got a text that my sim was changed and now I have no service, I didn't do that", "lost_stolen", "block_sim", ["KB-102"]),
+    ("I got a text that my sim was changed and now I have no service, I didn't do that", "security_fraud", "account_compromised", ["KB-102"]),
 ]
 # Short follow-up turns whose meaning comes from the context (tests query building).
 P_CTX = [
@@ -291,20 +398,63 @@ P_CTX = [
     ("yes please do that", [{"speaker": "client", "text": "I would like to cancel my autopay"}, {"speaker": "agent", "text": "I can turn off AutoPay for you, shall I go ahead?"}], "payment", "autopay", ["KB-042"]),
     ("Spain, next Tuesday", [{"speaker": "client", "text": "I need roaming turned on for my trip"}, {"speaker": "agent", "text": "Sure, where are you travelling and when?"}], "roaming", "activate_roaming", ["KB-055"]),
 ]
-# Questions about topics absent from the KB, written by P4 (not identical to not_covered.yaml examples).
-P_UNANSWERABLE = [
-    ("my screen is cracked, does my protection plan cover the repair?", "device_support", "settings"),
-    ("can you tell me the opening hours of your store on main street", "other", "off_topic"),
-    ("my home fiber router keeps losing connection", "mobile_data", "no_internet"),
-    ("I want to complain about the agent who hung up on me yesterday", "other", "off_topic"),
-    ("why did you reject my credit application for a phone on installments", "plan_change", "upgrade"),
-    ("how do I turn on parental controls to block websites on my son's phone", "device_support", "settings"),
-    ("my smartwatch fitness app doesn't count steps correctly", "device_support", "settings"),
-    ("I need a copy of my call logs for a court case", "account", "personal_data"),
-    ("my phone overheats when I play games", "device_support", "settings"),
-    ("does your company recycle old phones?", "device_support", "new_device_setup"),
-    ("the soil sensors on my farm keep losing their data connection", "mobile_data", "no_internet"),
-    ("google pay doesn't work at the checkout anymore", "payment", "payment_failed"),
+# Questions about topics absent from KB v0, written by P4 (not identical to not_covered.yaml examples).
+# Same as CORPUS_NOT_IN_KB_V0: kept in place (ids dev-252..dev-263); [] = still unanswerable in KB v1.
+P_NOT_IN_KB_V0 = [
+    ("my screen is cracked, does my protection plan cover the repair?", "equipment", "insurance_claim", ["KB-110", "KB-109"]),
+    ("can you tell me the opening hours of your store on main street", "other", "off_topic", []),
+    ("my home fiber router keeps losing connection", "mobile_data", "no_internet", []),
+    ("I want to complain about the agent who hung up on me yesterday", "other", "off_topic", []),
+    ("why did you reject my credit application for a phone on installments", "equipment", "purchase_upgrade", []),
+    ("how do I turn on parental controls to block websites on my son's phone", "digital_services", "security_services", ["KB-119"]),
+    ("my smartwatch fitness app doesn't count steps correctly", "digital_services", "apps_issue", ["KB-117"]),
+    ("I need a copy of my call logs for a court case", "security_fraud", "privacy_concern", []),
+    ("my phone overheats when I play games", "device_support", "settings", ["KB-103"]),
+    ("does your company recycle old phones?", "equipment", "trade_in_return", ["KB-111"]),
+    ("the soil sensors on my farm keep losing their data connection", "digital_services", "iot_smart_home", ["KB-116"]),
+    ("google pay doesn't work at the checkout anymore", "digital_services", "mobile_payments", ["KB-118"]),
+]
+# Paraphrases for the sub-intents added in taxonomy v1 (customer voice, avoiding article titles).
+P_V1 = [
+    ("my phone is dead by lunchtime even though I charged it all night", "device_support", "settings", ["KB-103"]),
+    ("my car stopped connecting to my phone over bluetooth", "device_support", "settings", ["KB-104"]),
+    ("how do I bring a third person into the call I'm on", "device_support", "call_features", ["KB-105"]),
+    ("people say my calls show up as no caller id", "device_support", "call_features", ["KB-105"]),
+    ("it's been a week and the phone I ordered still hasn't shown up", "equipment", "purchase_upgrade", ["KB-106"]),
+    ("can I pay off the new galaxy monthly instead of all at once", "equipment", "purchase_upgrade", ["KB-106"]),
+    ("do you sell a wireless charging pad for the pixel 8", "equipment", "accessories", ["KB-107"]),
+    ("the earbuds I bought from you stopped charging after a month", "equipment", "accessories", ["KB-108"]),
+    ("my phone fell in the pool and won't turn on now", "equipment", "repair_warranty", ["KB-109", "KB-110"]),
+    ("a green line appeared across my screen, is that covered by the warranty", "equipment", "repair_warranty", ["KB-109"]),
+    ("what's the deductible if I file a claim for my stolen phone on the protection plan", "equipment", "insurance_claim", ["KB-110", "KB-098"]),
+    ("how much will you give me for my old galaxy s20", "equipment", "trade_in_return", ["KB-111"]),
+    ("I don't like the phone I bought last week, I want to send it back", "equipment", "trade_in_return", ["KB-112"]),
+    ("the tv app keeps saying my subscription isn't active even though it's in my plan", "digital_services", "streaming_tv", ["KB-113", "KB-114"]),
+    ("please take the music streaming pack off my bill", "digital_services", "streaming_tv", ["KB-114"]),
+    ("got a new phone, how do I get my photos back from the backup", "digital_services", "cloud_storage", ["KB-115", "KB-086"]),
+    ("my cloud is full, how do I get more space", "digital_services", "cloud_storage", ["KB-115"]),
+    ("the sim in my smart doorbell keeps going offline", "digital_services", "iot_smart_home", ["KB-116"]),
+    ("my banking app closes as soon as I open it", "digital_services", "apps_issue", ["KB-117"]),
+    ("how do I pay at the store by tapping my phone", "digital_services", "mobile_payments", ["KB-118"]),
+    ("I want a vpn on my line to stay safe on public wifi", "digital_services", "security_services", ["KB-119"]),
+    ("got a text saying I won a prize and need to click a link, is that really you?", "security_fraud", "spam_scam", ["KB-120"]),
+    ("someone logged into my union mobile app and changed my email", "security_fraud", "account_compromised", ["KB-102", "KB-074"]),
+    ("how do I stop apps from tracking where I am", "security_fraud", "privacy_concern", ["KB-072", "KB-117"]),
+]
+# New questions about topics absent from KB v1 (kb/source/not_covered.yaml), written by P4.
+P_UNANSWERABLE_V1 = [
+    ("we need a pbx phone system with 20 extensions for our office", "device_support", "call_features"),
+    ("my phone wouldn't connect to 911 when I had a car accident", "call_quality", "cannot_call"),
+    ("how do I turn on TTY for my deaf father's phone", "device_support", "settings"),
+    ("the street lamp in front of my building has been broken for a week", "network_coverage", "outage"),
+    ("will my identity theft insurance pay back the money the scammers took", "security_fraud", "account_compromised"),
+    ("are you hiring at the store in the mall", "other", "off_topic"),
+    ("how do I put all 50 of our company phones under device management", "account", "ownership"),
+    ("the police want my location history, how do I get it for them", "security_fraud", "privacy_concern"),
+    ("my landline at home has no dial tone", "call_quality", "cannot_call"),
+    ("my electricity bill is way too high this month", "billing", "unexpected_charge"),
+    ("where do I get an api key for your sms developer platform", "digital_services", "iot_smart_home"),
+    ("how do I change the parental controls on my kid's game console", "digital_services", "security_services"),
 ]
 
 
@@ -314,6 +464,10 @@ NAME_FIXES = [
     ("Of course! Markus!", "Of course!"),
     ("transferred to you by Jaclyn", "transferred to you by a colleague"),
     ("last four digits are 1234", "last four digits are <PIN>"),
+    ("Hi,mella, I'm", "Hi, I'm"),
+    ("tell me how Jovan, the reason", "tell me the reason"),
+    ("and Jaquelin told me", "and an agent told me"),
+    ("Sorry to hear that you Georgianna.", "Sorry to hear that."),
 ]
 
 
@@ -330,33 +484,38 @@ def row(i: int, **kw) -> dict:
 
 
 def build(cands: list[dict], out: Path) -> list[dict]:
-    """Return the dev rows and write them to ``out`` (JSONL)."""
-    rows = []
-    n = 1
-    for idx, (intent, sub, rel) in CORPUS.items():
-        c = cands[idx]
-        q = c["query"]
-        if idx in TEXT_FIXES:
-            a, b = TEXT_FIXES[idx]
-            assert a in q, (idx, q)
-            q = q.replace(a, b)
-        rows.append(row(n, query=q, context=c["context"], intent=intent, sub_intent=sub, relevant_kb_ids=rel,
-                        answerable=True, source="corpus", conversation_id=c["conversation_id"], turn_idx=c["turn_idx"]))
-        n += 1
-    for q, intent, sub, rel in P:
-        rows.append(row(n, query=q, context=[], intent=intent, sub_intent=sub, relevant_kb_ids=rel, answerable=True, source="paraphrase"))
-        n += 1
-    for q, ctx, intent, sub, rel in P_CTX:
-        rows.append(row(n, query=q, context=ctx, intent=intent, sub_intent=sub, relevant_kb_ids=rel, answerable=True, source="paraphrase_context"))
-        n += 1
-    for idx, (intent, sub) in CORPUS_UNANSWERABLE.items():
-        c = cands[idx]
-        rows.append(row(n, query=c["query"], context=c["context"], intent=intent, sub_intent=sub, relevant_kb_ids=[],
-                        answerable=False, source="corpus", conversation_id=c["conversation_id"], turn_idx=c["turn_idx"]))
-        n += 1
-    for q, intent, sub in P_UNANSWERABLE:
-        rows.append(row(n, query=q, context=[], intent=intent, sub_intent=sub, relevant_kb_ids=[], answerable=False, source="paraphrase"))
-        n += 1
+    """Return the dev rows and write them to ``out`` (JSONL).
+
+    Row ids are sequential in the order below; new blocks are only appended, so old ids stay stable.
+    A row is answerable iff its ``relevant_kb_ids`` is non-empty.
+    """
+    rows: list[dict] = []
+
+    def add_corpus(block: dict) -> None:
+        for idx, (intent, sub, rel) in block.items():
+            c = cands[idx]
+            q = c["query"]
+            if idx in TEXT_FIXES:
+                a, b = TEXT_FIXES[idx]
+                assert a in q, (idx, q)
+                q = q.replace(a, b)
+            rows.append(row(len(rows) + 1, query=q, context=c["context"], intent=intent, sub_intent=sub,
+                            relevant_kb_ids=rel, answerable=bool(rel), source="corpus",
+                            conversation_id=c["conversation_id"], turn_idx=c["turn_idx"]))
+
+    def add_paraphrases(items: list[tuple], source: str = "paraphrase") -> None:
+        for q, ctx, intent, sub, rel in items:
+            rows.append(row(len(rows) + 1, query=q, context=ctx, intent=intent, sub_intent=sub,
+                            relevant_kb_ids=rel, answerable=bool(rel), source=source))
+
+    add_corpus(CORPUS)                                                     # dev-001..144
+    add_paraphrases([(q, [], i, s, r) for q, i, s, r in P])                # dev-145..233
+    add_paraphrases(P_CTX, source="paraphrase_context")                    # dev-234..238
+    add_corpus(CORPUS_NOT_IN_KB_V0)                                        # dev-239..251
+    add_paraphrases([(q, [], i, s, r) for q, i, s, r in P_NOT_IN_KB_V0])   # dev-252..263
+    add_corpus(CORPUS_V1)                                                  # taxonomy v1 additions
+    add_paraphrases([(q, [], i, s, r) for q, i, s, r in P_V1])
+    add_paraphrases([(q, [], i, s, []) for q, i, s in P_UNANSWERABLE_V1])
 
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", encoding="utf-8", newline="\n") as f:

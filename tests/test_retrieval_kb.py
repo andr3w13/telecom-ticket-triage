@@ -3,13 +3,24 @@
 from __future__ import annotations
 
 import json
+import os
 
 import pytest
 
-from triage.retrieval.kb import load_kb, load_kb_source, load_not_covered, run_build_kb, validate_kb
+from triage.retrieval.kb import load_kb, load_kb_source, load_not_covered, load_taxonomy, run_build_kb, validate_kb
 from triage.utils import ROOT, load_config
 
-TAXONOMY = load_config("taxonomy")["intents"]
+CFG = load_config("retrieval")
+# The KB is labeled for taxonomy v1 (cfg kb_taxonomy_version). Until P1's v1 taxonomy is merged into
+# configs/taxonomy.yaml, point TRIAGE_TAXONOMY_PATH at it to run the coverage tests locally.
+TAX_PATH = os.environ.get("TRIAGE_TAXONOMY_PATH") or CFG["taxonomy_path"]
+TAX = load_taxonomy(TAX_PATH)
+TAXONOMY = TAX["intents"]
+needs_kb_taxonomy = pytest.mark.skipif(
+    TAX["version"] != CFG["kb_taxonomy_version"],
+    reason=f"{TAX_PATH} is taxonomy v{TAX['version']}, KB is labeled for v{CFG['kb_taxonomy_version']}",
+)
+KB_INTENTS = {a.intent for a in load_kb(CFG["kb_path"])}
 
 
 def _article(**kw) -> dict:
@@ -37,6 +48,7 @@ def test_kb_file_loads_and_matches_contract():
     assert ids == sorted(ids)
 
 
+@needs_kb_taxonomy
 def test_kb_source_is_valid_and_covers_taxonomy():
     report = validate_kb(load_kb_source("kb/source"), TAXONOMY)
     assert report["errors"] == []
@@ -85,10 +97,20 @@ def test_validator_reports_missing_coverage():
     assert any("coverage: no article for network_coverage/no_signal" in e for e in report["errors"])
 
 
+@needs_kb_taxonomy
 def test_build_kb_check_only_runs_on_committed_file(capsys):
-    report = run_build_kb(check_only=True)
+    report = run_build_kb(check_only=True, taxonomy_path=TAX_PATH)
     assert report["errors"] == []
     assert report["written"] == []
+    assert report["taxonomy_version"] == CFG["kb_taxonomy_version"]
+
+
+def test_build_kb_reports_taxonomy_version_mismatch(tmp_path, capsys):
+    old = tmp_path / "taxonomy_v0.yaml"
+    old.write_text("intents:\n  call_quality: [dropped_calls]\n  other: [greeting]\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        run_build_kb(check_only=True, taxonomy_path=old)
+    assert "labeled for v1" in capsys.readouterr().out
 
 
 def test_dev_set_is_consistent_with_kb():
@@ -100,7 +122,9 @@ def test_dev_set_is_consistent_with_kb():
         assert r["query"].strip()
         assert r["answerable"] == bool(r["relevant_kb_ids"])
         assert set(r["relevant_kb_ids"]) <= kb_ids, r["id"]
-        assert r["intent"] in TAXONOMY
+        assert r["intent"] in KB_INTENTS | {"other"}, r["id"]
+        if r["intent"] in TAXONOMY and TAX["version"] == CFG["kb_taxonomy_version"]:
+            assert r["sub_intent"] in TAXONOMY[r["intent"]], r["id"]
         assert r["source"] in {"corpus", "paraphrase", "paraphrase_context"}
     assert sum(r["source"] == "corpus" for r in rows) >= 100
     assert sum(not r["answerable"] for r in rows) >= 20

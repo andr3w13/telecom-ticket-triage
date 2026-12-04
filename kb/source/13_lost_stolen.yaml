@@ -1,4 +1,4 @@
-# Intent: lost_stolen.
+# Intent: lost_stolen (taxonomy v1). KB-102 (SIM swap / account takeover) is security_fraud/account_compromised.
 
 - kb_id: KB-098
   title: Report a lost or stolen phone and suspend the line
@@ -72,8 +72,8 @@
 
 - kb_id: KB-102
   title: Suspected SIM swap or account takeover
-  intent: lost_stolen
-  sub_intents: [block_sim]
+  intent: security_fraud
+  sub_intents: [account_compromised]
   basis: corpus
   symptoms:
     - My phone suddenly lost service and I got a message that my SIM was changed

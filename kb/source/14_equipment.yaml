@@ -1,0 +1,139 @@
+# Intent: equipment (new in taxonomy v1). KB-047 (upgrade eligibility, in 07_plan_change.yaml) is also equipment.
+
+- kb_id: KB-106
+  title: Buy a new phone - options, device financing and order status
+  intent: equipment
+  sub_intents: [purchase_upgrade]
+  basis: corpus
+  symptoms:
+    - I'm interested in buying a new phone, what are my options?
+    - Can I pay for a new phone in monthly installments?
+    - I want to apply for the 0% interest financing plan
+    - When will my new phone order arrive?
+  steps:
+    - Ask what matters to the customer (operating system, camera, screen size, budget) and check that the phone works with their plan (KB-087).
+    - New phones can be paid in full or with Union Mobile device financing - 0% interest over 24 or 36 months, added to the monthly bill.
+    - Financing needs a postpaid account in good standing and a credit check; the customer applies in the app (Devices > Shop) or the agent applies in the console with the customer's consent.
+    - Lower the price with a trade-in of the old phone (KB-111) or current promotions in the console.
+    - Order status - Union Mobile app > Orders shows the status and tracking number. Standard delivery takes 3-5 business days.
+    - When the phone arrives, activate it and move the data from the old phone (KB-085, KB-086).
+  preconditions: Account holder or authorized user with purchase rights.
+  escalation: Send to Sales L2 if the order shows Delivered but did not arrive, or if it has not shipped after 5 business days. Credit decisions are made by the Credit team and cannot be changed by the agent.
+
+- kb_id: KB-107
+  title: Buy accessories - cases, chargers, headphones and wearables
+  intent: equipment
+  sub_intents: [accessories]
+  basis: corpus
+  symptoms:
+    - I'm looking for a good case and a charging cable for my phone
+    - Do you sell a charger that works with my phone?
+    - Are there any promotions or discounts on accessories?
+    - I lost my charger and need to buy a replacement
+  steps:
+    - Ask for the phone model and check compatibility in the console (connector type, wireless charging support, case size).
+    - Accessories can be bought in the Union Mobile app (Shop > Accessories), in stores or by the agent in the console; delivery takes 3-5 business days.
+    - Check current accessory promotions and bundle discounts in the console; Union Mobile gift cards can be used for accessories (KB-118).
+    - Accessories over a set price can be added to the device financing on the bill (KB-106).
+    - Explain that original or certified chargers are recommended; cheap uncertified chargers can damage the battery.
+  preconditions: None.
+  escalation: No escalation needed. Product recommendations beyond the console catalogue are not given.
+
+- kb_id: KB-108
+  title: Accessory not working, damaged or not delivered
+  intent: equipment
+  sub_intents: [accessories]
+  basis: corpus
+  symptoms:
+    - The phone case I ordered never arrived
+    - My charging cable and charger don't work properly anymore
+    - The earbuds I bought from you stopped charging
+    - My smartwatch battery life is really poor
+  steps:
+    - Ask for the order number or the purchase date and the item; check the order status and tracking in the console.
+    - Not delivered - if tracking shows no movement for 5 business days or Delivered but not received, open a delivery claim; the agent can reship or refund the item.
+    - Not working - try another cable, charger or outlet and clean the phone's charging port with a dry soft brush; for Bluetooth accessories see KB-104.
+    - Union Mobile-branded accessories have a 12-month warranty; a faulty item is replaced for free with proof of purchase.
+    - Other brands are covered by the maker's warranty; give the customer the maker's support contact from the box or the maker's app.
+    - Unwanted or unopened items can be returned within 30 days (KB-112).
+  preconditions: Accessory bought from Union Mobile (for replacement or refund).
+  escalation: Send to Sales L2 if a delivery claim is not resolved within 5 business days.
+
+- kb_id: KB-109
+  title: Damaged or broken phone - repair options and warranty
+  intent: equipment
+  sub_intents: [repair_warranty]
+  basis: corpus
+  symptoms:
+    - My screen is cracked and I need it repaired
+    - I dropped my phone in water and it won't turn on
+    - What is covered under my phone's warranty?
+    - Can you send someone to fix my phone today?
+    - My phone's charging port is loose
+  steps:
+    - Ask what happened and check the device warranty and any protection plan in the console by IMEI.
+    - Manufacturer warranty (12 months) covers defects such as a battery that fails, a dead screen without damage or a faulty charging port. It does not cover drops, cracks or liquid damage.
+    - Accidental damage (cracked screen, liquid) is covered only by a device protection plan - file a claim (KB-110). Without a plan, quote the repair at a Union Mobile authorized repair center.
+    - Book a repair appointment in the app (Devices > Repair) or ship the phone with a prepaid label; repairs usually take 5-7 business days. There is no technician home visit for phones.
+    - Before repair, back up the phone (KB-115), remove the screen lock and Find My, and keep the SIM.
+    - Check the console for recalls or safety notices for the model, for example for batteries; recalled devices are repaired for free.
+  preconditions: Device registered on the account (IMEI).
+  escalation: Send to Device Support L2 if a warranty repair is refused or not finished in 10 business days. Extended warranties bought from the phone maker are handled by the maker.
+
+- kb_id: KB-110
+  title: Device protection plan - coverage, claims and cancellation
+  intent: equipment
+  sub_intents: [insurance_claim]
+  basis: corpus
+  symptoms:
+    - I need to file a claim for my damaged phone under my insurance
+    - What is covered under my device protection plan?
+    - I submitted a claim but haven't heard back yet
+    - I want to cancel my handset insurance
+    - Can I move my insurance to my new phone?
+  steps:
+    - Check in the console that the plan is active on the device (IMEI) and when it started.
+    - Coverage - accidental damage (drops, cracked screen, liquid), loss and theft, and breakdowns after the maker's warranty. A deductible applies per claim; the console shows the amount for the device tier.
+    - File a claim in the app (Devices > Protection > File a claim) within 60 days of the incident. For loss or theft, suspend the line first (KB-098); a police report number may be required.
+    - Claims are usually decided within 2 business days; a replacement or repaired device is shipped in 5-7 business days. The claim status is shown in the app.
+    - Enrollment is possible only within 30 days of buying the device. When upgrading, the plan can be moved to the new phone in the console.
+    - Cancel the plan in the console or the app at any time; it ends at the end of the billing cycle and is not refunded for past months.
+  preconditions: Active protection plan on the device.
+  escalation: Send to the Device Protection team if a claim is pending for more than 5 business days, is denied and the customer disputes it, or the repair shop cannot get an authorization code.
+
+- kb_id: KB-111
+  title: Trade in or recycle an old device
+  intent: equipment
+  sub_intents: [trade_in_return]
+  basis: corpus
+  symptoms:
+    - Can I trade in my old phone?
+    - How much credit can I get for my old phone?
+    - Does Union Mobile recycle old phones?
+    - How long does it take to process my trade-in?
+  steps:
+    - Get the estimated trade-in value in the app (Devices > Trade in) after a short questionnaire on the model and condition; phones of any brand are accepted.
+    - The value is given as a credit on the bill or a discount on a new phone (KB-106), with no extra fees.
+    - Before sending the phone - back up the data (KB-086), sign out of Find My or the Google account, remove the SIM and erase the phone.
+    - Send the phone with the prepaid label from the app or drop it at a store. The value is confirmed after inspection; credit appears in 2-3 weeks.
+    - Phones with no trade-in value, chargers and batteries can be recycled for free with the same label or at any store; the data is wiped securely.
+  preconditions: The phone is not reported lost or stolen and not locked to another account.
+  escalation: Send to Sales L2 if the inspected value is lower than the estimate and the customer disputes it, or if the credit did not appear after 3 weeks.
+
+- kb_id: KB-112
+  title: Return or exchange a phone or accessory
+  intent: equipment
+  sub_intents: [trade_in_return]
+  basis: corpus
+  symptoms:
+    - I want to return the phone I bought last week
+    - How do I exchange an accessory for a different one?
+    - What is your return policy?
+  steps:
+    - Items bought from Union Mobile can be returned or exchanged within 30 days of delivery, in the original packaging with all accessories.
+    - Start the return in the app (Orders > Return or exchange) to get a prepaid label, or bring the item to a store with the receipt.
+    - For phones - back up and erase the phone and sign out of Find My or the Google account first; otherwise the return is refused.
+    - The refund goes to the original payment method within 5-10 business days after the item arrives; financed phones close the installment plan.
+    - Opened accessories that are faulty are replaced under warranty (KB-108) instead of returned.
+  preconditions: Purchase from Union Mobile within the last 30 days.
+  escalation: Send to Sales L2 for returns after 30 days with special circumstances or if the refund did not arrive in 10 business days.

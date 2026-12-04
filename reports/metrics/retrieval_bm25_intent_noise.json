@@ -5,6 +5,8 @@
     "kb_path": "kb/kb.jsonl",
     "kb_source_dir": "kb/source",
     "coverage_path": "kb/COVERAGE.md",
+    "taxonomy_path": "configs/taxonomy.yaml",
+    "kb_taxonomy_version": 1,
     "top_k": 5,
     "method": "bm25",
     "fallback_to_bm25": true,
@@ -67,45 +69,45 @@
     "refusal_score_threshold": null
   },
   "seed": 42,
-  "git_commit": "5fa51288e73868d351140db9cf166d50e93bb056",
+  "git_commit": "19cef77a2db763a0076dd74a275faf7c22a03c6a",
   "split": "dev",
   "metrics": {
     "intent_noise_sweep": {
       "0.0": {
-        "recall@1": 0.7941,
-        "recall@3": 0.9664,
-        "recall@5": 0.9832,
-        "mrr@10": 0.8783
+        "recall@1": 0.841,
+        "recall@3": 0.9677,
+        "recall@5": 0.9757,
+        "mrr@10": 0.9011
       },
       "0.1": {
-        "recall@1": 0.7773,
-        "recall@3": 0.9622,
-        "recall@5": 0.979,
-        "mrr@10": 0.867
+        "recall@1": 0.8302,
+        "recall@3": 0.9623,
+        "recall@5": 0.973,
+        "mrr@10": 0.8928
       },
       "0.2": {
-        "recall@1": 0.7689,
-        "recall@3": 0.9454,
-        "recall@5": 0.9748,
-        "mrr@10": 0.861
+        "recall@1": 0.814,
+        "recall@3": 0.9569,
+        "recall@5": 0.973,
+        "mrr@10": 0.8839
       },
       "0.3": {
-        "recall@1": 0.7689,
-        "recall@3": 0.9454,
-        "recall@5": 0.9664,
-        "mrr@10": 0.8601
+        "recall@1": 0.814,
+        "recall@3": 0.9488,
+        "recall@5": 0.9677,
+        "mrr@10": 0.8808
       },
       "0.5": {
-        "recall@1": 0.7521,
-        "recall@3": 0.9412,
-        "recall@5": 0.9664,
-        "mrr@10": 0.8472
+        "recall@1": 0.7817,
+        "recall@3": 0.9461,
+        "recall@5": 0.9677,
+        "mrr@10": 0.8614
       },
       "no_intent_filter": {
-        "recall@1": 0.7017,
-        "recall@3": 0.9328,
-        "recall@5": 0.958,
-        "mrr@10": 0.8192
+        "recall@1": 0.7601,
+        "recall@3": 0.9299,
+        "recall@5": 0.9596,
+        "mrr@10": 0.8476
       }
     }
   },

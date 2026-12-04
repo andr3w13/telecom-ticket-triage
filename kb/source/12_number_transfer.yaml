@@ -1,9 +1,10 @@
-# Intent: number_porting.
+# Number transfer (porting). Taxonomy v1 has no number_porting intent (v0_to_v1 mapping):
+# port-in -> plan_change/plan_info (KB-094, KB-095), port-out -> account/cancellation (KB-096, KB-097).
 
 - kb_id: KB-094
   title: Bring your number to Union Mobile (port-in)
-  intent: number_porting
-  sub_intents: [port_in]
+  intent: plan_change
+  sub_intents: [plan_info]
   basis: general
   symptoms:
     - I want to switch to Union Mobile and keep my number
@@ -20,8 +21,8 @@
 
 - kb_id: KB-095
   title: Number transfer (port-in) delayed or rejected
-  intent: number_porting
-  sub_intents: [port_in]
+  intent: plan_change
+  sub_intents: [plan_info]
   basis: general
   symptoms:
     - My number transfer is taking too long
@@ -37,8 +38,8 @@
 
 - kb_id: KB-096
   title: Get a transfer PIN to move your number to another carrier (port-out)
-  intent: number_porting
-  sub_intents: [port_out]
+  intent: account
+  sub_intents: [cancellation]
   basis: corpus
   symptoms:
     - I'm switching to another provider and want to keep my number
@@ -55,8 +56,8 @@
 
 - kb_id: KB-097
   title: Final bill after moving your number to another carrier
-  intent: number_porting
-  sub_intents: [port_out]
+  intent: account
+  sub_intents: [cancellation]
   basis: general
   symptoms:
     - I moved my number to another provider, do I still have to pay?
