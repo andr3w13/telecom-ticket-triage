@@ -1,0 +1,45 @@
+# NER: конфиг для NERTagger.load(cfg) и для обучения (triage.ner.train). Владелец: P3.
+task: ner
+entity_types: [SERVICE, DEVICE, TIME_PERIOD, LOCATION, AMOUNT, NETWORK_TECH, PLAN]
+
+# --- инференс (пайплайн / демо) ---
+# rules  — regex + газеттиры (CPU, ~1 ms), всегда доступен
+# model  — дообученный transformer из model_dir
+# gliner — zero-shot GLiNER (только для сравнения в Colab)
+backend: rules            # после обучения в Colab переключить на model
+fallback_to_rules: true   # если весов нет / нет torch -> rules + warning
+gazetteers: configs/ner_gazetteers.yaml
+device: auto              # auto | cpu | cuda
+
+# --- transformer (обучение в Colab, T4) ---
+# roberta-base: byte-level BPE устойчив к опечаткам, быстрее deberta-v3-base на CPU
+# (бюджет p95 < 300 ms на всё без генерации), стабильно учится в fp16 на T4.
+# Для сравнения можно поставить microsoft/deberta-v3-base (и поменять model_dir).
+model_name: roberta-base
+model_dir: models/ner/roberta-base
+max_length: 256
+epochs: 8
+lr: 5.0e-5
+batch_size: 16
+weight_decay: 0.01
+warmup_ratio: 0.1
+label_all_subwords: false   # метка только на первом сабворде слова
+fp16: auto                  # auto = true, если есть CUDA
+seed: 42
+
+data_dir: data/processed
+metrics_dir: reports/metrics   # -> reports/metrics/ner_<rules|roberta-base|gliner>.json
+
+# --- GLiNER zero-shot (опционально) ---
+gliner:
+  model_name: urchade/gliner_medium-v2.1   # Apache-2.0
+  threshold: 0.5
+  # наш тип -> описание на естественном языке для GLiNER
+  labels:
+    SERVICE: telecom service
+    DEVICE: phone or device
+    TIME_PERIOD: time period
+    LOCATION: location
+    AMOUNT: money or data amount
+    NETWORK_TECH: network technology
+    PLAN: tariff plan

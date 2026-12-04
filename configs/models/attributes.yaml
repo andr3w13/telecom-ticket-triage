@@ -1,0 +1,41 @@
+# Sentiment + urgency: конфиг для AttributesPredictor.load(cfg) и TF-IDF baseline. Владелец: P3.
+#
+# backend головы:
+#   rules       — словари из configs/attribute_rules.yaml (работает всегда, слабое качество)
+#   tfidf       — TF-IDF + LogReg (обучается локально за секунды: train-attributes)
+#   transformer — модель, обученная тренером P2 в Colab (TextClassifier из model_dir)
+sentiment:
+  backend: tfidf
+  model_dir: models/attributes/sentiment_tfidf_logreg
+  # после Colab: backend: transformer, model_dir: models/sentiment_transformer
+urgency:
+  backend: tfidf
+  model_dir: models/attributes/urgency_tfidf_logreg
+  # после Colab: backend: transformer, model_dir: models/urgency_transformer
+
+fallback_to_rules: true      # нет весов / нет torch -> rules + warning (демо не падает)
+rules_path: configs/attribute_rules.yaml
+
+# Правила-сигналы срочности поверх модели (кража, мошенничество, полная потеря связи,
+# экстренный случай, повторное обращение, крупная спорная сумма).
+urgency_rules:
+  enabled: true        # абляция в Colab: true vs false
+  mode: raise          # raise — только повышать уровень; override — ставить уровень сигнала
+  scan_context: false  # искать сигналы ещё и в прошлых репликах клиента
+  confidence: 0.9      # confidence, если правило изменило уровень
+
+# TF-IDF baseline (triage.attributes.train.train_tfidf_baselines)
+baseline:
+  data_dir: data/processed
+  model_root: models/attributes
+  metrics_dir: reports/metrics   # -> {sentiment,urgency}_tfidf_logreg.json
+  seed: 42
+  sentiment:
+    use_context: false   # эмоция — в самой реплике клиента
+    C: 4.0
+    min_df: 1
+  urgency:
+    use_context: true    # «уже звонил», «всё ещё не работает» часто видно из контекста
+    max_context_turns: 3
+    C: 4.0
+    min_df: 1
