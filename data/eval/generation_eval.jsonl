@@ -13,31 +13,31 @@
 {"id": "gen-a-013", "split": "dev", "category": "in_kb", "text": "my calls keep dropping in the middle of conversations", "context": [], "answerable": true, "expected_kb_ids": ["KB-004"]}
 {"id": "gen-a-014", "split": "test", "category": "in_kb", "text": "calls disconnect after a couple of minutes every time I'm at home", "context": [], "answerable": true, "expected_kb_ids": ["KB-004"]}
 {"id": "gen-a-015", "split": "dev", "category": "in_kb", "text": "the call drops whenever I'm in my office building", "context": [], "answerable": true, "expected_kb_ids": ["KB-004"]}
-{"id": "gen-a-016", "split": "dev", "category": "in_kb", "text": "my bill is way higher than usual this month, there's a charge I don't recognize", "context": [], "answerable": true, "expected_kb_ids": ["KB-005"]}
-{"id": "gen-a-017", "split": "test", "category": "in_kb", "text": "I was charged for some premium sms service I never ordered", "context": [], "answerable": true, "expected_kb_ids": ["KB-005"]}
-{"id": "gen-a-018", "split": "dev", "category": "in_kb", "text": "I want to dispute a charge on my last bill", "context": [], "answerable": true, "expected_kb_ids": ["KB-005"]}
-{"id": "gen-a-019", "split": "test", "category": "in_kb", "text": "can I get a refund for a wrong charge on my bill?", "context": [], "answerable": true, "expected_kb_ids": ["KB-005"]}
-{"id": "gen-a-020", "split": "dev", "category": "in_kb", "text": "I'm in Spain and my phone has no service, roaming doesn't work", "context": [], "answerable": true, "expected_kb_ids": ["KB-006"]}
-{"id": "gen-a-021", "split": "test", "category": "in_kb", "text": "how do I activate roaming before my trip abroad?", "context": [], "answerable": true, "expected_kb_ids": ["KB-006"]}
-{"id": "gen-a-022", "split": "dev", "category": "in_kb", "text": "traveling in Turkey right now and mobile data isn't working", "context": [], "answerable": true, "expected_kb_ids": ["KB-006"]}
+{"id": "gen-a-016", "split": "test", "category": "in_kb", "text": "my bill is way higher than usual this month, there's a charge I don't recognize", "context": [], "answerable": true, "expected_kb_ids": ["KB-005"]}
+{"id": "gen-a-017", "split": "dev", "category": "in_kb", "text": "I was charged for some premium sms service I never ordered", "context": [], "answerable": true, "expected_kb_ids": ["KB-005"]}
+{"id": "gen-a-018", "split": "test", "category": "in_kb", "text": "I want to dispute a charge on my last bill", "context": [], "answerable": true, "expected_kb_ids": ["KB-005"]}
+{"id": "gen-a-019", "split": "dev", "category": "in_kb", "text": "can I get a refund for a wrong charge on my bill?", "context": [], "answerable": true, "expected_kb_ids": ["KB-005"]}
+{"id": "gen-a-020", "split": "test", "category": "in_kb", "text": "I'm in Spain and my phone has no service, roaming doesn't work", "context": [], "answerable": true, "expected_kb_ids": ["KB-006"]}
+{"id": "gen-a-021", "split": "dev", "category": "in_kb", "text": "how do I activate roaming before my trip abroad?", "context": [], "answerable": true, "expected_kb_ids": ["KB-006"]}
+{"id": "gen-a-022", "split": "test", "category": "in_kb", "text": "traveling in Turkey right now and mobile data isn't working", "context": [], "answerable": true, "expected_kb_ids": ["KB-006"]}
 {"id": "gen-a-023", "split": "dev", "category": "in_kb", "text": "my phone is asking for a PUK code, I entered the wrong PIN three times", "context": [], "answerable": true, "expected_kb_ids": ["KB-007"]}
 {"id": "gen-a-024", "split": "test", "category": "in_kb", "text": "SIM card is locked and it wants a PUK, what do I do?", "context": [], "answerable": true, "expected_kb_ids": ["KB-007"]}
 {"id": "gen-a-025", "split": "dev", "category": "in_kb", "text": "I need my PUK code, the sim got blocked", "context": [], "answerable": true, "expected_kb_ids": ["KB-007"]}
-{"id": "gen-a-026", "split": "dev", "category": "in_kb", "text": "my phone was stolen yesterday, please block my SIM", "context": [], "answerable": true, "expected_kb_ids": ["KB-008"]}
-{"id": "gen-a-027", "split": "test", "category": "in_kb", "text": "I lost my phone on the bus, can you block the number?", "context": [], "answerable": true, "expected_kb_ids": ["KB-008"]}
-{"id": "gen-a-028", "split": "dev", "category": "in_kb", "text": "someone stole my iphone, I want to block it so nobody can use it", "context": [], "answerable": true, "expected_kb_ids": ["KB-008"]}
+{"id": "gen-a-026", "split": "test", "category": "in_kb", "text": "my phone was stolen yesterday, please block my SIM", "context": [], "answerable": true, "expected_kb_ids": ["KB-008"]}
+{"id": "gen-a-027", "split": "dev", "category": "in_kb", "text": "I lost my phone on the bus, can you block the number?", "context": [], "answerable": true, "expected_kb_ids": ["KB-008"]}
+{"id": "gen-a-028", "split": "test", "category": "in_kb", "text": "someone stole my iphone, I want to block it so nobody can use it", "context": [], "answerable": true, "expected_kb_ids": ["KB-008"]}
 {"id": "gen-a-029", "split": "dev", "category": "in_kb", "text": "my card payment was declined when I tried to pay the bill", "context": [{"speaker": "agent", "text": "Could you tell me what happens when you try to pay?"}], "answerable": true, "expected_kb_ids": ["KB-009"]}
 {"id": "gen-a-030", "split": "test", "category": "in_kb", "text": "autopay didn't charge my card this month and now I have a balance", "context": [], "answerable": true, "expected_kb_ids": ["KB-009"]}
 {"id": "gen-a-031", "split": "dev", "category": "in_kb", "text": "I got a new bank card, how do I update it for autopay?", "context": [], "answerable": true, "expected_kb_ids": ["KB-009"]}
-{"id": "gen-a-032", "split": "dev", "category": "in_kb", "text": "how do I set up my voicemail?", "context": [], "answerable": true, "expected_kb_ids": ["KB-010"]}
-{"id": "gen-a-033", "split": "test", "category": "in_kb", "text": "I forgot my voicemail password, how can I reset it?", "context": [], "answerable": true, "expected_kb_ids": ["KB-010"]}
-{"id": "gen-a-034", "split": "dev", "category": "in_kb", "text": "I can't listen to my voicemail messages", "context": [], "answerable": true, "expected_kb_ids": ["KB-010"]}
+{"id": "gen-a-032", "split": "test", "category": "in_kb", "text": "how do I set up my voicemail?", "context": [], "answerable": true, "expected_kb_ids": ["KB-010"]}
+{"id": "gen-a-033", "split": "dev", "category": "in_kb", "text": "I forgot my voicemail password, how can I reset it?", "context": [], "answerable": true, "expected_kb_ids": ["KB-010"]}
+{"id": "gen-a-034", "split": "test", "category": "in_kb", "text": "I can't listen to my voicemail messages", "context": [], "answerable": true, "expected_kb_ids": ["KB-010"]}
 {"id": "gen-a-035", "split": "dev", "category": "in_kb", "text": "I want to upgrade my plan to get more data", "context": [], "answerable": true, "expected_kb_ids": ["KB-011"]}
 {"id": "gen-a-036", "split": "test", "category": "in_kb", "text": "how can I buy a data add-on for this month?", "context": [], "answerable": true, "expected_kb_ids": ["KB-011"]}
 {"id": "gen-a-037", "split": "dev", "category": "in_kb", "text": "I'd like to switch to a cheaper plan, when would it start?", "context": [], "answerable": true, "expected_kb_ids": ["KB-011"]}
-{"id": "gen-a-038", "split": "dev", "category": "in_kb", "text": "my text messages are not being sent, they just fail", "context": [], "answerable": true, "expected_kb_ids": ["KB-012"]}
-{"id": "gen-a-039", "split": "test", "category": "in_kb", "text": "SMS shows not delivered every time I text my wife", "context": [], "answerable": true, "expected_kb_ids": ["KB-012"]}
-{"id": "gen-a-040", "split": "dev", "category": "in_kb", "text": "I can't send text messages since yesterday", "context": [], "answerable": true, "expected_kb_ids": ["KB-012"]}
+{"id": "gen-a-038", "split": "test", "category": "in_kb", "text": "my text messages are not being sent, they just fail", "context": [], "answerable": true, "expected_kb_ids": ["KB-012"]}
+{"id": "gen-a-039", "split": "dev", "category": "in_kb", "text": "SMS shows not delivered every time I text my wife", "context": [], "answerable": true, "expected_kb_ids": ["KB-012"]}
+{"id": "gen-a-040", "split": "test", "category": "in_kb", "text": "I can't send text messages since yesterday", "context": [], "answerable": true, "expected_kb_ids": ["KB-012"]}
 {"id": "gen-u-041", "split": "dev", "category": "out_of_scope", "text": "do you offer home TV packages with sports channels?", "context": [], "answerable": false, "expected_kb_ids": []}
 {"id": "gen-u-042", "split": "test", "category": "out_of_scope", "text": "how much is your home fiber broadband installation?", "context": [], "answerable": false, "expected_kb_ids": []}
 {"id": "gen-u-043", "split": "dev", "category": "out_of_scope", "text": "can I buy insurance for my new phone against accidental damage?", "context": [], "answerable": false, "expected_kb_ids": []}

@@ -249,10 +249,12 @@ def run_eval_generation(
     gen_cfg: dict | None = None,
     llm_cfg: dict | None = None,
     write: bool = True,
+    llm: LLMClient | None = None,
 ) -> dict:
     """Run the generation eval and (optionally) write metrics + predictions.
 
     CLI hook for ``python -m triage.cli eval-generation``. Returns the report dict.
+    Pass an already loaded ``llm`` to avoid loading the model twice (Colab).
     """
     set_seed(SEED)
     gen_cfg = merge_cfg(gen_cfg if gen_cfg is not None else load_config("generation"))
@@ -277,7 +279,7 @@ def run_eval_generation(
     raw_cfg = copy.deepcopy(gen_cfg)
     raw_cfg["refusal"]["min_retrieval_score"] = None
     raw_cfg["refusal"]["max_unsupported_ratio"] = None
-    generator = DraftGenerator(LLMClient.from_config(llm_cfg), raw_cfg)
+    generator = DraftGenerator(llm or LLMClient.from_config(llm_cfg), raw_cfg)
     judge = eval_cfg["judge_method"] or gen_cfg["groundedness"].get("method", "lexical")
 
     records = run_records(examples, generator, retriever, kb_by_id, eval_cfg["top_k"], judge)
