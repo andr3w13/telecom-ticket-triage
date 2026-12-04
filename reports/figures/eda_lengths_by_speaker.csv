@@ -1,0 +1,17 @@
+,,agent,client
+n_chars,count,173792.0,154049.0
+n_chars,mean,166.3,73.3
+n_chars,std,93.5,51.6
+n_chars,min,1.0,1.0
+n_chars,5%,44.0,16.0
+n_chars,50%,154.0,58.0
+n_chars,95%,335.0,175.0
+n_chars,max,7679.0,468.0
+n_words,count,173792.0,154049.0
+n_words,mean,29.7,13.5
+n_words,std,16.0,9.4
+n_words,min,1.0,1.0
+n_words,5%,7.0,3.0
+n_words,50%,28.0,11.0
+n_words,95%,59.0,32.0
+n_words,max,422.0,96.0

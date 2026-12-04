@@ -1,0 +1,51 @@
+clean,count
+"sure, my account pin is <pin>.",2232
+"sure, my account number is <id>.",1960
+"yes, please.",1587
+"sure, it's <id>.",1482
+"sure, it's <pin>.",1256
+"sure, no problem.",1139
+"no, that's all for now. thanks again.",711
+"okay, thank you.",649
+"thanks, you too. bye.",561
+"yes, that would be great. thank you.",456
+"yes, i've tried that already.",431
+"no, that's all for now. thanks again!",430
+"sure, thank you.",425
+"that would be great, thank you.",397
+"no, that's all for now. thank you again.",376
+"no, that's all. thanks again.",334
+"no, that's all. thank you again.",325
+"yes, that would be great.",276
+"yes, please. that would be great.",276
+"no, that's all. thank you for your help.",251
+"no, that was the only issue i was having. thanks again for your help.",251
+"sure, my account pin is... (provides pin)",234
+"no, i haven't. how do i do that?",230
+"no, that's all for now. thanks again for your help.",229
+"sure, my name is <name> and my phone number is <phone>.",222
+(sighs) fine.,213
+"thanks, you too! bye!",206
+(hangs up),205
+"no, that's all. thank you.",200
+"okay, got it.",199
+"no, that's all.",198
+"sure, my phone number is <phone>.",196
+*hangs up*,185
+"okay, sure.",184
+"sure, my phone number is <phone> and my account pin is <pin>.",181
+"yeah, i've tried that already. it didn't work.",178
+"yes, please do.",171
+i'm using a samsung galaxy s21.,170
+"no, that's all. thanks for your help.",168
+"no, that's all for now. thank you again for your help.",166
+"that would be great, thank you!",163
+"sure, my name is <name>, and my phone number is <phone>.",160
+"sure, my account number is... (provides account number)",154
+"no, i haven't tried that yet.",150
+"thanks, you too. bye!",142
+"no, that's all for now. thank you for your help.",141
+"no, that's all. thank you again for your help.",140
+"sure, it's <phone>.",140
+"okay, i see it.",139
+"yes, that's right.",139

@@ -1,0 +1,19 @@
+# LLM (silver) labeling config. Owner: P1. Runs ONLY in Colab on a GPU (notebooks/01_p1_llm_labeling.ipynb).
+#
+# Model choice: Qwen2.5-7B-Instruct (Apache-2.0, open on HF) - strong instruction following and reliable JSON
+# for its size, fits a T4 (16 GB) in 4-bit (~5.5 GB weights) or as the official AWQ checkpoint in vLLM.
+# Smaller fallback if the GPU is weaker / time is short: Qwen/Qwen2.5-3B-Instruct (fp16, ~7 GB, worse labels).
+backend: transformers            # transformers (reliable on T4, ~2.5-3.5 h for 4.5k turns) | vllm (faster, ~40-60 min)
+model_id: Qwen/Qwen2.5-7B-Instruct          # used by the transformers backend (4-bit bitsandbytes)
+vllm_model_id: Qwen/Qwen2.5-7B-Instruct-AWQ # used by the vllm backend (AWQ + guided JSON + prefix caching)
+load_in_4bit: true
+max_model_len: 4096              # vllm only
+max_new_tokens: 320
+temperature: 0.0                 # greedy decoding -> reproducible labels
+batch_size: 8                    # transformers backend; lower to 4 if CUDA OOM
+max_retries: 2                   # re-ask the model when the JSON is invalid (with the error message)
+prompt_version: v1               # bump when the prompt changes: cached answers of another version are ignored
+
+input: data/processed/unlabeled_sample.jsonl
+output: data/processed/silver_labeled.jsonl
+cache_path: data/cache/labeling/llm_labels.jsonl   # resume cache (append-only); in Colab it lives on Google Drive

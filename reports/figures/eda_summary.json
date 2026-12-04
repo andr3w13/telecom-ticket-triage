@@ -1,0 +1,128 @@
+{
+  "corpus": {
+    "file": "conversations.parquet",
+    "n_rows": 3604550,
+    "n_conversations": 220091,
+    "speaker_share": {
+      "agent": 0.5301,
+      "client": 0.4699
+    },
+    "turns_per_conversation": {
+      "count": 220091.0,
+      "mean": 16.38,
+      "std": 6.23,
+      "min": 1.0,
+      "5%": 10.0,
+      "50%": 15.0,
+      "95%": 24.0,
+      "99%": 38.0,
+      "max": 185.0
+    },
+    "first_speaker_share": {
+      "agent": 0.895,
+      "client": 0.105
+    },
+    "empty_texts": 40,
+    "text_length": {
+      "agent": {
+        "n": 1910768,
+        "mean_chars": 166.4,
+        "median_chars": 154.0,
+        "p95_chars": 335.0,
+        "max_chars": 13352
+      },
+      "client": {
+        "n": 1693782,
+        "mean_chars": 73.2,
+        "median_chars": 58.0,
+        "p95_chars": 175.0,
+        "max_chars": 947
+      }
+    }
+  },
+  "supplemental": {
+    "file": "conversations_supplemental.parquet",
+    "n_rows": 122149,
+    "n_conversations": 8323,
+    "speaker_share": {
+      "agent": 0.5351,
+      "client": 0.4649
+    },
+    "turns_per_conversation": {
+      "count": 8323.0,
+      "mean": 14.68,
+      "std": 6.53,
+      "min": 1.0,
+      "5%": 9.0,
+      "50%": 13.0,
+      "95%": 21.0,
+      "99%": 39.0,
+      "max": 129.0
+    },
+    "first_speaker_share": {
+      "agent": 0.8973,
+      "client": 0.1027
+    },
+    "empty_texts": 3,
+    "text_length": {
+      "agent": {
+        "n": 65356,
+        "mean_chars": 157.2,
+        "median_chars": 144.0,
+        "p95_chars": 310.0,
+        "max_chars": 5111
+      },
+      "client": {
+        "n": 56793,
+        "mean_chars": 69.3,
+        "median_chars": 56.0,
+        "p95_chars": 170.0,
+        "max_chars": 342
+      }
+    }
+  },
+  "sample": {
+    "n_conversations": 20000,
+    "n_turns": 327841,
+    "turns_per_conversation_mean": 16.39,
+    "client_share": 0.4699,
+    "turn_categories": {
+      "informative": 0.4482,
+      "filler": 0.2226,
+      "courtesy": 0.1816,
+      "too_short": 0.0748,
+      "identification": 0.0673,
+      "stage_direction": 0.0055
+    },
+    "quality": {
+      "client_turns": 154049,
+      "empty": 0,
+      "unique_share_after_masking": 0.6954,
+      "pii_masked_share": 0.1019,
+      "stage_directions_share": 0.0549,
+      "placeholder_share": 0.0021,
+      "no_final_punctuation_share": 0.0149,
+      "informative_turns_per_conversation_mean": 3.49,
+      "conversations_with_informative_turn_share": 0.9891
+    },
+    "topics_first_turn": {
+      "digital_services": 0.2572,
+      "equipment": 0.1641,
+      "unknown": 0.1136,
+      "plan_change": 0.0796,
+      "device_support": 0.0777,
+      "roaming": 0.0738,
+      "mobile_data": 0.0633,
+      "billing": 0.046,
+      "security_fraud": 0.0295,
+      "account": 0.0265,
+      "messaging": 0.0184,
+      "network_coverage": 0.0169,
+      "payment": 0.0167,
+      "call_quality": 0.0095,
+      "lost_stolen": 0.0063,
+      "sim_esim": 0.0008,
+      "other": 0.0001
+    }
+  }
+}
