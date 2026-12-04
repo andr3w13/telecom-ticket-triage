@@ -1,0 +1,20 @@
+# v0 — гипотеза. v1 фиксируется после EDA (CP1).
+version: 0
+intents:
+  network_coverage: [no_signal, weak_signal_area, outage]
+  call_quality: [dropped_calls, poor_audio, cannot_call]
+  mobile_data: [no_internet, slow_speed, apn_settings, data_limit]
+  messaging: [sms_not_sent, sms_not_received, mms]
+  billing: [unexpected_charge, bill_explanation, refund]
+  payment: [payment_failed, autopay, top_up]
+  plan_change: [upgrade, downgrade, add_on, plan_info]
+  roaming: [activate_roaming, roaming_not_working, roaming_charges]
+  sim_esim: [activation, replacement, puk_locked, esim_transfer]
+  account: [personal_data, access_pin, ownership, cancellation]
+  device_support: [settings, voicemail, hotspot, new_device_setup]
+  number_porting: [port_in, port_out]
+  lost_stolen: [block_sim, device_blocking]
+  other: [greeting, thanks, off_topic]
+sentiment: [negative, neutral, positive]
+urgency: [low, medium, high, critical]
+entities: [SERVICE, DEVICE, TIME_PERIOD, LOCATION, AMOUNT, NETWORK_TECH, PLAN]

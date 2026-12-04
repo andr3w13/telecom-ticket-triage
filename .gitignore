@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+
+# Data (processed/*.jsonl and kb/ are committed)
+data/raw/*
+data/interim/*
+data/cache/*
+!data/**/.gitkeep
+
+# Models / artifacts
+models/
+*.pt
+*.bin
+*.safetensors
+*.onnx
+wandb/
+mlruns/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

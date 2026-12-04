@@ -1,0 +1,21 @@
+# intent -> очередь; urgency -> приоритет и SLA. Владелец: P3.
+queues:
+  network_coverage: L1_network
+  call_quality: L1_network
+  mobile_data: L1_data
+  messaging: L1_data
+  billing: L1_billing
+  payment: L1_billing
+  plan_change: L1_sales
+  roaming: L1_roaming
+  sim_esim: L1_sim
+  account: L1_account
+  device_support: L1_device
+  number_porting: L1_account
+  lost_stolen: L2_security
+  other: L1_general
+priority:
+  critical: {priority: P1, sla_minutes: 15}
+  high: {priority: P2, sla_minutes: 60}
+  medium: {priority: P3, sla_minutes: 240}
+  low: {priority: P4, sla_minutes: 1440}

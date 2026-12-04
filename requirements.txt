@@ -1,0 +1,22 @@
+# Top-level зависимости. После настройки окружения в Colab зафиксировать точные версии:
+#   pip freeze > requirements.lock.txt
+# и устанавливать из requirements.lock.txt.
+pandas
+pyarrow
+numpy
+pyyaml
+pydantic
+scikit-learn
+datasets
+transformers
+accelerate
+bitsandbytes
+torch
+seqeval
+rank-bm25
+sentence-transformers
+fastapi
+uvicorn
+streamlit
+pytest
+python-dotenv

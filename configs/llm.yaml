@@ -1,0 +1,6 @@
+# Открытая модель с Hugging Face, должна помещаться в Colab T4 (при необходимости 4-bit).
+model_id: null          # TODO: выбрать на этапе 0
+load_in_4bit: true
+max_new_tokens: 512
+temperature: 0.0
+cache_dir: data/cache/llm

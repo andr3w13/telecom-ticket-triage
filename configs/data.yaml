@@ -1,0 +1,13 @@
+dataset: talkmap/telecom-conversation-corpus
+raw_dir: data/raw
+interim_dir: data/interim
+processed_dir: data/processed
+seed: 42
+sample:
+  n_conversations: 2500
+  n_messages: 4500
+  context_turns: 3
+split:
+  group_by: conversation_id
+  val_size: 0.15
+  gold_test_size: 600

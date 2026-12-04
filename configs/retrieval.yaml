@@ -1,0 +1,7 @@
+kb_path: kb/kb.jsonl
+top_k: 5
+methods: [bm25, dense, hybrid]
+dense_model: null       # TODO: bge/e5
+reranker_model: null
+use_intent_filter: true
+refusal_score_threshold: null
