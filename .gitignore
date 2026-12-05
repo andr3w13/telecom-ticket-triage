@@ -13,6 +13,7 @@ venv/
 # Project brief
 task.md
 CLAUDE.md
+AGENTS.md
 
 # Data (processed/*.jsonl and kb/ are committed)
 data/raw/*
