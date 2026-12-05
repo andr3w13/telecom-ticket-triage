@@ -31,6 +31,7 @@ def _colab_setup(extra_pip: str) -> list:
         code(
             "# Пакет проекта (editable) и только недостающие зависимости\n"
             "!pip install -q -e .\n"
+            'import os, sys; sys.path.insert(0, os.path.abspath("src"))  # пакет виден без перезапуска среды\n'
             f"{extra_pip}"
         ),
         code(
