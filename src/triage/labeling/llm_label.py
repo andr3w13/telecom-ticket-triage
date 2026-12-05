@@ -13,6 +13,7 @@ torch / transformers / vllm are imported lazily inside the backends.
 from __future__ import annotations
 
 import json
+import os
 import time
 from pathlib import Path
 from typing import Iterable
@@ -74,21 +75,32 @@ class TransformersBackend:
         from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
         self.cfg = cfg
-        self.tok = AutoTokenizer.from_pretrained(cfg["model_id"])
+        # Optional local copy of the already-quantized model (e.g. on Google Drive), so a new Colab
+        # runtime loads ~5.5 GB of 4-bit weights instead of downloading ~15 GB of fp16 weights again.
+        local_dir = cfg.get("local_model_dir") or os.environ.get("TRIAGE_LABELING_MODEL_DIR")
+        has_local = bool(local_dir) and (Path(local_dir) / "config.json").exists()
+        source = local_dir if has_local else cfg["model_id"]
+        print(f"[label] loading model from {'local copy ' + local_dir if has_local else 'HF Hub ' + source}")
+
+        self.tok = AutoTokenizer.from_pretrained(source)
         self.tok.padding_side = "left"
         if self.tok.pad_token is None:
             self.tok.pad_token = self.tok.eos_token
         quant = None
-        if cfg.get("load_in_4bit", True):
+        if cfg.get("load_in_4bit", True) and not has_local:  # a saved 4-bit copy carries its own quant config
             quant = BitsAndBytesConfig(
                 load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.float16,
                 bnb_4bit_use_double_quant=True,
             )
         self.model = AutoModelForCausalLM.from_pretrained(
-            cfg["model_id"], quantization_config=quant, device_map="auto", torch_dtype=torch.float16
+            source, quantization_config=quant, device_map="auto", torch_dtype=torch.float16
         )
         self.model.eval()
-        self.name = cfg["model_id"]
+        if local_dir and not has_local:
+            print(f"[label] saving quantized model to {local_dir} (one time, ~5.5 GB)")
+            self.model.save_pretrained(local_dir)
+            self.tok.save_pretrained(local_dir)
+        self.name = cfg["model_id"]  # cache entries keep the original model id
 
     def generate(self, batch_messages: list[list[dict]]) -> list[str]:
         """Generate answers; on CUDA OOM split the batch in halves instead of failing."""
