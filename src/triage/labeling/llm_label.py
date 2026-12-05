@@ -91,6 +91,20 @@ class TransformersBackend:
         self.name = cfg["model_id"]
 
     def generate(self, batch_messages: list[list[dict]]) -> list[str]:
+        """Generate answers; on CUDA OOM split the batch in halves instead of failing."""
+        import torch
+
+        try:
+            return self._generate(batch_messages)
+        except torch.cuda.OutOfMemoryError:
+            torch.cuda.empty_cache()
+            if len(batch_messages) == 1:
+                raise
+            mid = len(batch_messages) // 2
+            print(f"[label] CUDA OOM on batch of {len(batch_messages)}, retrying as {mid} + {len(batch_messages) - mid}")
+            return self.generate(batch_messages[:mid]) + self.generate(batch_messages[mid:])
+
+    def _generate(self, batch_messages: list[list[dict]]) -> list[str]:
         import torch
 
         prompts = [self.tok.apply_chat_template(m, tokenize=False, add_generation_prompt=True) for m in batch_messages]
@@ -134,7 +148,20 @@ class VLLMBackend:
         return [o.outputs[0].text for o in outs]
 
 
+# One loaded model per process: a second run_label() call in the same notebook (smoke test, then the full run)
+# reuses it instead of loading another copy into GPU memory.
+_BACKENDS: dict[tuple, object] = {}
+
+
 def make_backend(cfg: dict, taxonomy: dict):
+    """Return the backend named in ``cfg['backend']``, loading it only once per process."""
+    key = (cfg.get("backend", "transformers"), cfg.get("model_id"), cfg.get("vllm_model_id"), cfg.get("load_in_4bit", True))
+    if key not in _BACKENDS:
+        _BACKENDS[key] = _create_backend(cfg, taxonomy)
+    return _BACKENDS[key]
+
+
+def _create_backend(cfg: dict, taxonomy: dict):
     """Create the backend named in ``cfg['backend']`` (``auto`` = vllm if importable, else transformers)."""
     name = cfg.get("backend", "transformers")
     if name in ("vllm", "auto"):
