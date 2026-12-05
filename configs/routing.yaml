@@ -16,7 +16,9 @@ queues:
   sim_esim: L1_sim
   account: L1_account
   device_support: L1_device
-  number_porting: L1_account
+  equipment: L1_equipment
+  digital_services: L1_digital
+  security_fraud: L2_security
   lost_stolen: L2_security
   other: L1_general
 

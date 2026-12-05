@@ -20,3 +20,8 @@ uvicorn
 streamlit
 pytest
 python-dotenv
+matplotlib
+joblib
+httpx
+huggingface_hub
+nbformat

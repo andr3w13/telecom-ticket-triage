@@ -151,7 +151,7 @@ def test_assign_annotators_counts():
 
 def test_export_import_kappa(tmp_path):
     rows = _gold_rows(40)
-    paths = make_annotation_batches(rows, tmp_path, n_annotators=5, overlap_per_pair=2, seed=42)
+    paths = make_annotation_batches(rows, tmp_path, n_annotators=5, overlap_per_pair=2, seed=42, blind_overlap=False)
     # annotator 2 changes urgency on every row -> disagreement on overlap rows with annotator 2
     df2 = pd.read_csv(paths[1], encoding="utf-8-sig", dtype=str).fillna("")
     df2["urgency"] = "critical"

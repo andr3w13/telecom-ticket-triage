@@ -14,7 +14,7 @@
 # Format: `intents` is {intent: [sub_intents]} exactly as in v0. Descriptions are used in the LLM labeling
 # prompt and in docs/annotation_guidelines.md. `v0_to_v1` is machine-readable for migrating KB / configs.
 version: 1
-status: proposed
+status: accepted
 intents:
   network_coverage: [no_signal, weak_signal_area, outage]
   call_quality: [dropped_calls, poor_audio, cannot_call]

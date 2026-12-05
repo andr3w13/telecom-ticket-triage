@@ -90,7 +90,7 @@ def assign_annotators(ids: list[str], n_annotators: int = 5, overlap_per_pair: i
 
 
 def make_annotation_batches(rows: list[dict], out_dir: Path, n_annotators: int = 5, overlap_per_pair: int = 15,
-                            seed: int = 42, blind_overlap: bool = False) -> list[Path]:
+                            seed: int = 42, blind_overlap: bool = True) -> list[Path]:
     """Write ``batch_<k>.csv`` sheets. ``rows`` are silver rows of the gold pool (with LLM labels).
 
     ``blind_overlap=True`` leaves the editable label columns empty for overlap rows (honest kappa,
@@ -294,7 +294,7 @@ def _paths() -> tuple[Path, Path, Path]:
     return ROOT / cfg["processed_dir"], ROOT / cfg.get("annotation_dir", "data/annotation"), ROOT / "reports" / "metrics"
 
 
-def run_annotation_export(blind_overlap: bool = False) -> list[Path]:
+def run_annotation_export(blind_overlap: bool = True) -> list[Path]:
     """Create batch_<k>.csv from the gold pool of silver_labeled.jsonl."""
     cfg = load_config("data")
     processed, ann_dir, _ = _paths()
