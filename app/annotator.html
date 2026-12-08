@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold-разметка</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --line:#dde1e6; --text:#1d2329; --muted:#66707a; --accent:#2f6fde;
+          --ok:#1f8a4c; --warn:#b26a00; --err:#c0392b; --blind:#7a3fd1; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); }
+  header { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--line); padding:10px 20px;
+           display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; }
+  header h1 { font-size:17px; margin:0; }
+  .progress { flex:1 1 200px; min-width:180px; }
+  .bar { height:8px; background:#e8ebef; border-radius:4px; overflow:hidden; }
+  .bar > div { height:100%; background:var(--ok); width:0; transition:width .2s; }
+  .small { font-size:13px; color:var(--muted); }
+  button, select, input, textarea { font:inherit; }
+  button { cursor:pointer; border:1px solid var(--line); background:#fff; border-radius:6px; padding:5px 12px; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button:disabled { opacity:.45; cursor:default; }
+  main { max-width:980px; margin:0 auto; padding:20px; }
+  .drop { border:2px dashed #b8c0ca; border-radius:10px; background:#fff; padding:40px; text-align:center; }
+  .drop.over { border-color:var(--accent); background:#eef4ff; }
+  details.help { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 16px; margin-bottom:16px; }
+  details.help summary { cursor:pointer; font-weight:600; }
+  details.help h3 { font-size:15px; margin:14px 0 4px; }
+  details.help table { border-collapse:collapse; font-size:13.5px; }
+  details.help td { border-top:1px solid var(--line); padding:3px 8px 3px 0; vertical-align:top; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin-bottom:16px; }
+  .card.done { border-left:5px solid var(--ok); }
+  .card.blind { border-top:4px solid var(--blind); }
+  .card-head { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; margin-bottom:8px; }
+  .card-head b { font-size:16px; }
+  .badge { font-size:12.5px; padding:2px 8px; border-radius:10px; background:#eef1f4; color:var(--muted); }
+  .badge.blind { background:#f1e9fc; color:var(--blind); }
+  .badge.llm { background:#e9f0fd; color:var(--accent); }
+  .context { font-size:13.5px; color:var(--muted); border-left:3px solid var(--line); padding:2px 0 2px 10px; margin-bottom:8px; }
+  .context div { margin:2px 0; }
+  .context .sp { font-weight:600; display:inline-block; min-width:48px; }
+  .reply { font-size:16.5px; background:#fffbe8; border:1px solid #efe3a8; border-radius:6px; padding:8px 12px; margin-bottom:12px; }
+  .reply mark { background:#ffd86b; border-radius:3px; padding:0 1px; }
+  .row { display:grid; grid-template-columns:110px 1fr; gap:6px 12px; align-items:start; margin:8px 0; }
+  .row > label { font-weight:600; padding-top:5px; }
+  .desc { font-size:13px; color:var(--muted); margin-top:3px; }
+  select { padding:4px 6px; border:1px solid var(--line); border-radius:6px; background:#fff; max-width:100%; }
+  .seg { display:flex; flex-wrap:wrap; gap:6px; }
+  .seg button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px; }
+  .chip { background:#eef1f4; border-radius:12px; padding:2px 4px 2px 10px; font-size:14px; }
+  .chip.bad { background:#fbe3e0; }
+  .chip small { color:var(--muted); font-weight:600; margin-right:4px; }
+  .chip button { border:none; background:none; padding:0 6px; color:var(--muted); }
+  .etypes button { font-size:12.5px; padding:3px 8px; }
+  .sel { font-size:13px; margin:4px 0; }
+  .llmline { font-size:13px; color:var(--accent); }
+  input[type=text] { width:100%; border:1px solid var(--line); border-radius:6px; padding:5px 8px; }
+  .errors { color:var(--err); font-size:13px; margin-top:6px; }
+  .foot { display:flex; justify-content:space-between; align-items:center; margin-top:10px; gap:10px; }
+  .donebtn.on { background:var(--ok); border-color:var(--ok); color:#fff; }
+  nav.pager { display:flex; justify-content:center; gap:12px; align-items:center; margin:20px 0 40px; }
+  .hidden { display:none !important; }
+  .trbtn { margin-left:auto; font-size:13px; padding:3px 10px; }
+  .translation { background:#f3f6fa; border:1px dashed #c5cfdb; border-radius:6px; padding:6px 12px; margin:-4px 0 12px; }
+  .trctx { font-size:13.5px; color:var(--muted); margin:2px 0; }
+  .trreply { font-size:15px; margin-top:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Gold-разметка</h1>
+  <span id="fname" class="small"></span>
+  <div class="progress hidden" id="progressBox">
+    <div class="bar"><div id="barFill"></div></div>
+    <div class="small" id="progressText"></div>
+  </div>
+  <label class="small hidden" id="ctrlSize">Порция
+    <select id="pageSize"><option>3</option><option selected>5</option><option>10</option><option>20</option></select>
+  </label>
+  <label class="small hidden" id="ctrlFilter"><input type="checkbox" id="onlyTodo"> только незаконченные</label>
+  <button class="primary hidden" id="downloadBtn">Скачать CSV</button>
+  <button class="hidden" id="otherFileBtn">Другой файл</button>
+</header>
+
+<main>
+  <section id="start">
+    <div class="drop" id="drop">
+      <p style="font-size:17px;margin-top:0">Перетащите сюда свой <b>batch_N.csv</b> или выберите файл</p>
+      <input type="file" id="fileInput" accept=".csv">
+      <p class="small">Файл никуда не отправляется: всё работает в браузере. Прогресс сохраняется в браузере автоматически,
+        можно закрыть вкладку и вернуться позже (открыть тот же файл в том же браузере).
+        Когда закончите, нажмите «Скачать CSV» и отдайте скачанный файл тимлиду.</p>
+    </div>
+  </section>
+
+  <details class="help hidden" id="help">
+    <summary>Как размечать (шпаргалка, нажмите чтобы открыть)</summary>
+    <p>Полная инструкция: <code>docs/annotation_guidelines.md</code>. Здесь самое нужное.</p>
+    <h3>Порядок работы со строкой</h3>
+    <ol>
+      <li>Прочитайте контекст (серым) и реплику клиента (на жёлтом фоне). Метки ставятся реплике, контекст только помогает её понять.
+        Если английский непонятен, нажмите «Перевести на русский» в углу карточки. Перевод машинный и нужен только для понимания:
+        сущности всё равно выделяйте в английской реплике.</li>
+      <li>Выберите intent, затем sub-intent. Под списком появится пояснение к выбранному классу.</li>
+      <li>Sentiment и urgency: кнопки, наведите мышь, чтобы увидеть правило.</li>
+      <li>Сущности: выделите мышью кусок реплики, затем нажмите кнопку типа. Лишнюю сущность удалите крестиком.</li>
+      <li>Нажмите «Готово». Если что-то не заполнено, кнопка подскажет что.</li>
+    </ol>
+    <h3>Два вида строк</h3>
+    <p><span class="badge llm">подсказка LLM</span> поля уже заполнены моделью. Проверьте каждое поле и исправьте неверные.</p>
+    <p><span class="badge blind">без подсказки</span> поля пустые, заполните сами. Эту же строку отдельно размечает напарник
+      (номер его листа указан на карточке). Не обсуждайте такие строки, пока оба не сдали листы: по ним считается согласие разметчиков (κ).</p>
+    <h3>Тема</h3>
+    <ul>
+      <li>Если в реплике темы нет (клиент просто отвечает на вопрос агента), берите тему из контекста.</li>
+      <li>Клиент соглашается на предложение агента → тема = то, что предложили.</li>
+      <li>Две темы → та, с которой нужно что-то делать сейчас; если равны, та, что названа первой.</li>
+      <li>Темы нет нигде → <code>other / off_topic</code>.</li>
+    </ul>
+    <h3>Спорные случаи</h3>
+    <table>
+      <tr><td>Часы/наушники не подключаются к телефону</td><td>device_support / settings</td></tr>
+      <tr><td>Аксессуар сломался, греется</td><td>equipment / repair_warranty (ремонт, гарантия) или accessories</td></tr>
+      <tr><td>Фитнес-браслет, приложение здоровья</td><td>digital_services / apps_issue</td></tr>
+      <tr><td>VPN, антивирус, родительский контроль как услуга</td><td>digital_services / security_services</td></tr>
+      <tr><td>Спам, взлом, страх за данные</td><td>security_fraud</td></tr>
+      <tr><td>Международные звонки из дома</td><td>plan_change / add_on (за границей → roaming)</td></tr>
+      <tr><td>Международная SIM для поездки</td><td>roaming / activate_roaming</td></tr>
+      <tr><td>«Какой баланс», «сколько я должен»</td><td>billing / bill_explanation (пополнить → payment / payment_setup)</td></tr>
+      <tr><td>Хочет отключиться из-за плохой связи</td><td>account / account_management</td></tr>
+      <tr><td>Перенос номера к другому оператору</td><td>account / account_management (к нам → plan_change / plan_info)</td></tr>
+      <tr><td>PUK, SIM заблокирована / eSIM</td><td>sim_esim / replacement / sim_esim / activation</td></tr>
+    </table>
+    <h3>Сущности</h3>
+    <ul>
+      <li>Без my/the/a и без предлогов: «my iPhone 13» → <code>iPhone 13</code>, «since monday» → <code>monday</code>.</li>
+      <li>Не размечаем: service, network, signal, account, bill, phone number, Union Mobile, Android/iOS, my area, here.</li>
+      <li>Маски &lt;PIN&gt;, &lt;PHONE&gt;, &lt;NAME&gt; и т.п. не размечаем.</li>
+      <li>Сущность внутри сущности не делаем: «10GB plan» — один PLAN.</li>
+      <li>Голое «plan» / «my current plan» — не PLAN, нужно название или тип («unlimited plan»).</li>
+    </ul>
+  </details>
+
+  <section id="cards"></section>
+  <nav class="pager hidden" id="pager">
+    <button id="prevBtn">← Назад</button>
+    <span id="pageInfo" class="small"></span>
+    <button id="nextBtn" class="primary">Следующая порция →</button>
+  </nav>
+</main>
+
+<script>
+// ---------------------------------------------------------------------------
+// Taxonomy v1, revision 1.1 (configs/taxonomy.yaml). Keep in sync if the taxonomy changes.
+// ---------------------------------------------------------------------------
+const INTENTS = {
+  network_coverage: ["Есть ли сеть в этом месте", {
+    no_signal: "Сети нет совсем, ноль делений.",
+    weak_signal_area: "Слабый или нестабильный сигнал в конкретном месте (дом, офис, подвал, район).",
+    outage: "Авария: сеть не работает у всех в районе или с какого-то момента."}],
+  call_quality: ["Голосовые звонки", {
+    dropped_calls: "Звонки обрываются посередине.",
+    poor_audio: "Эхо, треск, прерывистый или глухой звук.",
+    cannot_call: "Совсем не получается позвонить или принять звонок."}],
+  mobile_data: ["Мобильный интернет и трафик", {
+    no_internet: "Интернет не работает совсем, не подключается (в т.ч. 5G/LTE, настройки APN).",
+    slow_speed: "Интернет есть, но медленный, буферизация, задержки.",
+    data_limit: "Расход трафика, лимит, закончился трафик, снижение скорости, перерасход."}],
+  messaging: ["SMS и MMS", {
+    sms_not_sent: "Не уходят SMS, фото/видео/групповые сообщения (MMS), общая проблема с сообщениями.",
+    sms_not_received: "Не приходят SMS или уведомления о них."}],
+  billing: ["Счёт и начисления", {
+    unexpected_charge: "Неожиданное или оспариваемое списание, лишняя плата, счёт слишком большой.",
+    bill_explanation: "Объяснить счёт, начисление, баланс, расчётный период; копия счёта.",
+    refund: "Вернуть деньги, компенсация, перерасчёт."}],
+  payment: ["Как клиент платит", {
+    payment_failed: "Платёж не прошёл, карту отклонили, как и где оплатить, способы оплаты.",
+    payment_setup: "Автоплатёж, электронный счёт, пополнение предоплаченного баланса."}],
+  plan_change: ["Тарифы, пакеты, акции", {
+    switch_plan: "Перейти на другой тариф: больше (upgrade) или дешевле (downgrade).",
+    add_on: "Подключить или отключить опцию, пакет (в т.ч. международные звонки из дома).",
+    plan_info: "Вопросы о тарифах, что входит, цены, акции, скидки, условия контракта."}],
+  roaming: ["Связь за границей", {
+    activate_roaming: "Подготовка к поездке: включить роуминг, пакет для поездки, международная SIM.",
+    roaming_not_working: "За границей не работает связь, интернет или звонки.",
+    roaming_charges: "Начисления и тарифы за использование за границей."}],
+  sim_esim: ["Сама SIM или eSIM", {
+    activation: "Активировать новую SIM, eSIM или линию; перенос eSIM.",
+    replacement: "Заменить потерянную/повреждённую SIM, SIM не определяется, заблокирована, PUK."}],
+  account: ["Управление аккаунтом", {
+    access_pin: "Вход, пароль, PIN, двухфакторка, не может зайти в личный кабинет.",
+    account_management: "Личные данные; смена владельца, пользователи, добавить/убрать линию; отключиться, уйти к другому оператору."}],
+  device_support: ["Настройки телефона или планшета", {
+    settings: "Wi-Fi, Bluetooth-сопряжение, обновления, батарея, камера, вылеты; настройка нового телефона, перенос данных.",
+    hotspot: "Точка доступа, раздача интернета.",
+    call_features: "Переадресация, ожидание вызова, определитель номера, блокировка звонков, Wi-Fi calling, голосовая почта."}],
+  equipment: ["Физические товары", {
+    purchase_upgrade: "Купить новое устройство, право на апгрейд, рассрочка, статус заказа и доставки.",
+    accessories: "Аксессуары (чехлы, зарядки, power bank, наушники, колонки, часы): покупка или проблемы с ними.",
+    repair_warranty: "Устройство повреждено или сломано, ремонт, гарантия, выезд мастера.",
+    insurance_claim: "Страховка устройства: что покрывает, подать заявление.",
+    trade_in_return: "Trade-in, утилизация, возврат или обмен товара."}],
+  digital_services: ["Цифровые подписки и сервисы", {
+    streaming_tv: "Видео/музыкальные стриминги, мобильное ТВ, каналы, игровые подписки.",
+    cloud_storage: "Облако, резервные копии и восстановление, синхронизация.",
+    iot_smart_home: "IoT-устройства и тарифы, умный дом, подключённый автомобиль.",
+    apps_issue: "Приложения: соцсети, почта, календарь, навигация, геолокация, переводчик, здоровье.",
+    mobile_payments: "Мобильный кошелёк, бесконтактная/QR-оплата, переводы, цифровые подарочные карты.",
+    security_services: "VPN, антивирус, защита личности, родительский контроль как услуга."}],
+  security_fraud: ["Угрозы и приватность", {
+    spam_scam: "Спам, роботы, мошеннические звонки и SMS, фишинг.",
+    account_compromised: "Взлом аккаунта или устройства, чужие покупки, подозрительная активность.",
+    privacy_concern: "Опасения насчёт личных данных без конкретного инцидента."}],
+  lost_stolen: ["Потеряли или украли устройство/SIM", {
+    block_sim: "Заблокировать SIM или линию, приостановить обслуживание, получить замену.",
+    device_blocking: "Заблокировать устройство, найти его, удалённо стереть."}],
+  other: ["Не запрос в поддержку", {
+    thanks: "Спасибо, до свидания, всё решено.",
+    off_topic: "Только приветствие, разговор не про связь, или тему не понять даже с контекстом."}],
+};
+// Old sub-intent names (before revision 1.1) are renamed on load.
+const MERGES = {
+  mobile_data: {apn_settings: "no_internet"}, messaging: {mms: "sms_not_sent"},
+  payment: {autopay: "payment_setup", top_up: "payment_setup"},
+  plan_change: {upgrade: "switch_plan", downgrade: "switch_plan"},
+  account: {personal_data: "account_management", ownership: "account_management", cancellation: "account_management"},
+  device_support: {voicemail: "call_features", new_device_setup: "settings"},
+  other: {greeting: "off_topic", unclear: "off_topic"},
+};
+const SENTIMENT = {
+  negative: "Жалоба на проблему, которая касается клиента (даже вежливая), раздражение, тревога, сарказм. «Спасибо, но всё ещё не работает» → negative.",
+  neutral: "Вопрос, просьба, ответ на уточнение, факт без жалобы («It's an iPhone 12 Pro»).",
+  positive: "Благодарность, клиент доволен.",
+};
+const URGENCY = {
+  low: "Вопрос, информация, всё работает. У other всегда low.",
+  medium: "Работает хуже или есть обходной путь; не работает второстепенное (голосовая почта, хотспот, MMS, приложение, аксессуар); действие с аккаунтом. Проблемы equipment / digital_services обычно medium.",
+  high: "Не работает основная услуга (звонки, интернет, SMS, SIM, оплата, роуминг за границей); спор о деньгах (от $100 минимум high); повторное обращение; «urgent/asap».",
+  critical: "Кража/потеря, мошенничество/взлом, экстренный случай, связи нет совсем, повторное обращение + явное раздражение.",
+};
+const URGENCY_NOTE = "Urgency оценивает проблему всего диалога: ответ «It's an iPhone 12» после «no service at all» тоже critical. Проверяйте сверху вниз: critical → high → medium → low.";
+const ENTITIES = {
+  SERVICE: "Услуга или функция: internet, data, calls, texts, SMS, voicemail, roaming, hotspot, autopay. Не: service, network, connection.",
+  DEVICE: "Устройство или модель, SIM/eSIM: phone, router, iPhone 13 Pro, SIM card. Не: Android 12, phone number, IMEI.",
+  TIME_PERIOD: "Когда/сколько длится: yesterday, last week, 3 days, the past two days, every evening. Без since/for/on.",
+  LOCATION: "Где проблема или куда едет: Chicago, Mexico, home, office, basement, airport. Не: my area, here.",
+  AMOUNT: "Деньги или объём: $45.99, 120 dollars, 10GB, 500 minutes. Не числа без единиц.",
+  NETWORK_TECH: "Технология сети: 3G, 4G, 5G, LTE, VoLTE, Wi-Fi, Wi-Fi calling, APN, Bluetooth.",
+  PLAN: "Тариф с названием или типом: unlimited plan, family plan, 20GB plan, Unlimited Plus, travel pass. Не голое «plan».",
+};
+const LABEL_COLS = ["intent", "sub_intent", "sentiment", "urgency", "entities"];
+
+// ---------------------------------------------------------------------------
+// CSV (RFC 4180: quoted fields, "" escapes, newlines inside quotes)
+// ---------------------------------------------------------------------------
+function parseCSV(text) {
+  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+  const rows = []; let row = [], field = "", i = 0, q = false;
+  while (i < text.length) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { field += '"'; i += 2; continue; } q = false; i++; continue; }
+      field += c; i++; continue;
+    }
+    if (c === '"') { q = true; i++; continue; }
+    if (c === ",") { row.push(field); field = ""; i++; continue; }
+    if (c === "\r") { i++; continue; }
+    if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; i++; continue; }
+    field += c; i++;
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  return rows.filter(r => r.length > 1 || r[0] !== "");
+}
+function toCSV(header, rows) {
+  const esc = v => { v = v == null ? "" : String(v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  return "﻿" + [header, ...rows.map(r => header.map(h => r[h]))].map(r => r.map(esc).join(",")).join("\n") + "\n";
+}
+
+// ---------------------------------------------------------------------------
+// State
+// ---------------------------------------------------------------------------
+let S = null; // {fileName, batchNo, header, rows: [obj], page}
+const $ = id => document.getElementById(id);
+const storeKey = () => "gold-annotator:" + S.fileName;
+
+function parseEntities(cell) {
+  return (cell || "").split("|").map(p => p.trim()).filter(Boolean).map(p => {
+    const k = p.indexOf(":");
+    return k < 0 ? {label: "?", text: p} : {label: p.slice(0, k).trim().toUpperCase(), text: p.slice(k + 1).trim()};
+  });
+}
+const entitiesCell = ents => ents.map(e => `${e.label}: ${e.text}`).join(" | ");
+
+function normalize(r) {
+  for (const c of ["intent", "sub_intent", "sentiment", "urgency"]) r[c] = (r[c] || "").trim().toLowerCase();
+  const m = MERGES[r.intent];
+  if (m && m[r.sub_intent]) r.sub_intent = m[r.sub_intent];
+}
+
+function rowErrors(r) {
+  const e = [];
+  if (!INTENTS[r.intent]) e.push("не выбран intent");
+  else if (!(r.sub_intent in INTENTS[r.intent][1])) e.push("не выбран sub-intent");
+  if (!(r.sentiment in SENTIMENT)) e.push("не выбран sentiment");
+  if (!(r.urgency in URGENCY)) e.push("не выбран urgency");
+  for (const en of parseEntities(r.entities)) {
+    if (!(en.label in ENTITIES)) e.push(`неизвестный тип сущности «${en.label}»`);
+    else if (!r.text.includes(en.text)) e.push(`сущности «${en.text}» нет в реплике дословно`);
+  }
+  return e;
+}
+
+function save() {
+  try { localStorage.setItem(storeKey(), JSON.stringify({rows: S.rows, page: S.page, savedAt: Date.now()})); } catch (e) {}
+  updateProgress();
+}
+
+function loadFile(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    const table = parseCSV(reader.result);
+    const header = table[0];
+    const need = ["row", "id", "pair", "context", "text", ...LABEL_COLS, "comment", "done"];
+    const missing = need.filter(c => !header.includes(c));
+    if (missing.length) { alert("Это не лист разметки: нет колонок " + missing.join(", ")); return; }
+    const rows = table.slice(1).map(cells => Object.fromEntries(header.map((h, j) => [h, cells[j] ?? ""])));
+    const m = file.name.match(/batch_(\d+)/);
+    S = {fileName: file.name, batchNo: m ? m[1] : null, header, rows, page: 0};
+    rows.forEach(normalize);
+    const saved = localStorage.getItem(storeKey());
+    if (saved) {
+      const st = JSON.parse(saved);
+      const sameIds = st.rows && st.rows.length === rows.length && st.rows.every((r, j) => r.id === rows[j].id);
+      const when = new Date(st.savedAt).toLocaleString("ru-RU");
+      if (sameIds && confirm(`В браузере есть сохранённый прогресс по ${file.name} (${when}). Продолжить с него?\n\nОтмена = начать с содержимого файла.`)) {
+        S.rows = st.rows; S.page = st.page || 0;
+      }
+    }
+    start();
+  };
+  reader.readAsText(file, "utf-8");
+}
+
+function start() {
+  $("start").classList.add("hidden");
+  for (const id of ["help", "pager", "progressBox", "ctrlSize", "ctrlFilter", "downloadBtn", "otherFileBtn"]) $(id).classList.remove("hidden");
+  $("fname").textContent = S.fileName;
+  save(); render();
+}
+
+function visibleRows() {
+  return $("onlyTodo").checked ? S.rows.filter(r => r.done !== "1") : S.rows;
+}
+
+function updateProgress() {
+  const n = S.rows.length, d = S.rows.filter(r => r.done === "1").length;
+  const blind = S.rows.filter(r => r.pair), blindDone = blind.filter(r => r.done === "1").length;
+  $("barFill").style.width = (100 * d / n) + "%";
+  $("progressText").textContent = `Готово ${d} из ${n} · без подсказки ${blindDone} из ${blind.length}`;
+}
+
+// ---------------------------------------------------------------------------
+// Translation EN -> RU. Inline via the browser's on-device Translator API (Chrome 138+ desktop);
+// otherwise opens Google Translate in a new tab. Translations live only in memory, never in the CSV.
+// ---------------------------------------------------------------------------
+const TRANSLATIONS = new Map();
+let translatorPromise = null;
+
+async function getTranslator() {
+  if (!("Translator" in self)) return null;
+  try {
+    const opts = {sourceLanguage: "en", targetLanguage: "ru"};
+    if (await Translator.availability(opts) === "unavailable") return null;
+    if (!translatorPromise) translatorPromise = Translator.create(opts); // first call may download the model
+    return await translatorPromise;
+  } catch (e) { translatorPromise = null; return null; }
+}
+
+async function translateRow(r) {
+  const ctxLines = r.context.split("\n").filter(s => s.trim());
+  const tr = await getTranslator();
+  if (tr) {
+    try {
+      const context = [];
+      for (const line of ctxLines) {
+        const k = line.indexOf(":");
+        const [sp, body] = k > 0 && k < 8 ? [line.slice(0, k), line.slice(k + 1).trim()] : ["", line];
+        context.push((sp === "agent" ? "агент: " : sp === "client" ? "клиент: " : "") + await tr.translate(body));
+      }
+      return {context, reply: "клиент: " + await tr.translate(r.text)};
+    } catch (e) { /* fall through to Google Translate */ }
+  }
+  const text = (ctxLines.length ? ctxLines.join("\n") + "\n\n" : "") + "client: " + r.text;
+  window.open("https://translate.google.com/?sl=en&tl=ru&op=translate&text=" + encodeURIComponent(text), "_blank");
+  return null;
+}
+
+// ---------------------------------------------------------------------------
+// Rendering
+// ---------------------------------------------------------------------------
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e[k] = v; else e.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) e.append(k);
+  return e;
+};
+
+function render() {
+  const rows = visibleRows(), size = +$("pageSize").value;
+  const pages = Math.max(1, Math.ceil(rows.length / size));
+  S.page = Math.min(Math.max(0, S.page), pages - 1);
+  const box = $("cards"); box.innerHTML = "";
+  if (!rows.length) box.append(el("div", {class: "card"}, "Все строки готовы. Нажмите «Скачать CSV» вверху и отдайте файл тимлиду."));
+  rows.slice(S.page * size, (S.page + 1) * size).forEach(r => box.append(card(r)));
+  $("pageInfo").textContent = `порция ${S.page + 1} из ${pages}`;
+  $("prevBtn").disabled = S.page === 0;
+  $("nextBtn").disabled = S.page >= pages - 1;
+}
+
+function highlight(text, ents) {
+  // mark entity occurrences in the reply (first occurrence per entity, non-overlapping)
+  const spans = [];
+  for (const e of ents) {
+    let from = 0, pos;
+    while ((pos = text.indexOf(e.text, from)) >= 0 && e.text) {
+      if (!spans.some(s => pos < s[1] && pos + e.text.length > s[0])) { spans.push([pos, pos + e.text.length, e.label]); break; }
+      from = pos + 1;
+    }
+  }
+  spans.sort((a, b) => a[0] - b[0]);
+  const out = []; let at = 0;
+  for (const [s, t, lab] of spans) { out.push(text.slice(at, s), el("mark", {title: lab}, text.slice(s, t))); at = t; }
+  out.push(text.slice(at));
+  return out;
+}
+
+function card(r) {
+  const c = el("div", {class: "card" + (r.done === "1" ? " done" : "") + (r.pair ? " blind" : "")});
+  const redraw = () => { c.replaceWith(card(r)); };
+  const set = (k, v) => { r[k] = v; if (r.done === "1" && rowErrors(r).length) r.done = ""; save(); redraw(); };
+
+  // header
+  let badge;
+  if (r.pair) {
+    const partner = r.pair.split("-").find(x => x !== S.batchNo) || "?";
+    badge = el("span", {class: "badge blind", title: "Заполните сами. Не обсуждайте с напарником до сдачи листов."},
+      `без подсказки · эту же строку размечает лист ${partner}`);
+  } else badge = el("span", {class: "badge llm", title: "Поля заполнены моделью. Проверьте и исправьте."}, "подсказка LLM: проверьте");
+  const trBtn = el("button", {class: "trbtn", title: "Перевести контекст и реплику на русский. Метки всё равно ставим по английскому тексту."},
+    TRANSLATIONS.has(r.id) ? "Скрыть перевод" : "Перевести на русский");
+  trBtn.onclick = async () => {
+    if (TRANSLATIONS.has(r.id)) { TRANSLATIONS.delete(r.id); redraw(); return; }
+    trBtn.disabled = true; trBtn.textContent = "Перевожу…";
+    const res = await translateRow(r);
+    if (res) { TRANSLATIONS.set(r.id, res); redraw(); }
+    else { trBtn.disabled = false; trBtn.textContent = "Перевести на русский"; }
+  };
+  c.append(el("div", {class: "card-head"}, el("b", {}, `Строка ${r.row}`), badge, el("span", {class: "small"}, r.id), trBtn));
+
+  // context + reply
+  if (r.context.trim()) {
+    const ctx = el("div", {class: "context"});
+    for (const line of r.context.split("\n")) {
+      const k = line.indexOf(":");
+      ctx.append(k > 0 && k < 8 ? el("div", {}, el("span", {class: "sp"}, line.slice(0, k)), line.slice(k + 1))
+                                : el("div", {}, line));
+    }
+    c.append(el("div", {class: "small"}, "Контекст (предыдущие реплики):"), ctx);
+  }
+  const ents = parseEntities(r.entities);
+  const reply = el("div", {class: "reply"}, ...highlight(r.text, ents));
+  c.append(el("div", {class: "small"}, "Реплика клиента, её размечаем:"), reply);
+  const tr = TRANSLATIONS.get(r.id);
+  if (tr) {
+    const box = el("div", {class: "translation"}, el("div", {class: "small"}, "Перевод (машинный, только для понимания):"));
+    tr.context.forEach(t => box.append(el("div", {class: "trctx"}, t)));
+    box.append(el("div", {class: "trreply"}, tr.reply));
+    c.append(box);
+  }
+
+  // intent / sub-intent
+  const intentSel = el("select", {onchange: e => { r.sub_intent = ""; set("intent", e.target.value); }},
+    el("option", {value: ""}, "— выберите —"),
+    ...Object.entries(INTENTS).map(([k, [d]]) => { const o = el("option", {value: k}, `${k} — ${d}`); if (k === r.intent) o.selected = true; return o; }));
+  c.append(el("div", {class: "row"}, el("label", {}, "intent"), el("div", {}, intentSel)));
+
+  const subs = INTENTS[r.intent] ? INTENTS[r.intent][1] : null;
+  const subBox = el("div", {});
+  if (subs) {
+    const subSel = el("select", {onchange: e => set("sub_intent", e.target.value)},
+      el("option", {value: ""}, "— выберите —"),
+      ...Object.keys(subs).map(k => { const o = el("option", {value: k}, k); if (k === r.sub_intent) o.selected = true; return o; }));
+    subBox.append(subSel, el("div", {class: "desc"}, subs[r.sub_intent] || "Варианты: " + Object.entries(subs).map(([k, d]) => `${k}: ${d}`).join(" · ")));
+  } else subBox.append(el("span", {class: "small"}, "сначала выберите intent"));
+  c.append(el("div", {class: "row"}, el("label", {}, "sub-intent"), subBox));
+
+  // sentiment / urgency
+  const seg = (key, opts, note) => {
+    const box = el("div", {});
+    box.append(el("div", {class: "seg"}, ...Object.entries(opts).map(([k, d]) =>
+      el("button", {class: r[key] === k ? "on" : "", title: d, onclick: () => set(key, k)}, k))));
+    box.append(el("div", {class: "desc"}, opts[r[key]] || note));
+    return box;
+  };
+  c.append(el("div", {class: "row"}, el("label", {}, "sentiment"), seg("sentiment", SENTIMENT, "Наведите на кнопку, чтобы увидеть правило.")));
+  c.append(el("div", {class: "row"}, el("label", {}, "urgency"), seg("urgency", URGENCY, URGENCY_NOTE)));
+
+  // entities
+  const entBox = el("div", {});
+  const chips = el("div", {class: "chips"});
+  ents.forEach((en, j) => {
+    const bad = !(en.label in ENTITIES) || !r.text.includes(en.text);
+    chips.append(el("span", {class: "chip" + (bad ? " bad" : ""), title: ENTITIES[en.label] || ""},
+      el("small", {}, en.label), en.text,
+      el("button", {title: "удалить", onclick: () => { ents.splice(j, 1); set("entities", entitiesCell(ents)); }}, "×")));
+  });
+  if (!ents.length) chips.append(el("span", {class: "small"}, "сущностей нет (это нормально, если в реплике их нет)"));
+  const selInfo = el("div", {class: "sel small"}, "Выделите мышью кусок жёлтой реплики, затем нажмите тип:");
+  let picked = "";
+  reply.onmouseup = () => {
+    const s = window.getSelection().toString().replace(/^[\s.,!?;:"'()]+|[\s.,!?;:"'()]+$/g, "");
+    picked = s && r.text.includes(s) ? s : "";
+    selInfo.textContent = picked ? `Выделено: «${picked}». Теперь нажмите тип:` : "Выделите мышью кусок жёлтой реплики, затем нажмите тип:";
+    types.querySelectorAll("button").forEach(b => b.disabled = !picked);
+  };
+  const types = el("div", {class: "seg etypes"}, ...Object.entries(ENTITIES).map(([k, d]) =>
+    el("button", {title: d, disabled: "", onclick: () => { if (picked) { ents.push({label: k, text: picked}); set("entities", entitiesCell(ents)); } }}, k)));
+  entBox.append(chips, selInfo, types);
+  c.append(el("div", {class: "row"}, el("label", {}, "сущности"), entBox));
+
+  // LLM reference (only for prefilled rows)
+  if (!r.pair && r.llm_intent) {
+    c.append(el("div", {class: "llmline"},
+      `Исходный ответ LLM: ${r.llm_intent} / ${r.llm_sub_intent} · ${r.llm_sentiment} · ${r.llm_urgency}` +
+      (r.llm_entities ? ` · ${r.llm_entities}` : "")));
+  }
+
+  // comment + done
+  const comment = el("input", {type: "text", placeholder: "Комментарий, если сомневаетесь (необязательно)"});
+  comment.value = r.comment || "";
+  comment.oninput = () => { r.comment = comment.value; save(); };
+  const errs = rowErrors(r);
+  const doneBtn = el("button", {class: "donebtn" + (r.done === "1" ? " on" : ""),
+    onclick: () => {
+      if (r.done === "1") { set("done", ""); return; }
+      if (errs.length) { errBox.textContent = "Нельзя отметить готовой: " + errs.join("; "); return; }
+      set("done", "1");
+    }}, r.done === "1" ? "✓ Готово (снять)" : "Готово");
+  const errBox = el("div", {class: "errors"});
+  if (r.done !== "1" && errs.length && (r.intent || r.pair === "")) errBox.textContent = "Осталось: " + errs.join("; ");
+  c.append(el("div", {class: "foot"}, el("div", {style: "flex:1"}, comment), doneBtn), errBox);
+  return c;
+}
+
+// ---------------------------------------------------------------------------
+// Wiring
+// ---------------------------------------------------------------------------
+$("fileInput").onchange = e => e.target.files[0] && loadFile(e.target.files[0]);
+const drop = $("drop");
+drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+drop.ondragleave = () => drop.classList.remove("over");
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); e.dataTransfer.files[0] && loadFile(e.dataTransfer.files[0]); };
+
+$("pageSize").onchange = () => { S.page = 0; render(); };
+$("onlyTodo").onchange = () => { S.page = 0; render(); };
+$("prevBtn").onclick = () => { S.page--; save(); render(); scrollTo(0, 0); };
+$("nextBtn").onclick = () => { S.page++; save(); render(); scrollTo(0, 0); };
+$("otherFileBtn").onclick = () => location.reload();
+
+$("downloadBtn").onclick = () => {
+  const bad = S.rows.filter(r => rowErrors(r).length);
+  const todo = S.rows.filter(r => r.done !== "1").length;
+  if ((bad.length || todo) && !confirm(`Не готово строк: ${todo}, с ошибками: ${bad.length}` +
+      (bad.length ? ` (например, строка ${bad[0].row})` : "") + ".\nВсё равно скачать? Промежуточный файл тоже можно сохранить.")) return;
+  const out = S.rows.map(r => { const o = {...r}; o.entities = entitiesCell(parseEntities(r.entities)); return o; });
+  const blob = new Blob([toCSV(S.header, out)], {type: "text/csv;charset=utf-8"});
+  const a = el("a", {href: URL.createObjectURL(blob), download: S.fileName});
+  document.body.append(a); a.click(); a.remove();
+};
+
+window.onbeforeunload = () => { if (S) save(); };
+</script>
+</body>
+</html>
