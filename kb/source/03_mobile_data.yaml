@@ -81,7 +81,7 @@
 - kb_id: KB-018
   title: Set up the Union Mobile APN settings
   intent: mobile_data
-  sub_intents: [apn_settings]
+  sub_intents: [no_internet]
   basis: corpus
   symptoms:
     - Mobile data does not work on a phone from another carrier

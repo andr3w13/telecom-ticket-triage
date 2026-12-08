@@ -33,9 +33,9 @@
 
 | Модель | Метрика | Значение |
 |---|---|---|
-| intent TF-IDF | macro-F1 | 0.57 |
-| intent TF-IDF с контекстом | macro-F1 | 0.69 |
-| sub-intent TF-IDF | macro-F1 | 0.42 |
+| intent TF-IDF с контекстом (по умолчанию) | macro-F1 | 0.69 |
+| intent TF-IDF без контекста (абляция) | macro-F1 | 0.57 |
+| sub-intent TF-IDF с контекстом | macro-F1 | 0.52 |
 | sentiment TF-IDF | macro-F1 | 0.86 |
 | urgency TF-IDF | macro-F1 | 0.60 |
 | NER rules | entity F1 | 0.31 |
@@ -43,7 +43,7 @@
 - Метрики сравниваются с silver-метками, а не с gold, поэтому это ориентир, а не итог.
 - Известный шум silver:
   - сущности: SERVICE = `password`, NETWORK_TECH = `android 11`;
-  - редкие sub-intent: у 14 классов меньше 15 примеров, у `apn_settings` всего 1.
+  - редкие sub-intent решены ревизией таксономии 1.1: классы с < 12 примерами слиты, теперь 47 sub-intent, минимум 13 примеров. Схема — `v1_merges` в `configs/taxonomy.yaml`.
 
 ## Порядок работ
 

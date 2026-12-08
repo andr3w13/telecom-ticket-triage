@@ -8,7 +8,7 @@
 
 - **Данные и EDA.** Загрузка с HF, CSV → parquet, EDA. Отчёт лежит в [docs/eda.md](../eda.md), графики в
   `notebooks/00_p1_eda.ipynb`.
-- **Таксономия v1 утверждена.** 16 intent, 55 sub-intent, файл `configs/taxonomy.yaml`.
+- **Таксономия v1 утверждена.** 16 intent, 47 sub-intent (ревизия 1.1: редкие классы слиты, см. `v1_merges`), файл `configs/taxonomy.yaml`.
   Новые intent: `equipment`, `digital_services`, `security_fraud`. Intent `number_porting` убран.
   Как старые классы переходят в новые, описано в блоке `v0_to_v1`.
 - **Сэмпл для разметки.** Файл `data/processed/unlabeled_sample.jsonl`: 4500 реплик клиентов из 2500 диалогов.
@@ -37,8 +37,8 @@
 4. `python -m triage.cli gold-export` создаёт `data/annotation/batch_1..5.csv`. Раздать листы команде.
 5. Собрать заполненные листы и запустить `gold-import`, получится κ и `disagreements.csv`.
    Заполнить `adjudication.csv`, повторить `gold-import`, затем `split --final`, получится настоящий `test.jsonl`.
-6. Решить по редким sub-intent: если после silver у класса меньше 15 примеров, слить его. Скорее всего это касается
-   `apn_settings`, `mms`, `top_up` и `device_blocking`. При изменении таксономии поднять `prompt_version`.
+6. ~~Решить по редким sub-intent~~ — сделано 08.12: ревизия таксономии 1.1, 12 классов с < 12 примерами слиты в соседние.
+   Старые имена переводятся автоматически (`merge_sub_intent`), перезапуск LLM не нужен.
 7. После Colab-прогонов P2–P5: переключить конфиги демо на обученные модели и прогнать `eval-all`.
    Заполнить сводную таблицу результатов.
 8. README: подход, результаты, запуск, ссылки на веса. Раздел ограничений:

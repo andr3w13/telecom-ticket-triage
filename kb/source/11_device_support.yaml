@@ -3,7 +3,7 @@
 - kb_id: KB-080
   title: Set up voicemail
   intent: device_support
-  sub_intents: [voicemail]
+  sub_intents: [call_features]
   basis: corpus
   symptoms:
     - How do I set up my voicemail?
@@ -20,7 +20,7 @@
 - kb_id: KB-081
   title: Voicemail not working or voicemail password forgotten
   intent: device_support
-  sub_intents: [voicemail]
+  sub_intents: [call_features]
   basis: corpus
   symptoms:
     - I can't access my voicemail
@@ -39,7 +39,7 @@
 - kb_id: KB-082
   title: Change the voicemail greeting
   intent: device_support
-  sub_intents: [voicemail]
+  sub_intents: [call_features]
   basis: corpus
   symptoms:
     - I want to record a new voicemail greeting
@@ -92,7 +92,7 @@
 - kb_id: KB-085
   title: Set up a new phone on Union Mobile
   intent: device_support
-  sub_intents: [new_device_setup]
+  sub_intents: [settings]
   basis: corpus
   symptoms:
     - I just bought a new phone, how do I set it up?
@@ -111,7 +111,7 @@
 - kb_id: KB-086
   title: Transfer contacts, photos and data to a new phone
   intent: device_support
-  sub_intents: [new_device_setup]
+  sub_intents: [settings]
   basis: corpus
   symptoms:
     - How do I move my contacts to my new phone?
@@ -129,7 +129,7 @@
 - kb_id: KB-087
   title: Check if a phone is compatible or unlocked (IMEI)
   intent: device_support
-  sub_intents: [new_device_setup]
+  sub_intents: [settings]
   basis: corpus
   symptoms:
     - Will my phone work on Union Mobile?

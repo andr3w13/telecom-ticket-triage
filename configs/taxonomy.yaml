@@ -11,27 +11,32 @@
 #   other:           + unclear (a request whose topic cannot be determined even with the context)
 #   All other v0 intents and sub-intents are unchanged (names are kept, so v0 code keeps working).
 #
+# Revision 1.1 (after silver labeling, 08.12): sub-intents with < 12 silver examples merged into neighbours,
+# see `v1_merges` (57 -> 47 sub-intents). Intents are unchanged. Old names in LLM answers / old files are
+# mapped automatically (triage.labeling.parse.merge_sub_intent).
+#
 # Format: `intents` is {intent: [sub_intents]} exactly as in v0. Descriptions are used in the LLM labeling
 # prompt and in docs/annotation_guidelines.md. `v0_to_v1` is machine-readable for migrating KB / configs.
 version: 1
+revision: "1.1"
 status: accepted
 intents:
   network_coverage: [no_signal, weak_signal_area, outage]
   call_quality: [dropped_calls, poor_audio, cannot_call]
-  mobile_data: [no_internet, slow_speed, apn_settings, data_limit]
-  messaging: [sms_not_sent, sms_not_received, mms]
+  mobile_data: [no_internet, slow_speed, data_limit]
+  messaging: [sms_not_sent, sms_not_received]
   billing: [unexpected_charge, bill_explanation, refund]
-  payment: [payment_failed, autopay, top_up]
-  plan_change: [upgrade, downgrade, add_on, plan_info]
+  payment: [payment_failed, payment_setup]
+  plan_change: [switch_plan, add_on, plan_info]
   roaming: [activate_roaming, roaming_not_working, roaming_charges]
   sim_esim: [activation, replacement]
-  account: [personal_data, access_pin, ownership, cancellation]
-  device_support: [settings, voicemail, hotspot, new_device_setup, call_features]
+  account: [access_pin, account_management]
+  device_support: [settings, hotspot, call_features]
   equipment: [purchase_upgrade, accessories, repair_warranty, insurance_claim, trade_in_return]
   digital_services: [streaming_tv, cloud_storage, iot_smart_home, apps_issue, mobile_payments, security_services]
   security_fraud: [spam_scam, account_compromised, privacy_concern]
   lost_stolen: [block_sim, device_blocking]
-  other: [greeting, thanks, off_topic, unclear]
+  other: [thanks, off_topic]
 sentiment: [negative, neutral, positive]
 urgency: [low, medium, high, critical]
 entities: [SERVICE, DEVICE, TIME_PERIOD, LOCATION, AMOUNT, NETWORK_TECH, PLAN]
@@ -64,25 +69,21 @@ sub_intent_descriptions:
     poor_audio: "Echo, static, choppy or muffled audio during calls."
     cannot_call: "Cannot make or receive calls at all, calls do not go through."
   mobile_data:
-    no_internet: "Mobile data / internet does not work at all, cannot connect (incl. 5G/LTE not connecting)."
+    no_internet: "Mobile data / internet does not work at all, cannot connect (incl. 5G/LTE not connecting, APN / access point settings)."
     slow_speed: "Internet works but is slow, buffering, high latency."
-    apn_settings: "APN / access point / network configuration for data."
     data_limit: "Data usage, data cap, running out of data, throttling, overage, rollover."
   messaging:
-    sms_not_sent: "Cannot send text messages, or a generic SMS problem."
+    sms_not_sent: "Cannot send text messages, picture / video / group messages (MMS), or a generic messaging problem."
     sms_not_received: "Does not receive text messages or their notifications."
-    mms: "Picture / video / group messages."
   billing:
     unexpected_charge: "A charge the customer does not expect or disputes (overcharge, extra fee, bill too high)."
     bill_explanation: "Wants the bill, a charge, the balance or the billing cycle explained; copy of statement."
     refund: "Asks for a refund, credit or reimbursement."
   payment:
     payment_failed: "Payment did not go through, card declined, how/where to pay, payment methods."
-    autopay: "Automatic payments, recurring payments, paperless billing set-up."
-    top_up: "Prepaid balance top-up / recharge."
+    payment_setup: "Automatic / recurring payments, paperless billing set-up, prepaid balance top-up / recharge."
   plan_change:
-    upgrade: "Move to a bigger / more expensive plan, more data."
-    downgrade: "Move to a cheaper / smaller plan."
+    switch_plan: "Move to another plan: bigger / more data (upgrade) or cheaper / smaller (downgrade)."
     add_on: "Add or remove an add-on, bundle, package or feature (incl. international calling from home)."
     plan_info: "Questions about plans, what is included, prices, promotions, discounts, loyalty, contract terms."
   roaming:
@@ -93,16 +94,12 @@ sub_intent_descriptions:
     activation: "Activate a new SIM, eSIM or line; eSIM transfer."
     replacement: "Replace a lost/damaged SIM, SIM not detected, SIM locked / PUK."
   account:
-    personal_data: "Update name, address, email or other personal details."
     access_pin: "Login, password, PIN, two-factor authentication, locked out of the online account."
-    ownership: "Account holder change, authorised users, adding/removing lines or users, business account admin."
-    cancellation: "Cancel the service, a line or the contract; leave for another provider (incl. porting the number out)."
+    account_management: "Update personal details (name, address, email); account holder change, authorised users, adding/removing lines; cancel the service, a line or the contract, leave for another provider (incl. porting the number out)."
   device_support:
-    settings: "Phone/tablet settings and software: Wi-Fi, Bluetooth pairing, updates, battery drain, camera, crashes, performance."
-    voicemail: "Voicemail set-up, access, transcription."
+    settings: "Phone/tablet settings and software: Wi-Fi, Bluetooth pairing, updates, battery drain, camera, crashes, performance; setting up a new phone, transferring data/contacts to it."
     hotspot: "Mobile hotspot / tethering."
-    new_device_setup: "Setting up a new phone, transferring data/contacts to it."
-    call_features: "Call forwarding, call waiting, caller ID, call blocking, conference calls, Wi-Fi calling set-up."
+    call_features: "Call forwarding, call waiting, caller ID, call blocking, conference calls, Wi-Fi calling set-up, voicemail set-up / access / transcription."
   equipment:
     purchase_upgrade: "Buy a new device, device upgrade eligibility, financing, order status / delivery."
     accessories: "Accessories (cases, chargers, power banks, headphones, speakers, wearables, VR) - buying them or problems with them."
@@ -124,13 +121,21 @@ sub_intent_descriptions:
     block_sim: "Lost/stolen phone or SIM: block the SIM / line, suspend service, get a replacement."
     device_blocking: "Block (blacklist) or locate / remotely lock or wipe the lost device."
   other:
-    greeting: "Only a greeting or identification small talk without a request."
     thanks: "Thanks, goodbye, confirmation that everything is resolved."
-    off_topic: "Not related to telecom support."
-    unclear: "There is a request or complaint, but the topic cannot be determined even with the context."
+    off_topic: "No support request: only a greeting / small talk, a topic not related to telecom support, or a request whose topic cannot be determined even with the context."
 
 v0_to_v1:
   number_porting/port_in: plan_change/plan_info
-  number_porting/port_out: account/cancellation
+  number_porting/port_out: account/account_management
   sim_esim/puk_locked: sim_esim/replacement
   sim_esim/esim_transfer: sim_esim/activation
+
+# Revision 1.1: merged sub-intents, {intent: {old_sub_intent: new_sub_intent}}
+v1_merges:
+  mobile_data: {apn_settings: no_internet}
+  messaging: {mms: sms_not_sent}
+  payment: {autopay: payment_setup, top_up: payment_setup}
+  plan_change: {upgrade: switch_plan, downgrade: switch_plan}
+  account: {personal_data: account_management, ownership: account_management, cancellation: account_management}
+  device_support: {voicemail: call_features, new_device_setup: settings}
+  other: {greeting: off_topic, unclear: off_topic}

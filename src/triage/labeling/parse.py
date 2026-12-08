@@ -54,6 +54,11 @@ def _norm(value) -> str:
     return str(value or "").strip().lower().replace(" ", "_").replace("-", "_")
 
 
+def merge_sub_intent(intent: str, sub_intent: str, taxonomy: dict) -> str:
+    """Map a sub-intent merged in taxonomy revision 1.1 (``v1_merges``) to its new name; others unchanged."""
+    return taxonomy.get("v1_merges", {}).get(intent, {}).get(sub_intent, sub_intent)
+
+
 def validate_label(obj: dict | None, taxonomy: dict) -> tuple[dict | None, list[str]]:
     """Check an answer against the taxonomy. Returns ``(clean_label, errors)``.
 
@@ -70,6 +75,7 @@ def validate_label(obj: dict | None, taxonomy: dict) -> tuple[dict | None, list[
         intent, sub = intent.split("/", 1)
     if "/" in sub:
         sub = sub.split("/", 1)[1]
+    sub = merge_sub_intent(intent, sub, taxonomy)
     if intent not in intents:
         errors.append(f"unknown intent '{intent}'; allowed: {', '.join(intents)}")
     elif sub not in intents[intent]:

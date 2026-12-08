@@ -39,7 +39,7 @@
 - kb_id: KB-096
   title: Get a transfer PIN to move your number to another carrier (port-out)
   intent: account
-  sub_intents: [cancellation]
+  sub_intents: [account_management]
   basis: corpus
   symptoms:
     - I'm switching to another provider and want to keep my number
@@ -57,7 +57,7 @@
 - kb_id: KB-097
   title: Final bill after moving your number to another carrier
   intent: account
-  sub_intents: [cancellation]
+  sub_intents: [account_management]
   basis: general
   symptoms:
     - I moved my number to another provider, do I still have to pay?

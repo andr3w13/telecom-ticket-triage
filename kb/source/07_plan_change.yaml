@@ -3,7 +3,7 @@
 - kb_id: KB-046
   title: Upgrade to a bigger plan
   intent: plan_change
-  sub_intents: [upgrade]
+  sub_intents: [switch_plan]
   basis: corpus
   symptoms:
     - I want a plan with more data
@@ -40,7 +40,7 @@
 - kb_id: KB-048
   title: Downgrade to a cheaper plan
   intent: plan_change
-  sub_intents: [downgrade]
+  sub_intents: [switch_plan]
   basis: corpus
   symptoms:
     - I want a cheaper plan

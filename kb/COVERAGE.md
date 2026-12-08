@@ -4,7 +4,7 @@
 > правьте YAML и перезапустите `python -m triage.cli build-kb` (или `run_build_kb()`).
 
 - Статей: **120**; опираются на корпус (`basis: corpus`): **95**, на общие знания (`basis: general`): **25**.
-- Покрыто sub-intent: **53 / 53** (все, кроме `other/*`); таксономия **v1**.
+- Покрыто sub-intent: **45 / 45** (все, кроме `other/*`); таксономия **v1**.
 - `basis: corpus` — симптомы и шаги взяты из реальных реплик клиентов и советов агентов корпуса talkmap (без PII); `general` — общие знания о поддержке мобильной связи.
 
 ## Таблица sub-intent → статьи
@@ -17,21 +17,17 @@
 | `call_quality` | `dropped_calls` | KB-007 Calls keep dropping<br>KB-008 Calls drop when moving between Wi-Fi and the mobile network |
 | `call_quality` | `poor_audio` | KB-009 Poor call audio: static, echo, robotic or choppy voice<br>KB-010 The other person cannot hear me, or I cannot hear them |
 | `call_quality` | `cannot_call` | KB-011 Cannot make outgoing calls<br>KB-012 Incoming calls go straight to voicemail or do not ring<br>KB-013 Cannot call international numbers |
-| `mobile_data` | `no_internet` | KB-014 Mobile data not working<br>KB-015 Mobile data works only in some apps |
+| `mobile_data` | `no_internet` | KB-014 Mobile data not working<br>KB-015 Mobile data works only in some apps<br>KB-018 Set up the Union Mobile APN settings |
 | `mobile_data` | `slow_speed` | KB-016 Slow mobile data speeds<br>KB-017 Data slowed down after using the high-speed allowance (throttling) |
-| `mobile_data` | `apn_settings` | KB-018 Set up the Union Mobile APN settings |
 | `mobile_data` | `data_limit` | KB-017 Data slowed down after using the high-speed allowance (throttling)<br>KB-019 Check data usage and set data alerts<br>KB-020 Buy extra data: Data Boost and data packs<br>KB-021 Reduce mobile data usage |
-| `messaging` | `sms_not_sent` | KB-022 Text messages fail to send<br>KB-023 Cannot text international numbers |
+| `messaging` | `sms_not_sent` | KB-022 Text messages fail to send<br>KB-023 Cannot text international numbers<br>KB-026 Picture and group messages (MMS) not sending or downloading |
 | `messaging` | `sms_not_received` | KB-024 Not receiving text messages<br>KB-025 Not receiving verification codes or short-code texts |
-| `messaging` | `mms` | KB-026 Picture and group messages (MMS) not sending or downloading |
 | `billing` | `unexpected_charge` | KB-027 Unrecognized charge on the bill<br>KB-028 Data overage charge on the bill<br>KB-029 Charged for a feature or subscription you did not order |
 | `billing` | `bill_explanation` | KB-031 How to read your Union Mobile bill<br>KB-032 First bill or bill after a plan change is higher (prorated charges)<br>KB-033 Taxes, surcharges and fees on the bill |
 | `billing` | `refund` | KB-029 Charged for a feature or subscription you did not order<br>KB-034 Request a refund or account credit<br>KB-035 Charged twice for the same bill or payment<br>KB-036 Refund of the remaining balance after cancelling service |
 | `payment` | `payment_failed` | KB-037 Card payment declined or failed<br>KB-038 Payment made but not showing on the account<br>KB-039 Overdue balance and service suspended for non-payment<br>KB-041 AutoPay payment failed<br>KB-045 Update the saved payment method |
-| `payment` | `autopay` | KB-040 Set up AutoPay<br>KB-041 AutoPay payment failed<br>KB-042 Turn off AutoPay or change the AutoPay payment date<br>KB-045 Update the saved payment method |
-| `payment` | `top_up` | KB-043 Top up a prepaid account<br>KB-044 Top-up not added to the prepaid balance |
-| `plan_change` | `upgrade` | KB-046 Upgrade to a bigger plan |
-| `plan_change` | `downgrade` | KB-048 Downgrade to a cheaper plan |
+| `payment` | `payment_setup` | KB-040 Set up AutoPay<br>KB-041 AutoPay payment failed<br>KB-042 Turn off AutoPay or change the AutoPay payment date<br>KB-043 Top up a prepaid account<br>KB-044 Top-up not added to the prepaid balance<br>KB-045 Update the saved payment method |
+| `plan_change` | `switch_plan` | KB-046 Upgrade to a bigger plan<br>KB-048 Downgrade to a cheaper plan |
 | `plan_change` | `add_on` | KB-049 Add or remove an add-on<br>KB-050 Add a new line to a family plan |
 | `plan_change` | `plan_info` | KB-051 Compare plans and check what your plan includes<br>KB-052 Data-only plans for tablets, hotspots and smartwatches<br>KB-053 How data rollover works<br>KB-054 Discounts and promotions: check eligibility<br>KB-094 Bring your number to Union Mobile (port-in)<br>KB-095 Number transfer (port-in) delayed or rejected |
 | `roaming` | `activate_roaming` | KB-055 Turn on international roaming before you travel<br>KB-056 Travel passes and roaming rates by country |
@@ -39,15 +35,11 @@
 | `roaming` | `roaming_charges` | KB-056 Travel passes and roaming rates by country<br>KB-059 Unexpected roaming charges on the bill<br>KB-060 Avoid high roaming charges |
 | `sim_esim` | `activation` | KB-061 Activate a new Union Mobile SIM card<br>KB-062 New SIM or line not activating<br>KB-067 Set up an eSIM on your phone<br>KB-068 Move an eSIM to a new phone<br>KB-069 eSIM deleted or not working after a phone reset |
 | `sim_esim` | `replacement` | KB-063 Replace a damaged or lost SIM card<br>KB-064 "No SIM" or "SIM not detected" error<br>KB-065 SIM locked: wrong PIN entered and PUK code required<br>KB-066 Turn the SIM PIN on or off, or change it |
-| `account` | `personal_data` | KB-070 Update name, address or email on the account<br>KB-071 Change your phone number |
 | `account` | `access_pin` | KB-073 Forgot or reset the account PIN<br>KB-074 Cannot sign in to the Union Mobile app or My Account<br>KB-075 Sign-in verification code not received |
-| `account` | `ownership` | KB-076 Transfer ownership of a line to another person<br>KB-077 Add or remove an authorized user |
-| `account` | `cancellation` | KB-078 Cancel Union Mobile service<br>KB-079 Temporarily suspend service instead of cancelling<br>KB-096 Get a transfer PIN to move your number to another carrier (port-out)<br>KB-097 Final bill after moving your number to another carrier |
-| `device_support` | `settings` | KB-088 Install a software update on the phone<br>KB-089 Reset network settings<br>KB-093 Unlock your phone to use another carrier's SIM<br>KB-103 Battery drains fast or the phone overheats<br>KB-104 Bluetooth device will not pair or keeps disconnecting |
-| `device_support` | `voicemail` | KB-080 Set up voicemail<br>KB-081 Voicemail not working or voicemail password forgotten<br>KB-082 Change the voicemail greeting |
+| `account` | `account_management` | KB-070 Update name, address or email on the account<br>KB-071 Change your phone number<br>KB-076 Transfer ownership of a line to another person<br>KB-077 Add or remove an authorized user<br>KB-078 Cancel Union Mobile service<br>KB-079 Temporarily suspend service instead of cancelling<br>KB-096 Get a transfer PIN to move your number to another carrier (port-out)<br>KB-097 Final bill after moving your number to another carrier |
+| `device_support` | `settings` | KB-085 Set up a new phone on Union Mobile<br>KB-086 Transfer contacts, photos and data to a new phone<br>KB-087 Check if a phone is compatible or unlocked (IMEI)<br>KB-088 Install a software update on the phone<br>KB-089 Reset network settings<br>KB-093 Unlock your phone to use another carrier's SIM<br>KB-103 Battery drains fast or the phone overheats<br>KB-104 Bluetooth device will not pair or keeps disconnecting |
 | `device_support` | `hotspot` | KB-083 Turn on mobile hotspot (tethering)<br>KB-084 Hotspot connected but devices have no internet |
-| `device_support` | `new_device_setup` | KB-085 Set up a new phone on Union Mobile<br>KB-086 Transfer contacts, photos and data to a new phone<br>KB-087 Check if a phone is compatible or unlocked (IMEI) |
-| `device_support` | `call_features` | KB-090 Turn on Wi-Fi Calling<br>KB-091 Set up call forwarding and call waiting<br>KB-105 Conference calls, caller ID and call hold |
+| `device_support` | `call_features` | KB-080 Set up voicemail<br>KB-081 Voicemail not working or voicemail password forgotten<br>KB-082 Change the voicemail greeting<br>KB-090 Turn on Wi-Fi Calling<br>KB-091 Set up call forwarding and call waiting<br>KB-105 Conference calls, caller ID and call hold |
 | `equipment` | `purchase_upgrade` | KB-047 Phone upgrade eligibility<br>KB-106 Buy a new phone - options, device financing and order status |
 | `equipment` | `accessories` | KB-107 Buy accessories - cases, chargers, headphones and wearables<br>KB-108 Accessory not working, damaged or not delivered |
 | `equipment` | `repair_warranty` | KB-109 Damaged or broken phone - repair options and warranty |
@@ -86,7 +78,7 @@
 | KB-015 | Mobile data works only in some apps | `mobile_data` | no_internet | general |
 | KB-016 | Slow mobile data speeds | `mobile_data` | slow_speed | corpus |
 | KB-017 | Data slowed down after using the high-speed allowance (throttling) | `mobile_data` | data_limit, slow_speed | corpus |
-| KB-018 | Set up the Union Mobile APN settings | `mobile_data` | apn_settings | corpus |
+| KB-018 | Set up the Union Mobile APN settings | `mobile_data` | no_internet | corpus |
 | KB-019 | Check data usage and set data alerts | `mobile_data` | data_limit | corpus |
 | KB-020 | Buy extra data: Data Boost and data packs | `mobile_data` | data_limit | corpus |
 | KB-021 | Reduce mobile data usage | `mobile_data` | data_limit | corpus |
@@ -94,7 +86,7 @@
 | KB-023 | Cannot text international numbers | `messaging` | sms_not_sent | corpus |
 | KB-024 | Not receiving text messages | `messaging` | sms_not_received | corpus |
 | KB-025 | Not receiving verification codes or short-code texts | `messaging` | sms_not_received | corpus |
-| KB-026 | Picture and group messages (MMS) not sending or downloading | `messaging` | mms | corpus |
+| KB-026 | Picture and group messages (MMS) not sending or downloading | `messaging` | sms_not_sent | corpus |
 | KB-027 | Unrecognized charge on the bill | `billing` | unexpected_charge | corpus |
 | KB-028 | Data overage charge on the bill | `billing` | unexpected_charge | corpus |
 | KB-029 | Charged for a feature or subscription you did not order | `billing` | unexpected_charge, refund | corpus |
@@ -108,15 +100,15 @@
 | KB-037 | Card payment declined or failed | `payment` | payment_failed | corpus |
 | KB-038 | Payment made but not showing on the account | `payment` | payment_failed | general |
 | KB-039 | Overdue balance and service suspended for non-payment | `payment` | payment_failed | corpus |
-| KB-040 | Set up AutoPay | `payment` | autopay | corpus |
-| KB-041 | AutoPay payment failed | `payment` | autopay, payment_failed | corpus |
-| KB-042 | Turn off AutoPay or change the AutoPay payment date | `payment` | autopay | general |
-| KB-043 | Top up a prepaid account | `payment` | top_up | corpus |
-| KB-044 | Top-up not added to the prepaid balance | `payment` | top_up | general |
-| KB-045 | Update the saved payment method | `payment` | autopay, payment_failed | general |
-| KB-046 | Upgrade to a bigger plan | `plan_change` | upgrade | corpus |
+| KB-040 | Set up AutoPay | `payment` | payment_setup | corpus |
+| KB-041 | AutoPay payment failed | `payment` | payment_setup, payment_failed | corpus |
+| KB-042 | Turn off AutoPay or change the AutoPay payment date | `payment` | payment_setup | general |
+| KB-043 | Top up a prepaid account | `payment` | payment_setup | corpus |
+| KB-044 | Top-up not added to the prepaid balance | `payment` | payment_setup | general |
+| KB-045 | Update the saved payment method | `payment` | payment_setup, payment_failed | general |
+| KB-046 | Upgrade to a bigger plan | `plan_change` | switch_plan | corpus |
 | KB-047 | Phone upgrade eligibility | `equipment` | purchase_upgrade | corpus |
-| KB-048 | Downgrade to a cheaper plan | `plan_change` | downgrade | corpus |
+| KB-048 | Downgrade to a cheaper plan | `plan_change` | switch_plan | corpus |
 | KB-049 | Add or remove an add-on | `plan_change` | add_on | corpus |
 | KB-050 | Add a new line to a family plan | `plan_change` | add_on | corpus |
 | KB-051 | Compare plans and check what your plan includes | `plan_change` | plan_info | corpus |
@@ -138,24 +130,24 @@
 | KB-067 | Set up an eSIM on your phone | `sim_esim` | activation | general |
 | KB-068 | Move an eSIM to a new phone | `sim_esim` | activation | general |
 | KB-069 | eSIM deleted or not working after a phone reset | `sim_esim` | activation | general |
-| KB-070 | Update name, address or email on the account | `account` | personal_data | corpus |
-| KB-071 | Change your phone number | `account` | personal_data | corpus |
+| KB-070 | Update name, address or email on the account | `account` | account_management | corpus |
+| KB-071 | Change your phone number | `account` | account_management | corpus |
 | KB-072 | Protect your account and personal data | `security_fraud` | privacy_concern | corpus |
 | KB-073 | Forgot or reset the account PIN | `account` | access_pin | corpus |
 | KB-074 | Cannot sign in to the Union Mobile app or My Account | `account` | access_pin | corpus |
 | KB-075 | Sign-in verification code not received | `account` | access_pin | corpus |
-| KB-076 | Transfer ownership of a line to another person | `account` | ownership | general |
-| KB-077 | Add or remove an authorized user | `account` | ownership | general |
-| KB-078 | Cancel Union Mobile service | `account` | cancellation | corpus |
-| KB-079 | Temporarily suspend service instead of cancelling | `account` | cancellation | corpus |
-| KB-080 | Set up voicemail | `device_support` | voicemail | corpus |
-| KB-081 | Voicemail not working or voicemail password forgotten | `device_support` | voicemail | corpus |
-| KB-082 | Change the voicemail greeting | `device_support` | voicemail | corpus |
+| KB-076 | Transfer ownership of a line to another person | `account` | account_management | general |
+| KB-077 | Add or remove an authorized user | `account` | account_management | general |
+| KB-078 | Cancel Union Mobile service | `account` | account_management | corpus |
+| KB-079 | Temporarily suspend service instead of cancelling | `account` | account_management | corpus |
+| KB-080 | Set up voicemail | `device_support` | call_features | corpus |
+| KB-081 | Voicemail not working or voicemail password forgotten | `device_support` | call_features | corpus |
+| KB-082 | Change the voicemail greeting | `device_support` | call_features | corpus |
 | KB-083 | Turn on mobile hotspot (tethering) | `device_support` | hotspot | corpus |
 | KB-084 | Hotspot connected but devices have no internet | `device_support` | hotspot | corpus |
-| KB-085 | Set up a new phone on Union Mobile | `device_support` | new_device_setup | corpus |
-| KB-086 | Transfer contacts, photos and data to a new phone | `device_support` | new_device_setup | corpus |
-| KB-087 | Check if a phone is compatible or unlocked (IMEI) | `device_support` | new_device_setup | corpus |
+| KB-085 | Set up a new phone on Union Mobile | `device_support` | settings | corpus |
+| KB-086 | Transfer contacts, photos and data to a new phone | `device_support` | settings | corpus |
+| KB-087 | Check if a phone is compatible or unlocked (IMEI) | `device_support` | settings | corpus |
 | KB-088 | Install a software update on the phone | `device_support` | settings | corpus |
 | KB-089 | Reset network settings | `device_support` | settings | corpus |
 | KB-090 | Turn on Wi-Fi Calling | `device_support` | call_features | corpus |
@@ -164,8 +156,8 @@
 | KB-093 | Unlock your phone to use another carrier's SIM | `device_support` | settings | general |
 | KB-094 | Bring your number to Union Mobile (port-in) | `plan_change` | plan_info | general |
 | KB-095 | Number transfer (port-in) delayed or rejected | `plan_change` | plan_info | general |
-| KB-096 | Get a transfer PIN to move your number to another carrier (port-out) | `account` | cancellation | corpus |
-| KB-097 | Final bill after moving your number to another carrier | `account` | cancellation | general |
+| KB-096 | Get a transfer PIN to move your number to another carrier (port-out) | `account` | account_management | corpus |
+| KB-097 | Final bill after moving your number to another carrier | `account` | account_management | general |
 | KB-098 | Report a lost or stolen phone and suspend the line | `lost_stolen` | block_sim | corpus |
 | KB-099 | Locate, lock or erase a lost phone | `lost_stolen` | device_blocking | corpus |
 | KB-100 | Block a stolen phone by IMEI | `lost_stolen` | device_blocking | general |

@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Iterable
 
 from triage.data.io import read_jsonl, write_jsonl
-from triage.labeling.parse import entities_to_spans, extract_json, validate_label
+from triage.labeling.parse import entities_to_spans, extract_json, merge_sub_intent, validate_label
 from triage.labeling.prompt import PROMPT_VERSION, build_messages, json_schema
 from triage.utils import ROOT, load_config, set_seed
 
@@ -253,12 +253,14 @@ def label_records(records: list[dict], backend, cache: LabelCache, taxonomy: dic
 _PLACEHOLDER_RX = re.compile(r"<[A-Z_]+>")
 
 
-def build_silver(records: list[dict], cache: LabelCache) -> tuple[list[dict], dict]:
+def build_silver(records: list[dict], cache: LabelCache, taxonomy: dict | None = None) -> tuple[list[dict], dict]:
     """Merge unlabeled records with cached LLM labels into contract-style rows (``label_source='llm'``).
 
     Invalid answers are kept out of the output and counted in the stats.
     ``split`` is ``unassigned`` here; ``make_splits`` sets train / val / test later.
+    Sub-intents merged in taxonomy revision 1.1 are renamed, so an old cache needs no re-labeling.
     """
+    taxonomy = taxonomy or load_config("taxonomy")
     stats = {"total": len(records), "labelled": 0, "invalid": 0, "missing": 0, "dropped_entities": 0,
                    "placeholder_entities": 0}
     rows = []
@@ -279,7 +281,7 @@ def build_silver(records: list[dict], cache: LabelCache) -> tuple[list[dict], di
         rows.append({
             "id": r["id"], "conversation_id": r["conversation_id"], "turn_idx": r["turn_idx"],
             "context": r.get("context", []), "text": r["text"],
-            "intent": lab["intent"], "sub_intent": lab["sub_intent"],
+            "intent": lab["intent"], "sub_intent": merge_sub_intent(lab["intent"], lab["sub_intent"], taxonomy),
             "sentiment": lab["sentiment"], "urgency": lab["urgency"], "entities": entities,
             "label_source": "llm", "split": "unassigned",
             "pool": r.get("pool"), "pre_label": r.get("pre_label"), "llm_model": c.get("model"),
@@ -306,7 +308,7 @@ def run_label(limit: int | None = None, cache_path: str | None = None, backend: 
     if any(r["id"] not in cache for r in records):
         llm = make_backend(cfg, taxonomy)
         label_records(records, llm, cache, taxonomy, cfg)
-    rows, stats = build_silver(records, cache)
+    rows, stats = build_silver(records, cache, taxonomy)
     out = _resolve(output_path or cfg["output"])
     write_jsonl(rows, out)
     print(f"[label] stats: {stats} -> {out}")

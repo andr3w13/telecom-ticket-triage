@@ -193,3 +193,15 @@ def test_build_silver_drops_placeholder_entities(tmp_path):
     rows, stats = build_silver([rec], cache)
     assert [e["text"] for e in rows[0]["entities"]] == ["iPhone 12"]
     assert stats["placeholder_entities"] == 1
+
+
+def test_merged_sub_intents_are_mapped():
+    from triage.labeling.parse import merge_sub_intent
+    assert merge_sub_intent("plan_change", "downgrade", TAX) == "switch_plan"
+    assert merge_sub_intent("mobile_data", "slow_speed", TAX) == "slow_speed"
+    lab, err = validate_label({"intent": "account", "sub_intent": "cancellation", "sentiment": "neutral",
+                               "urgency": "low", "entities": []}, TAX)
+    assert err == [] and lab["sub_intent"] == "account_management"
+    for intent, merges in TAX["v1_merges"].items():
+        assert not set(merges) & set(TAX["intents"][intent])          # old names are gone
+        assert set(merges.values()) <= set(TAX["intents"][intent])     # targets exist

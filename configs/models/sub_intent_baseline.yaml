@@ -5,7 +5,7 @@ label_field: sub_intent
 label_prefix_field: intent  # метка = "<intent>/<sub_intent>", например "mobile_data/slow_speed"
 model_type: tfidf_logreg
 model_name: tfidf_logreg
-use_context: false
+use_context: true         # с контекстом: +12 п. macro-F1 intent на val (0.57 -> 0.69); без контекста — абляция в ноутбуке 10
 max_context_turns: 3
 C_grid: [0.5, 1.0, 2.0, 5.0, 10.0]
 tfidf:

@@ -76,7 +76,7 @@
 - kb_id: KB-026
   title: Picture and group messages (MMS) not sending or downloading
   intent: messaging
-  sub_intents: [mms]
+  sub_intents: [sms_not_sent]
   basis: corpus
   symptoms:
     - Picture messages won't send

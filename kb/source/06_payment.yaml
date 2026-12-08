@@ -60,7 +60,7 @@
 - kb_id: KB-040
   title: Set up AutoPay
   intent: payment
-  sub_intents: [autopay]
+  sub_intents: [payment_setup]
   basis: corpus
   symptoms:
     - I want my bill paid automatically every month
@@ -78,7 +78,7 @@
 - kb_id: KB-041
   title: AutoPay payment failed
   intent: payment
-  sub_intents: [autopay, payment_failed]
+  sub_intents: [payment_setup, payment_failed]
   basis: corpus
   symptoms:
     - I got an alert that my automatic payment didn't go through
@@ -96,7 +96,7 @@
 - kb_id: KB-042
   title: Turn off AutoPay or change the AutoPay payment date
   intent: payment
-  sub_intents: [autopay]
+  sub_intents: [payment_setup]
   basis: general
   symptoms:
     - I want to stop automatic payments
@@ -113,7 +113,7 @@
 - kb_id: KB-043
   title: Top up a prepaid account
   intent: payment
-  sub_intents: [top_up]
+  sub_intents: [payment_setup]
   basis: corpus
   symptoms:
     - How do I add money to my prepaid phone?
@@ -131,7 +131,7 @@
 - kb_id: KB-044
   title: Top-up not added to the prepaid balance
   intent: payment
-  sub_intents: [top_up]
+  sub_intents: [payment_setup]
   basis: general
   symptoms:
     - I paid for a top-up but my balance did not change
@@ -149,7 +149,7 @@
 - kb_id: KB-045
   title: Update the saved payment method
   intent: payment
-  sub_intents: [autopay, payment_failed]
+  sub_intents: [payment_setup, payment_failed]
   basis: general
   symptoms:
     - My card expired and I need to change it

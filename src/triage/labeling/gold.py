@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 from triage.data.io import read_jsonl, write_jsonl
-from triage.labeling.parse import entities_to_spans
+from triage.labeling.parse import entities_to_spans, merge_sub_intent
 from triage.utils import ROOT, load_config
 
 LABEL_FIELDS = ["intent", "sub_intent", "sentiment", "urgency"]
@@ -139,6 +139,8 @@ def read_annotations(paths: list[Path], taxonomy: dict) -> tuple[pd.DataFrame, l
         df["annotator"] = k
         for f in LABEL_FIELDS:
             df[f] = df[f].str.strip().str.lower()
+        # old sub-intent names (merged in taxonomy revision 1.1) are accepted and renamed
+        df["sub_intent"] = [merge_sub_intent(i, s, taxonomy) for i, s in zip(df["intent"], df["sub_intent"])]
         for _, r in df.iterrows():
             where = f"{Path(path).name} row {r['row']}"
             if r["intent"] not in taxonomy["intents"]:

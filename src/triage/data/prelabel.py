@@ -30,18 +30,18 @@ RULES: list[tuple[str, str, str]] = [
     ("roaming", "roaming_not_working", r"\b(roaming (is )?not working|(data|phone) (isn't|is not|not) working (abroad|overseas|while traveling)|abroad.{0,40}(can't|cannot|not working|no service))"),
     ("roaming", "activate_roaming", r"\b(roaming|travel(l?ing)? (abroad|overseas|to)|trip (abroad|to)|going abroad|international (data|travel|bundle|pack|sim|passport)|global (data|sim|travel)|data passport)"),
     # --- payment
-    ("payment", "autopay", r"\b(auto-?pay|automatic (bill )?payments?|automated bill pay|recurring payment|paperless billing)\b"),
-    ("payment", "top_up", r"\b(top[- ]?up|recharge|refill|add (money|credit|funds)|prepaid balance)\b"),
+    ("payment", "payment_setup", r"\b(auto-?pay|automatic (bill )?payments?|automated bill pay|recurring payment|paperless billing)\b"),
+    ("payment", "payment_setup", r"\b(top[- ]?up|recharge|refill|add (money|credit|funds)|prepaid balance)\b"),
     ("payment", "payment_failed", r"\b(payment (failed|declined|didn't go through|not going through|error|issue|problem)s?|(card|payment) (was |got )?declined|pay my bill|make a payment|online payments?|payment (method|option)s?)\b"),
     # --- billing
     ("billing", "refund", r"\b(refund|reimburse\w*|credit (back|to my account)|bill credits?|service credits?)\b"),
     ("billing", "unexpected_charge", r"\b(overcharg\w*|unexpected(ly)? (high )?(charge|fee|bill)s?|extra (charge|fee)s?|(charge|fee)s? (i|that i) (didn't|did not|don't)|charged (for|twice|me)|unauthori[sz]ed charges?|higher than (usual|normal|expected)|bill (is|was) (too )?high|hidden fees?)\b"),
     ("billing", "bill_explanation", r"\b(bill|billing|invoice|statement|charges on my|balance)\b"),
     # --- account (porting requests are rare, v1 maps them to account/cancellation)
-    ("account", "cancellation", r"\b(cancel(l?ing|l?ation)? (my |the )?(service|account|plan|line|contract|subscription)|terminate|close my account|switch(ing)? (to )?(another|a different) (provider|carrier)|leave union mobile|port(ing)? (my )?number)\b"),
+    ("account", "account_management", r"\b(cancel(l?ing|l?ation)? (my |the )?(service|account|plan|line|contract|subscription)|terminate|close my account|switch(ing)? (to )?(another|a different) (provider|carrier)|leave union mobile|port(ing)? (my )?number)\b"),
     ("account", "access_pin", r"\b(two-factor|2fa|(mobile )?authentication|log ?in|sign ?in|(forg[oe]t\w*|reset\w*|chang\w*|lost|recover\w*) (my )?(account )?(pin|password)|(pin|password) (is |was )?(incorrect|wrong|invalid|not working)|(incorrect|wrong|invalid) (pin|password)|locked out|access (to )?my account|online account|self-service portal|username)\b"),
-    ("account", "ownership", r"\b(transfer (of )?ownership|account holder|authori[sz]ed user|add (a )?(user|line)|remove (a )?(user|line)|business account)\b"),
-    ("account", "personal_data", r"\b(update (my )?(address|email|name|contact|personal)|change (my )?(address|email|name|contact)|personal (details|information|data))\b"),
+    ("account", "account_management", r"\b(transfer (of )?ownership|account holder|authori[sz]ed user|add (a )?(user|line)|remove (a )?(user|line)|business account)\b"),
+    ("account", "account_management", r"\b(update (my )?(address|email|name|contact|personal)|change (my )?(address|email|name|contact)|personal (details|information|data))\b"),
     # --- network / calls / data / messaging
     ("network_coverage", "outage", r"\b(outage|network (is )?down|service (is )?down|network issue|network problem)s?\b"),
     ("network_coverage", "no_signal", r"\b(no (signal|service|bars|reception|coverage)|can't get (any )?(signal|service|reception))\b"),
@@ -49,12 +49,12 @@ RULES: list[tuple[str, str, str]] = [
     ("call_quality", "dropped_calls", r"\b(dropp(ed|ing) calls?|calls? (keep |keeps )?(dropping|getting dropped|cutting out|disconnect\w*)|call drops)\b"),
     ("call_quality", "poor_audio", r"\b(echo|static|choppy|can't hear|cannot hear|audio (quality|issue)|voice (quality|is breaking)|call quality|muffled)\b"),
     ("call_quality", "cannot_call", r"\b(can't (make|receive) (any )?calls?|cannot (make|receive) calls?|unable to (make|receive) calls?|calls? (won't|don't|do not) go through|not able to (make|receive) calls?)\b"),
-    ("messaging", "mms", r"\b(mms|picture messag\w*|group (text|message)s?|send(ing)? (a )?(photo|picture|video)s? (via|by|through) text)"),
+    ("messaging", "sms_not_sent", r"\b(mms|picture messag\w*|group (text|message)s?|send(ing)? (a )?(photo|picture|video)s? (via|by|through) text)"),
     ("messaging", "sms_not_received", r"\b(not (receiving|getting) (any )?(texts?|messages|sms)|don't receive (texts?|messages))\b"),
     ("messaging", "sms_not_sent", r"\b(can't send (texts?|messages|sms)|texts? (won't|don't|aren't) (send|go through)|sms|text messag(e|es|ing)|messaging)\b"),
     ("device_support", "hotspot", r"\b(hot ?spot|tethering)\b"),
     ("mobile_data", "data_limit", r"\b(data (limit|cap|usage|allowance|rollover)|go(ing)? over my (data )?limit|exceed(ed)? my (data )?limit|out of data|throttl\w*|data overage)\b"),
-    ("mobile_data", "apn_settings", r"\b(apn|access point name)\b"),
+    ("mobile_data", "no_internet", r"\b(apn|access point name)\b"),
     ("mobile_data", "slow_speed", r"\b((data|internet|connection|download|browsing) (speed|is (really |very |super )?slow)|slow (data|internet|speed|connection)|speeds?\b.{0,30}slow|buffer\w*)"),
     ("mobile_data", "no_internet", r"\b(no (internet|data)|data (isn't|is not|not) working|can't (connect|get) (to )?(the )?internet|internet (isn't|is not|not) working|data connection|mobile data|mobile broadband|home internet|network access|low-latency|lte|4g|5g)\b"),
     # --- new topics observed in the corpus (taxonomy v1)
@@ -70,18 +70,18 @@ RULES: list[tuple[str, str, str]] = [
     ("digital_services", "mobile_payments", r"\b(mobile (wallet|payment)s?|contactless|qr code|p2p|biometric payments?|nfc|gift cards?|digital wallet|apple pay|google pay)\b"),
     ("digital_services", "apps_issue", r"\b(app|apps|application|social media|email|calendar|navigation|gps|location|geofenc\w*|translation|note-taking|virtual assistant)\b"),
     # --- device support (generic device questions, keep after the specific ones)
-    ("device_support", "voicemail", r"\b(voice ?mail)\b"),
+    ("device_support", "call_features", r"\b(voice ?mail)\b"),
     ("device_support", "call_features", r"\b(call (forwarding|waiting|recording|blocking|conferencing)|caller id|conference call|wi-?fi calling|block (a )?number)\b"),
-    ("device_support", "new_device_setup", r"\b(set ?up (my |a |the )?new (phone|device)|setting up (my |a )?new|transfer (my )?(data|contacts) to (my |a |the )?new)\b"),
+    ("device_support", "settings", r"\b(set ?up (my |a |the )?new (phone|device)|setting up (my |a )?new|transfer (my )?(data|contacts) to (my |a |the )?new)\b"),
     ("device_support", "settings", r"\b(wi-?fi|bluetooth|settings?|software updates?|battery|camera|screen|freez\w*|crash\w*|restart\w*|keeps? (turning|shutting) off|overheat\w*)\b"),
     # --- plan change (generic plan talk last: many topics mention "plan")
-    ("plan_change", "upgrade", r"\b(upgrade (my |the )?plan|more data|bigger plan|unlimited plan|higher (tier|plan))\b"),
-    ("plan_change", "downgrade", r"\b(downgrade|cheaper plan|lower (my )?(bill|plan|cost)|smaller plan|reduce my plan)\b"),
+    ("plan_change", "switch_plan", r"\b(upgrade (my |the )?plan|more data|bigger plan|unlimited plan|higher (tier|plan))\b"),
+    ("plan_change", "switch_plan", r"\b(downgrade|cheaper plan|lower (my )?(bill|plan|cost)|smaller plan|reduce my plan)\b"),
     ("plan_change", "add_on", r"\b(add[- ]?ons?|international calling|add (international|a feature|features)|bundles?|packages?)\b"),
     ("plan_change", "plan_info", r"\b(plans?|promotions?|discounts?|deals?|offers?|rates?|pricing|loyalty|rewards?|contract|terms and conditions)\b"),
     # --- other (only for clearly non-problem turns)
     ("other", "thanks", r"^\W*(thanks?|thank you|great|perfect|awesome|ok(ay)?|alright|got it)\b.{0,60}$"),
-    ("other", "greeting", r"^\W*(hi|hello|hey|good (morning|afternoon|evening))\b[^.?!]{0,30}[.?!]?\W*$"),
+    ("other", "off_topic", r"^\W*(hi|hello|hey|good (morning|afternoon|evening))\b[^.?!]{0,30}[.?!]?\W*$"),
 ]
 
 _COMPILED = [(i, s, re.compile(p, re.I)) for i, s, p in RULES]

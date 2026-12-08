@@ -3,7 +3,7 @@
 - kb_id: KB-070
   title: Update name, address or email on the account
   intent: account
-  sub_intents: [personal_data]
+  sub_intents: [account_management]
   basis: corpus
   symptoms:
     - I moved and need to change my address
@@ -22,7 +22,7 @@
 - kb_id: KB-071
   title: Change your phone number
   intent: account
-  sub_intents: [personal_data]
+  sub_intents: [account_management]
   basis: corpus
   symptoms:
     - I want a new phone number
@@ -116,7 +116,7 @@
 - kb_id: KB-076
   title: Transfer ownership of a line to another person
   intent: account
-  sub_intents: [ownership]
+  sub_intents: [account_management]
   basis: general
   symptoms:
     - I want to transfer my line to my son
@@ -133,7 +133,7 @@
 - kb_id: KB-077
   title: Add or remove an authorized user
   intent: account
-  sub_intents: [ownership]
+  sub_intents: [account_management]
   basis: general
   symptoms:
     - Can my wife manage the account?
@@ -150,7 +150,7 @@
 - kb_id: KB-078
   title: Cancel Union Mobile service
   intent: account
-  sub_intents: [cancellation]
+  sub_intents: [account_management]
   basis: corpus
   symptoms:
     - I want to cancel my service
@@ -168,7 +168,7 @@
 - kb_id: KB-079
   title: Temporarily suspend service instead of cancelling
   intent: account
-  sub_intents: [cancellation]
+  sub_intents: [account_management]
   basis: corpus
   symptoms:
     - I'm going away for a few months, can I pause my line?

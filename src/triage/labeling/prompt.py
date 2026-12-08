@@ -15,6 +15,8 @@ import json
 
 from triage.utils import load_config
 
+# Taxonomy revision 1.1 only merged sub-intents; answers of the v1 prompt are mapped by
+# parse.merge_sub_intent, so the version (and the labeling cache) is kept.
 PROMPT_VERSION = "v1"
 
 _RULES = """\
@@ -57,13 +59,13 @@ _INTENT_RULES = """\
 INTENT / SUB_INTENT = the topic of the customer's request in THIS message, read together with the context.
 - Short answers to the agent ("It's an iPhone 12", "Yes, I tried restarting") get the topic of the ongoing issue from the context.
 - If the customer accepts or asks about an offer from the agent, label the topic of that offer
-  (e.g. agent offers a plan upgrade -> plan_change/upgrade).
+  (e.g. agent offers a plan upgrade -> plan_change/switch_plan).
 - Phone/tablet settings, Bluetooth pairing, software -> device_support; physical goods, accessories, repair,
   insurance, buying devices -> equipment; subscriptions/apps/IoT/streaming/cloud/VPN -> digital_services.
 - Travel abroad -> roaming; international calls from home -> plan_change/add_on.
 - Spam/scam/hacking/privacy -> security_fraud; lost or stolen device/SIM -> lost_stolen.
-- other: greeting/thanks/goodbye without a request; off_topic; unclear = there is a request but the topic
-  cannot be determined even with the context."""
+- other: thanks/goodbye without a request -> thanks; a greeting without a request, a topic unrelated to
+  telecom, or a request whose topic cannot be determined even with the context -> off_topic."""
 
 FEW_SHOT = [
     {
