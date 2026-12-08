@@ -1,0 +1,88 @@
+{
+  "task": "sentiment",
+  "model": "tfidf_logreg",
+  "config": {
+    "baseline": {
+      "data_dir": "data/processed",
+      "model_root": "models/attributes",
+      "metrics_dir": "reports/metrics",
+      "seed": 42,
+      "sentiment": {
+        "use_context": false,
+        "C": 4.0,
+        "min_df": 1
+      },
+      "urgency": {
+        "use_context": true,
+        "max_context_turns": 3,
+        "C": 4.0,
+        "min_df": 1
+      }
+    },
+    "params": {
+      "use_context": false,
+      "C": 4.0,
+      "min_df": 1,
+      "seed": 42
+    },
+    "urgency_rules": {
+      "enabled": true,
+      "mode": "raise",
+      "scan_context": false,
+      "confidence": 0.9
+    }
+  },
+  "seed": 42,
+  "git_commit": "93458b6ea3a07e6d9484ba31af377c117f52f5c4",
+  "split": "val",
+  "created_at": "2026-12-08T10:59:39+00:00",
+  "metrics": {
+    "macro_f1": 0.8559803162754788,
+    "accuracy": 0.8517179023508138,
+    "n": 553,
+    "per_class": {
+      "negative": {
+        "precision": 0.8935185185185185,
+        "recall": 0.8391304347826087,
+        "f1": 0.8654708520179372,
+        "support": 230
+      },
+      "neutral": {
+        "precision": 0.8135593220338984,
+        "recall": 0.8458149779735683,
+        "f1": 0.8293736501079914,
+        "support": 227
+      },
+      "positive": {
+        "precision": 0.8514851485148515,
+        "recall": 0.8958333333333334,
+        "f1": 0.8730964467005076,
+        "support": 96
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "matrix": [
+        [
+          193,
+          35,
+          2
+        ],
+        [
+          22,
+          192,
+          13
+        ],
+        [
+          1,
+          9,
+          86
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,666 @@
+{
+  "task": "intent",
+  "model": "tfidf_logreg",
+  "config": {
+    "task": "intent",
+    "label_field": "intent",
+    "label_prefix_field": null,
+    "model_type": "tfidf_logreg",
+    "model_name": "tfidf_logreg",
+    "use_context": true,
+    "max_context_turns": 3,
+    "C_grid": [
+      0.5,
+      1.0,
+      2.0,
+      5.0,
+      10.0
+    ],
+    "tfidf": {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        2,
+        5
+      ],
+      "min_df": 1,
+      "word_max_features": 50000,
+      "char_max_features": 100000
+    },
+    "seed": 42,
+    "data_dir": "data/processed",
+    "output_dir": "models/intent_baseline_ctx",
+    "metrics_path": "reports/metrics/intent_baseline_ctx.json",
+    "figures_dir": "reports/figures",
+    "errors_dir": "reports/errors"
+  },
+  "seed": 42,
+  "git_commit": "93458b6ea3a07e6d9484ba31af377c117f52f5c4",
+  "split": "val",
+  "metrics": {
+    "macro_f1": 0.6910159597901047,
+    "weighted_f1": 0.7062046342079014,
+    "accuracy": 0.705244122965642,
+    "n": 553,
+    "per_class": {
+      "account": {
+        "precision": 0.4666666666666667,
+        "recall": 0.8235294117647058,
+        "f1": 0.5957446808510638,
+        "support": 17
+      },
+      "billing": {
+        "precision": 0.5957446808510638,
+        "recall": 0.4745762711864407,
+        "f1": 0.5283018867924528,
+        "support": 59
+      },
+      "call_quality": {
+        "precision": 0.65,
+        "recall": 0.6842105263157895,
+        "f1": 0.6666666666666666,
+        "support": 19
+      },
+      "device_support": {
+        "precision": 0.7,
+        "recall": 0.7241379310344828,
+        "f1": 0.711864406779661,
+        "support": 58
+      },
+      "digital_services": {
+        "precision": 0.8301886792452831,
+        "recall": 0.7857142857142857,
+        "f1": 0.8073394495412844,
+        "support": 112
+      },
+      "equipment": {
+        "precision": 0.8518518518518519,
+        "recall": 0.7540983606557377,
+        "f1": 0.8,
+        "support": 61
+      },
+      "lost_stolen": {
+        "precision": 0.8333333333333334,
+        "recall": 0.7692307692307693,
+        "f1": 0.8,
+        "support": 13
+      },
+      "messaging": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "support": 8
+      },
+      "mobile_data": {
+        "precision": 0.7222222222222222,
+        "recall": 0.5652173913043478,
+        "f1": 0.6341463414634146,
+        "support": 23
+      },
+      "network_coverage": {
+        "precision": 0.6111111111111112,
+        "recall": 0.7857142857142857,
+        "f1": 0.6875,
+        "support": 14
+      },
+      "other": {
+        "precision": 0.7708333333333334,
+        "recall": 0.7551020408163265,
+        "f1": 0.7628865979381443,
+        "support": 49
+      },
+      "payment": {
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1": 0.6,
+        "support": 10
+      },
+      "plan_change": {
+        "precision": 0.5185185185185185,
+        "recall": 0.6511627906976745,
+        "f1": 0.5773195876288659,
+        "support": 43
+      },
+      "roaming": {
+        "precision": 0.7272727272727273,
+        "recall": 0.5333333333333333,
+        "f1": 0.6153846153846154,
+        "support": 15
+      },
+      "security_fraud": {
+        "precision": 0.7272727272727273,
+        "recall": 0.7111111111111111,
+        "f1": 0.7191011235955056,
+        "support": 45
+      },
+      "sim_esim": {
+        "precision": 0.6666666666666666,
+        "recall": 0.8571428571428571,
+        "f1": 0.75,
+        "support": 7
+      }
+    },
+    "ece": 0.18908842888494998,
+    "mean_confidence": 0.516155694080692,
+    "unseen_labels": []
+  },
+  "labels": [
+    "account",
+    "billing",
+    "call_quality",
+    "device_support",
+    "digital_services",
+    "equipment",
+    "lost_stolen",
+    "messaging",
+    "mobile_data",
+    "network_coverage",
+    "other",
+    "payment",
+    "plan_change",
+    "roaming",
+    "security_fraud",
+    "sim_esim"
+  ],
+  "confusion_matrix": [
+    [
+      14,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      7,
+      28,
+      0,
+      0,
+      2,
+      0,
+      0,
+      1,
+      2,
+      0,
+      3,
+      4,
+      11,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      13,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      4,
+      42,
+      0,
+      0,
+      0,
+      1,
+      0,
+      3,
+      2,
+      0,
+      2,
+      0,
+      4,
+      0
+    ],
+    [
+      2,
+      5,
+      0,
+      6,
+      88,
+      1,
+      0,
+      1,
+      1,
+      0,
+      2,
+      0,
+      2,
+      0,
+      4,
+      0
+    ],
+    [
+      1,
+      2,
+      0,
+      4,
+      3,
+      46,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      3,
+      0,
+      0,
+      1,
+      13,
+      3,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      11,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      4,
+      1,
+      0,
+      0,
+      0,
+      0,
+      37,
+      0,
+      3,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      6,
+      1,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      28,
+      3,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      8,
+      0,
+      1
+    ],
+    [
+      2,
+      3,
+      0,
+      0,
+      3,
+      3,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      32,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6
+    ]
+  ],
+  "train_size": 3315,
+  "train_label_distribution": {
+    "account": 101,
+    "billing": 353,
+    "call_quality": 114,
+    "device_support": 343,
+    "digital_services": 673,
+    "equipment": 368,
+    "lost_stolen": 79,
+    "messaging": 43,
+    "mobile_data": 136,
+    "network_coverage": 83,
+    "other": 297,
+    "payment": 64,
+    "plan_change": 258,
+    "roaming": 90,
+    "security_fraud": 268,
+    "sim_esim": 45
+  },
+  "val_metrics": {
+    "macro_f1": 0.6910159597901047,
+    "weighted_f1": 0.7062046342079014,
+    "accuracy": 0.705244122965642,
+    "n": 553,
+    "per_class": {
+      "account": {
+        "precision": 0.4666666666666667,
+        "recall": 0.8235294117647058,
+        "f1": 0.5957446808510638,
+        "support": 17
+      },
+      "billing": {
+        "precision": 0.5957446808510638,
+        "recall": 0.4745762711864407,
+        "f1": 0.5283018867924528,
+        "support": 59
+      },
+      "call_quality": {
+        "precision": 0.65,
+        "recall": 0.6842105263157895,
+        "f1": 0.6666666666666666,
+        "support": 19
+      },
+      "device_support": {
+        "precision": 0.7,
+        "recall": 0.7241379310344828,
+        "f1": 0.711864406779661,
+        "support": 58
+      },
+      "digital_services": {
+        "precision": 0.8301886792452831,
+        "recall": 0.7857142857142857,
+        "f1": 0.8073394495412844,
+        "support": 112
+      },
+      "equipment": {
+        "precision": 0.8518518518518519,
+        "recall": 0.7540983606557377,
+        "f1": 0.8,
+        "support": 61
+      },
+      "lost_stolen": {
+        "precision": 0.8333333333333334,
+        "recall": 0.7692307692307693,
+        "f1": 0.8,
+        "support": 13
+      },
+      "messaging": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "support": 8
+      },
+      "mobile_data": {
+        "precision": 0.7222222222222222,
+        "recall": 0.5652173913043478,
+        "f1": 0.6341463414634146,
+        "support": 23
+      },
+      "network_coverage": {
+        "precision": 0.6111111111111112,
+        "recall": 0.7857142857142857,
+        "f1": 0.6875,
+        "support": 14
+      },
+      "other": {
+        "precision": 0.7708333333333334,
+        "recall": 0.7551020408163265,
+        "f1": 0.7628865979381443,
+        "support": 49
+      },
+      "payment": {
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1": 0.6,
+        "support": 10
+      },
+      "plan_change": {
+        "precision": 0.5185185185185185,
+        "recall": 0.6511627906976745,
+        "f1": 0.5773195876288659,
+        "support": 43
+      },
+      "roaming": {
+        "precision": 0.7272727272727273,
+        "recall": 0.5333333333333333,
+        "f1": 0.6153846153846154,
+        "support": 15
+      },
+      "security_fraud": {
+        "precision": 0.7272727272727273,
+        "recall": 0.7111111111111111,
+        "f1": 0.7191011235955056,
+        "support": 45
+      },
+      "sim_esim": {
+        "precision": 0.6666666666666666,
+        "recall": 0.8571428571428571,
+        "f1": 0.75,
+        "support": 7
+      }
+    },
+    "ece": 0.18908842888494998,
+    "mean_confidence": 0.516155694080692,
+    "unseen_labels": []
+  },
+  "analysis": {
+    "confusion_matrix_png": null,
+    "errors_csv": "C:\\Users\\petra\\Documents\\Stuff\\Учёба\\МИФИ\\3 семестр\\Хакатон\\reports\\errors\\intent_baseline_ctx_errors.csv",
+    "per_class_csv": "C:\\Users\\petra\\Documents\\Stuff\\Учёба\\МИФИ\\3 семестр\\Хакатон\\reports\\errors\\intent_baseline_ctx_per_class.csv",
+    "n_errors_written": 100,
+    "top_confusions": [
+      {
+        "true": "billing",
+        "pred": "plan_change",
+        "count": 11
+      },
+      {
+        "true": "billing",
+        "pred": "account",
+        "count": 7
+      },
+      {
+        "true": "digital_services",
+        "pred": "device_support",
+        "count": 6
+      },
+      {
+        "true": "plan_change",
+        "pred": "billing",
+        "count": 6
+      },
+      {
+        "true": "equipment",
+        "pred": "plan_change",
+        "count": 5
+      },
+      {
+        "true": "digital_services",
+        "pred": "billing",
+        "count": 5
+      },
+      {
+        "true": "billing",
+        "pred": "payment",
+        "count": 4
+      },
+      {
+        "true": "call_quality",
+        "pred": "device_support",
+        "count": 4
+      },
+      {
+        "true": "digital_services",
+        "pred": "security_fraud",
+        "count": 4
+      },
+      {
+        "true": "device_support",
+        "pred": "security_fraud",
+        "count": 4
+      }
+    ]
+  },
+  "model_selection": {
+    "best_C": 2.0,
+    "grid": [
+      {
+        "C": 0.5,
+        "val_macro_f1": 0.649536747820332
+      },
+      {
+        "C": 1.0,
+        "val_macro_f1": 0.6861363955461169
+      },
+      {
+        "C": 2.0,
+        "val_macro_f1": 0.6910159597901047
+      },
+      {
+        "C": 5.0,
+        "val_macro_f1": 0.683835629032115
+      },
+      {
+        "C": 10.0,
+        "val_macro_f1": 0.6883422584541986
+      }
+    ]
+  }
+}

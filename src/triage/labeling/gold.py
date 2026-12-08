@@ -93,8 +93,8 @@ def make_annotation_batches(rows: list[dict], out_dir: Path, n_annotators: int =
                             seed: int = 42, blind_overlap: bool = True) -> list[Path]:
     """Write ``batch_<k>.csv`` sheets. ``rows`` are silver rows of the gold pool (with LLM labels).
 
-    ``blind_overlap=True`` leaves the editable label columns empty for overlap rows (honest kappa,
-    more work); by default every row is pre-filled with the LLM labels.
+    ``blind_overlap=True`` (default) leaves overlap rows without any LLM labels, both in the editable
+    columns and in the ``llm_*`` reference columns (honest kappa, more work); other rows are pre-filled.
     """
     by_id = {r["id"]: r for r in rows}
     assign = assign_annotators(list(by_id), n_annotators, overlap_per_pair, seed)
@@ -116,7 +116,9 @@ def make_annotation_batches(rows: list[dict], out_dir: Path, n_annotators: int =
                 "text": r["text"],
                 **{f: (llm[f] if prefill else "") for f in LABEL_FIELDS},
                 "entities": llm_ents if prefill else "", "comment": "", "done": "",
-                **{f"llm_{f}": llm[f] for f in LABEL_FIELDS}, "llm_entities": llm_ents,
+                # blind rows hide the LLM reference columns too, otherwise the annotator still sees the answer
+                **{f"llm_{f}": (llm[f] if prefill else "") for f in LABEL_FIELDS},
+                "llm_entities": llm_ents if prefill else "",
             })
         path = out_dir / f"batch_{k}.csv"
         pd.DataFrame(recs, columns=SHEET_COLUMNS).to_csv(path, index=False, encoding="utf-8-sig")

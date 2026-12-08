@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 from pathlib import Path
 from typing import Iterable
@@ -249,13 +250,18 @@ def label_records(records: list[dict], backend, cache: LabelCache, taxonomy: dic
             print(f"[label] {done}/{len(todo)}  {rate:.2f} ex/s  ETA {eta:.0f} min")
 
 
+_PLACEHOLDER_RX = re.compile(r"<[A-Z_]+>")
+
+
 def build_silver(records: list[dict], cache: LabelCache) -> tuple[list[dict], dict]:
     """Merge unlabeled records with cached LLM labels into contract-style rows (``label_source='llm'``).
 
     Invalid answers are kept out of the output and counted in the stats.
     ``split`` is ``unassigned`` here; ``make_splits`` sets train / val / test later.
     """
-    rows, stats = [], {"total": len(records), "labelled": 0, "invalid": 0, "missing": 0, "dropped_entities": 0}
+    stats = {"total": len(records), "labelled": 0, "invalid": 0, "missing": 0, "dropped_entities": 0,
+                   "placeholder_entities": 0}
+    rows = []
     for r in records:
         c = cache.items.get(r["id"])
         if c is None:
@@ -267,11 +273,14 @@ def build_silver(records: list[dict], cache: LabelCache) -> tuple[list[dict], di
         stats["labelled"] += 1
         stats["dropped_entities"] += len(c.get("dropped_entities", []))
         lab = c["label"]
+        # PII placeholders (<ID>, <NAME>, ...) are masking artefacts, not entities
+        entities = [e for e in lab["entities"] if not _PLACEHOLDER_RX.search(e["text"])]
+        stats["placeholder_entities"] += len(lab["entities"]) - len(entities)
         rows.append({
             "id": r["id"], "conversation_id": r["conversation_id"], "turn_idx": r["turn_idx"],
             "context": r.get("context", []), "text": r["text"],
             "intent": lab["intent"], "sub_intent": lab["sub_intent"],
-            "sentiment": lab["sentiment"], "urgency": lab["urgency"], "entities": lab["entities"],
+            "sentiment": lab["sentiment"], "urgency": lab["urgency"], "entities": entities,
             "label_source": "llm", "split": "unassigned",
             "pool": r.get("pool"), "pre_label": r.get("pre_label"), "llm_model": c.get("model"),
         })

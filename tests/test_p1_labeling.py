@@ -170,3 +170,26 @@ def test_cell_to_entities():
     ents, err = cell_to_entities("DEVICE: iPhone 12 | time_period: since Monday | FOO: x | bad", {"DEVICE", "TIME_PERIOD"})
     assert ents == [{"label": "DEVICE", "text": "iPhone 12"}, {"label": "TIME_PERIOD", "text": "since Monday"}]
     assert len(err) == 2
+
+
+def test_blind_overlap_hides_llm_columns(tmp_path):
+    paths = make_annotation_batches(_gold_rows(40), tmp_path, n_annotators=5, overlap_per_pair=2, seed=42)
+    df = pd.concat(pd.read_csv(p, encoding="utf-8-sig", dtype=str).fillna("") for p in paths)
+    blind, own = df[df["pair"] != ""], df[df["pair"] == ""]
+    hidden = ["intent", "sub_intent", "sentiment", "urgency", "entities",
+              "llm_intent", "llm_sub_intent", "llm_sentiment", "llm_urgency", "llm_entities"]
+    assert len(blind) > 0 and (blind[hidden] == "").all().all()
+    assert (own["llm_intent"] != "").all() and (own["intent"] == own["llm_intent"]).all()
+
+
+def test_build_silver_drops_placeholder_entities(tmp_path):
+    rec = {"id": "c1_1", "conversation_id": "c1", "turn_idx": 1, "context": [], "text": "my <ID> on iPhone 12",
+           "pool": "silver"}
+    cache = LabelCache(tmp_path / "cache.jsonl")
+    cache.add({"id": "c1_1", "valid": True, "model": "m", "label": {
+        "intent": "account", "sub_intent": "access_pin", "sentiment": "neutral", "urgency": "low",
+        "entities": [{"start": 3, "end": 7, "label": "SERVICE", "text": "<ID>"},
+                     {"start": 11, "end": 20, "label": "DEVICE", "text": "iPhone 12"}]}})
+    rows, stats = build_silver([rec], cache)
+    assert [e["text"] for e in rows[0]["entities"]] == ["iPhone 12"]
+    assert stats["placeholder_entities"] == 1
