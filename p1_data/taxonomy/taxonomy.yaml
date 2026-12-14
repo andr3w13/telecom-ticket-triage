@@ -1,0 +1,83 @@
+version: 1
+revision: '1.1'
+intents:
+  network_coverage:
+  - no_signal
+  - weak_signal_area
+  - outage
+  call_quality:
+  - dropped_calls
+  - poor_audio
+  - cannot_call
+  mobile_data:
+  - no_internet
+  - slow_speed
+  - data_limit
+  messaging:
+  - sms_not_sent
+  - sms_not_received
+  billing:
+  - unexpected_charge
+  - bill_explanation
+  - refund
+  payment:
+  - payment_failed
+  - payment_setup
+  plan_change:
+  - switch_plan
+  - add_on
+  - plan_info
+  roaming:
+  - activate_roaming
+  - roaming_not_working
+  - roaming_charges
+  sim_esim:
+  - activation
+  - replacement
+  account:
+  - access_pin
+  - account_management
+  device_support:
+  - settings
+  - hotspot
+  - call_features
+  equipment:
+  - purchase_upgrade
+  - accessories
+  - repair_warranty
+  - insurance_claim
+  - trade_in_return
+  digital_services:
+  - streaming_tv
+  - cloud_storage
+  - iot_smart_home
+  - apps_issue
+  - mobile_payments
+  - security_services
+  security_fraud:
+  - spam_scam
+  - account_compromised
+  - privacy_concern
+  lost_stolen:
+  - block_sim
+  - device_blocking
+  other:
+  - thanks
+  - off_topic
+sentiment:
+- negative
+- neutral
+- positive
+urgency:
+- low
+- medium
+- high
+- critical
+entities:
+- SERVICE
+- DEVICE
+- TIME_PERIOD
+- LOCATION
+- AMOUNT
+- NETWORK_TECH
+- PLAN
