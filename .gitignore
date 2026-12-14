@@ -9,3 +9,4 @@ data/dataset_parquet/
 заметки.docx
 **/.cache/
 __pycache__/
+p1_data/model/
