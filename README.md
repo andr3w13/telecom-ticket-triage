@@ -1,5 +1,0 @@
-# Исходные датасеты
-data/original_dataset/
-
-# Производные Parquet-файлы
-data/dataset_parquet/
