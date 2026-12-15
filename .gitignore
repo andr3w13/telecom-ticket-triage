@@ -2,11 +2,13 @@ venv/
 ~$*.docx
 md/
 # Исходные датасеты
-data/original_dataset/telecom_200k.csv
-data/original_dataset/telecom_corpus_supplimental.csv
+/data/dataset_parquet/telecom_200k.parquet
+/data/dataset_parquet/telecom_corpus_supplimental.parquet
 # Производные Parquet-файлы
-
+/data/original_dataset/telecom_200k.csv
+/data/original_dataset/telecom_corpus_supplemental.csv
 заметки.docx
 **/.cache/
 __pycache__/
 p1_data/model/
+/data/original_dataset/.cache/
