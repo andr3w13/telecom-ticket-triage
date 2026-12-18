@@ -1,0 +1,46 @@
+{
+  "component": "P2_classification",
+  "version": "0.0.1",
+  "status": "research_prototype",
+  "entrypoint": "p2_classification.ticket_classifier.TicketClassifier",
+  "default_mode": "quality",
+  "supported_modes": [
+    "quality",
+    "balanced",
+    "fast"
+  ],
+  "supported_device": "cpu",
+  "input": {
+    "text": {
+      "type": "string",
+      "required": true
+    },
+    "context": {
+      "type": "list",
+      "required": false,
+      "ordering": "oldest_to_newest",
+      "turn_fields": [
+        "speaker",
+        "text"
+      ],
+      "max_turns_used": 3
+    }
+  },
+  "output": {
+    "intent": "string",
+    "sub_intent": "string",
+    "confidence": "float|null",
+    "consistent": "boolean",
+    "mode": "string",
+    "calibrated": "boolean",
+    "threshold_passed": "boolean|null",
+    "routing_recommendation": "string"
+  },
+  "routing_values": [
+    "auto_route_candidate",
+    "human_review"
+  ],
+  "final_routing_decision": "external_decision_system",
+  "language_evaluated": "English",
+  "gold_evaluation_completed": false
+}
