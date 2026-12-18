@@ -1,8 +1,0 @@
-torch==2.14.1
-transformers==5.24.1
-scikit-learn==1.6.1
-numpy==2.4.6
-scipy==1.16.3
-joblib==1.6.0
-tokenizers==0.23.3
-safetensors==0.8.0
