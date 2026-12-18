@@ -12,3 +12,5 @@ md/
 __pycache__/
 p1_data/model/
 /data/original_dataset/.cache/
+# Обученные модели P2 — передаются отдельно от GitHub
+/p2_classification/models/
