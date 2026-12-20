@@ -1,0 +1,42 @@
+{
+  "task": "latency",
+  "model": "pipeline_cpu",
+  "config": {
+    "n": 100,
+    "split": "test",
+    "device": "cpu",
+    "torch": "2.16.0+cpu",
+    "backends": {
+      "classification": "RoBERTa intent+sub_intent",
+      "attributes": "RoBERTa sentiment+urgency",
+      "ner": "rules",
+      "retrieval": "hybrid bm25+bge-base, intent boost",
+      "generation": "mock (LLM excluded)"
+    }
+  },
+  "seed": 42,
+  "git_commit": "a2db47ede23ac616862557003e2893148091a60b",
+  "split": "test",
+  "metrics": {
+    "classification": {
+      "p50_ms": 326.8,
+      "p95_ms": 473.6
+    },
+    "attributes": {
+      "p50_ms": 229.2,
+      "p95_ms": 318.9
+    },
+    "ner": {
+      "p50_ms": 0.3,
+      "p95_ms": 0.7
+    },
+    "retrieval": {
+      "p50_ms": 75.9,
+      "p95_ms": 110.2
+    },
+    "total_without_llm": {
+      "p50_ms": 638.0,
+      "p95_ms": 879.3
+    }
+  }
+}
