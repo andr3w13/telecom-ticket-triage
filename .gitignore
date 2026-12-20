@@ -35,3 +35,6 @@ mlruns/
 Thumbs.db
 .vscode/
 .idea/
+
+# archives (model bundles, Colab result zips) - share via Google Drive
+*.zip
