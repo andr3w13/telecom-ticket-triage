@@ -13,8 +13,10 @@ kb_taxonomy_version: 1          # версия таксономии, под ко
 
 top_k: 5
 # Метод по умолчанию для пайплайна: bm25 | dense | hybrid. Reranker включается отдельно (rerank.enabled).
-# Локально проверен только bm25. После Colab-ноутбука 30_p4 поставить победителя (ожидаемо hybrid).
-method: bm25
+# Выбран по ноутбуку 30_p4 (Colab, dev 397 запросов, reports/retrieval/comparison_dev.csv):
+#   hybrid + intent boost: R@1 0.91, R@5 1.00, MRR@10 0.95; bm25: R@1 0.76, R@5 0.96, MRR@10 0.85.
+# Без torch/sentence-transformers пайплайн сам откатывается на bm25 (fallback_to_bm25).
+method: hybrid
 fallback_to_bm25: true          # если sentence-transformers/torch недоступны — откатиться на bm25 (с warning)
 
 # Как статья превращается в текст для индекса: поле -> вес (сколько раз повторить поле для BM25;
@@ -52,9 +54,10 @@ dense:
 
 hybrid:
   rrf_k: 60
-  weights: {bm25: 1.0, dense: 1.0}
+  weights: {bm25: 0.5, dense: 1.0}   # сетка в 30_p4: лучший MRR@10 0.925 (против 0.908 при 1.0/1.0)
 
 rerank:
+  # Выключен: на dev не улучшает hybrid+intent (MRR 0.938 против 0.949), а на CPU p95 3.6 s (hybrid без него 180 ms).
   enabled: false
   model: BAAI/bge-reranker-base
   top_n: 20                     # сколько кандидатов первого этапа переранжировать
@@ -67,15 +70,20 @@ use_intent_filter: true
 intent_filter:
   mode: boost                   # boost: ranking_key *= (1 + boost) для статей нужного intent
                                 # filter: статьи нужного intent идут первыми, остальные — fallback
-  # boost 0.3 выбран на dev: с gold intent R@5 0.958 -> 0.983, и даже при 50% ошибочных intent
-  # не хуже, чем без фильтра (0.966). Жёсткий filter при 30% ошибок падает до R@5 0.67.
-  boost: 0.3
+  # 30_p4: при 20% ошибочных intent лучший MRR у boost 0.1 (0.935; у 0.3 — 0.911, у 0.5 — 0.873).
+  # Классификатор ошибается в intent примерно в 25% случаев, поэтому берём устойчивый 0.1.
+  # Жёсткий filter при 50% ошибок падает до R@5 0.56, boost держит 0.99.
+  boost: 0.1
   min_candidates: 1             # filter: если статей intent меньше — фильтр не применяется
   skip_intents: [other]         # для этих intent фильтр не применяется
 
 # Порог отказа (лучший score ниже — нет подходящей статьи). Калибруется на dev (answerable vs
 # unanswerable), см. reports/metrics/retrieval_*.json -> metrics.refusal.
-refusal_score_threshold: null
+# 30_p4, hybrid+intent: suggested 0.47 (AUROC 0.82, оставляет 91% отвечаемых, отказывает 65% неотвечаемых).
+# Порог считан при весах 1.0/1.0; при 0.5/1.0 шкала близкая, но стоит перепроверить в Colab.
+# Код его пока не читает: P5 переносит значение в generation.yaml -> refusal.min_retrieval_score
+# (только для hybrid; у bm25-fallback своя шкала, порог 0.41).
+refusal_score_threshold: 0.47
 
 eval:
   dev_path: data/eval/retrieval_dev.jsonl

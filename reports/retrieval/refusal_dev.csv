@@ -1,0 +1,12 @@
+name,auroc,suggested_threshold,answerable_kept,unanswerable_refused,mean_best_score_answerable,mean_best_score_unanswerable
+bm25,0.7812,0.4128,0.8571,0.6538,0.5141,0.381
+bm25_intent,0.7812,0.4128,0.8571,0.6538,0.5141,0.381
+dense,0.8502,0.6471,0.7547,0.8077,0.6883,0.5796
+dense_intent,0.845,0.5841,0.9407,0.6154,0.6859,0.5736
+hybrid,0.8273,0.4694,0.9137,0.6538,0.5944,0.4591
+hybrid_intent,0.824,0.4694,0.9111,0.6538,0.5927,0.4556
+bm25_rerank,0.8434,0.0796,0.8437,0.7692,0.5631,0.1506
+bm25_rerank_intent,0.843,0.0599,0.8706,0.7308,0.563,0.1501
+hybrid_rerank,0.8421,0.1263,0.8005,0.7692,0.5646,0.1536
+hybrid_rerank_intent,0.8502,0.0893,0.8329,0.8077,0.5638,0.1418
+best_hybrid_intent_rerank,0.8447,0.0893,0.8302,0.7692,0.56,0.1493

@@ -45,6 +45,24 @@
   - сущности: SERVICE = `password`, NETWORK_TECH = `android 11`;
   - редкие sub-intent решены ревизией таксономии 1.1: классы с < 12 примерами слиты, теперь 47 sub-intent, минимум 13 примеров. Схема — `v1_merges` в `configs/taxonomy.yaml`.
 
+**Обновление 20.12.**
+
+- **Test собран.** `data/processed/test.jsonl`, 595 реплик. Командную разметку не успели. 50 строк (`batch_1`, строки 1–50) проверил человек. Остальные 545 вслепую, без подсказок Qwen, разметила вторая, более сильная LLM (Claude). У этих строк `label_source = "llm"`, `annotator = "claude-opus-5.5"`. Сборка: `python -m triage.cli gold-assisted --human-sheet data/annotation/human_batch_1_partial.csv --human-rows 50`. Каппу между людьми посчитать нельзя, вместо неё в `reports/metrics/labeling_agreement.json` есть согласие Claude и Qwen с человеком на 50 строках и Qwen с Claude на всех 595. Об этом обязательно говорим на защите.
+- **P4.** Ноутбук 30 прогнан, результаты лежат в `reports/retrieval/` и `reports/metrics/retrieval_*.json`. В `configs/retrieval.yaml` выбран hybrid (веса bm25 0.5 / dense 1.0) с intent boost 0.1, без reranker (на CPU p95 3.6 s). На dev R@5 = 1.00, MRR@10 = 0.95.
+- **P2.** Модели из `p2_models_for_team.zip` распакованы в `models/`: RoBERTa intent и sub-intent, на silver val 0.72 / 0.53. Формат совпадает с нашим `TextClassifier`. Код и отчёт P2 лежат в ветке `0.0.1`.
+
+Метрики на test (macro-F1, CPU-бейзлайны):
+
+| Модель | test | val (silver) |
+|---|---|---|
+| intent TF-IDF + LogReg | 0.62 | 0.69 |
+| sub-intent TF-IDF + LogReg | 0.48 | 0.52 |
+| sentiment TF-IDF | 0.82 | 0.86 |
+| urgency TF-IDF | 0.43 | 0.60 |
+| NER rules (entity F1) | 0.63 | 0.31 |
+
+RoBERTa на test ещё не прогнана: локально нет torch, это делается в Colab.
+
 ## Порядок работ
 
 ```

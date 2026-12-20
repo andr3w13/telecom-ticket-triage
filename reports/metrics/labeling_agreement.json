@@ -1,0 +1,81 @@
+{
+  "n_gold": 595,
+  "label_source": {
+    "human": 50,
+    "llm": 545
+  },
+  "assistant_annotator": "claude-opus-5.5",
+  "note": "Team annotation was not finished: one person reviewed the first rows of batch_1, the rest of the gold pool was labelled blind by a second, stronger LLM. Inter-human kappa is not available.",
+  "claude-opus-5.5_vs_human": {
+    "n": 50,
+    "intent": {
+      "accuracy": 0.54,
+      "macro_f1": 0.5227146927146927,
+      "kappa": 0.48057813911472447
+    },
+    "sub_intent": {
+      "accuracy": 0.5,
+      "macro_f1": 0.40768707482993194,
+      "kappa": 0.48154292824554124
+    },
+    "sentiment": {
+      "accuracy": 0.86,
+      "macro_f1": 0.8530345471521943,
+      "kappa": 0.7663551401869159
+    },
+    "urgency": {
+      "accuracy": 0.58,
+      "macro_f1": 0.5696969696969697,
+      "kappa": 0.3628640776699029
+    },
+    "entities_strict_f1": 0.4444444444444445
+  },
+  "qwen_vs_human": {
+    "n": 50,
+    "intent": {
+      "accuracy": 0.72,
+      "macro_f1": 0.5254179807120984,
+      "kappa": 0.6780128794848206
+    },
+    "sub_intent": {
+      "accuracy": 0.66,
+      "macro_f1": 0.5607142857142857,
+      "kappa": 0.6446488294314381
+    },
+    "sentiment": {
+      "accuracy": 0.88,
+      "macro_f1": 0.8861236802413274,
+      "kappa": 0.797979797979798
+    },
+    "urgency": {
+      "accuracy": 0.68,
+      "macro_f1": 0.46602182539682535,
+      "kappa": 0.493350221659278
+    },
+    "entities_strict_f1": 0.6363636363636364
+  },
+  "qwen_vs_claude-opus-5.5": {
+    "n": 595,
+    "intent": {
+      "accuracy": 0.6991596638655462,
+      "macro_f1": 0.6914204077011424,
+      "kappa": 0.666466242644595
+    },
+    "sub_intent": {
+      "accuracy": 0.5663865546218487,
+      "macro_f1": 0.511057671896195,
+      "kappa": 0.5510786570084193
+    },
+    "sentiment": {
+      "accuracy": 0.8302521008403362,
+      "macro_f1": 0.8397738656372855,
+      "kappa": 0.7286209092181735
+    },
+    "urgency": {
+      "accuracy": 0.6252100840336134,
+      "macro_f1": 0.47242114363374954,
+      "kappa": 0.4051653800288708
+    },
+    "entities_strict_f1": 0.3931847968545216
+  }
+}

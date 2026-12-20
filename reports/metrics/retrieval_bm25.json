@@ -36,7 +36,7 @@
       "device": null,
       "max_seq_length": 512,
       "index_fields": null,
-      "cache_dir": "data/cache/retrieval"
+      "cache_dir": "/content/drive/MyDrive/telecom-triage/retrieval/cache"
     },
     "hybrid": {
       "rrf_k": 60,
@@ -69,7 +69,7 @@
     "refusal_score_threshold": null
   },
   "seed": 42,
-  "git_commit": "19cef77a2db763a0076dd74a275faf7c22a03c6a",
+  "git_commit": "9559f58ddd05c7b40b1de740a1a700fba17f45bd",
   "split": "dev",
   "metrics": {
     "n": 371,
@@ -207,11 +207,10 @@
       "unanswerable_refused": 0.6538
     },
     "latency": {
-      "p50_ms": 0.7443000013154233,
-      "p95_ms": 1.0567399996944005,
-      "mean_ms": 0.775137279625168
+      "p50_ms": 1.000668999949994,
+      "p95_ms": 1.9858432000546598,
+      "mean_ms": 1.1331644911676106
     },
-    "latency_note": "end-to-end search per query on the eval machine; model caches may make repeated runs faster",
-    "intent_source": "none"
+    "latency_note": "end-to-end search per query on the eval machine; model caches may make repeated runs faster"
   }
 }

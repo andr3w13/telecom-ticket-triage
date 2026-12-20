@@ -337,3 +337,89 @@ def run_gold_import(strict: bool = True) -> Path:
     (metrics_dir / "labeling_agreement.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2)[:2500])
     return out
+
+
+# ---------------------------------------------------------------------------
+# Assisted gold: partial human sheet + a second, stronger LLM annotator
+# ---------------------------------------------------------------------------
+def _agreement(ref: list[dict], other: list[dict]) -> dict:
+    """Accuracy / macro-F1 / kappa of ``other`` against ``ref`` (same item order, contract rows)."""
+    from sklearn.metrics import accuracy_score, cohen_kappa_score, f1_score
+
+    res: dict = {"n": len(ref)}
+    for f in LABEL_FIELDS:
+        key = (lambda r: r["intent"] + "/" + r[f]) if f == "sub_intent" else (lambda r, f=f: r[f])
+        y, p = [key(r) for r in ref], [key(r) for r in other]
+        res[f] = {"accuracy": float(accuracy_score(y, p)),
+                  "macro_f1": float(f1_score(y, p, average="macro", zero_division=0)),
+                  "kappa": float(cohen_kappa_score(y, p))}
+    to_set = lambda ents: {(e["label"], e["start"], e["end"]) for e in ents}  # noqa: E731
+    res["entities_strict_f1"] = entity_f1([to_set(r["entities"]) for r in ref], [to_set(r["entities"]) for r in other])
+    return res
+
+
+def run_gold_assisted(human_sheet: Path, human_rows: int, assistant_path: Path,
+                      assistant_name: str = "claude-opus-5.5") -> Path:
+    """Build gold.jsonl when the team did not finish the sheets.
+
+    * items reviewed by a person (rows ``1..human_rows`` of ``human_sheet``) -> ``label_source = "human"``;
+    * every other gold-pool item -> labels of a second LLM annotator (``assistant_path``, JSONL with
+      id/intent/sub_intent/sentiment/urgency/entities-cell), ``label_source = "llm"``, ``annotator = assistant_name``.
+      That annotator labelled blind (no Qwen silver labels shown), so its agreement with the human rows
+      and with Qwen is a fair estimate.
+
+    Writes ``data/processed/gold.jsonl`` and ``reports/metrics/labeling_agreement.json``
+    (assistant vs human, Qwen vs human on the human rows; Qwen vs assistant on all items).
+    """
+    taxonomy = load_config("taxonomy")
+    processed, _, metrics_dir = _paths()
+    allowed = set(taxonomy["entities"])
+    silver_by_id = {r["id"]: r for r in read_jsonl(processed / "silver_labeled.jsonl")}
+    pool = [r for r in silver_by_id.values() if r.get("pool") == "gold"]
+
+    def make_row(item_id: str, lab: dict, source: str, annotator: str) -> dict:
+        base = silver_by_id[item_id]
+        lab = {f: str(lab[f]).strip().lower() for f in LABEL_FIELDS} | {"entities": lab.get("entities", "")}
+        lab["sub_intent"] = merge_sub_intent(lab["intent"], lab["sub_intent"], taxonomy)
+        if lab["intent"] not in taxonomy["intents"] or lab["sub_intent"] not in taxonomy["intents"][lab["intent"]]:
+            raise ValueError(f"{item_id}: bad intent/sub_intent {lab['intent']}/{lab['sub_intent']}")
+        if lab["sentiment"] not in taxonomy["sentiment"] or lab["urgency"] not in taxonomy["urgency"]:
+            raise ValueError(f"{item_id}: bad sentiment/urgency {lab['sentiment']}/{lab['urgency']}")
+        ents, err = cell_to_entities(lab["entities"], allowed)
+        if err:
+            raise ValueError(f"{item_id}: {err}")
+        spans, _ = entities_to_spans(base["text"], ents)
+        return {"id": item_id, "conversation_id": base["conversation_id"], "turn_idx": base["turn_idx"],
+                "context": base.get("context", []), "text": base["text"],
+                **{f: lab[f] for f in LABEL_FIELDS}, "entities": spans,
+                "label_source": source, "split": "test", "annotator": annotator}
+
+    sheet = pd.read_csv(human_sheet, encoding="utf-8-sig", dtype=str).fillna("")
+    sheet = sheet[sheet["row"].astype(int) <= human_rows]
+    human = {r["id"]: make_row(r["id"], r, "human", "human") for _, r in sheet.iterrows()}
+    assistant = {r["id"]: make_row(r["id"], r, "llm", assistant_name) for r in read_jsonl(assistant_path)}
+    missing = [r["id"] for r in pool if r["id"] not in human and r["id"] not in assistant]
+    if missing:
+        raise ValueError(f"{len(missing)} gold items have no labels, e.g. {missing[:3]}")
+
+    gold = [human.get(r["id"]) or assistant[r["id"]] for r in sorted(pool, key=lambda r: r["id"])]
+    qwen = {i: make_row(i, {**r, "entities": entities_to_cell(r["entities"])}, "llm", "qwen")
+            for i, r in silver_by_id.items() if r.get("pool") == "gold"}
+    h_ids = sorted(human)
+    a_ids = sorted(assistant)
+    report = {
+        "n_gold": len(gold),
+        "label_source": {"human": len(human), "llm": len(gold) - len(human)},
+        "assistant_annotator": assistant_name,
+        "note": "Team annotation was not finished: one person reviewed the first rows of batch_1, the rest of "
+                "the gold pool was labelled blind by a second, stronger LLM. Inter-human kappa is not available.",
+        f"{assistant_name}_vs_human": _agreement([human[i] for i in h_ids], [assistant[i] for i in h_ids if i in assistant]),
+        "qwen_vs_human": _agreement([human[i] for i in h_ids], [qwen[i] for i in h_ids]),
+        f"qwen_vs_{assistant_name}": _agreement([assistant[i] for i in a_ids], [qwen[i] for i in a_ids]),
+    }
+    out = processed / "gold.jsonl"
+    write_jsonl(gold, out)
+    metrics_dir.mkdir(parents=True, exist_ok=True)
+    (metrics_dir / "labeling_agreement.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(json.dumps(report, indent=2)[:3000])
+    return out

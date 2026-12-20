@@ -1,0 +1,258 @@
+{
+  "comparison": [
+    {
+      "name": "bm25",
+      "recall@1": 0.7601,
+      "recall@3": 0.9299,
+      "recall@5": 0.9596,
+      "recall@10": 0.9811,
+      "mrr@10": 0.8476,
+      "refusal_auroc": 0.7812,
+      "refusal_threshold": 0.4128,
+      "p95_ms": 1.99
+    },
+    {
+      "name": "bm25_intent",
+      "recall@1": 0.841,
+      "recall@3": 0.9677,
+      "recall@5": 0.9757,
+      "recall@10": 0.9946,
+      "mrr@10": 0.9011,
+      "refusal_auroc": 0.7812,
+      "refusal_threshold": 0.4128,
+      "p95_ms": 1.36
+    },
+    {
+      "name": "dense",
+      "recall@1": 0.8571,
+      "recall@3": 0.9434,
+      "recall@5": 0.9704,
+      "recall@10": 0.9919,
+      "mrr@10": 0.9082,
+      "refusal_auroc": 0.8502,
+      "refusal_threshold": 0.6471,
+      "p95_ms": 15.68
+    },
+    {
+      "name": "dense_intent",
+      "recall@1": 0.9137,
+      "recall@3": 0.9865,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.9496,
+      "refusal_auroc": 0.845,
+      "refusal_threshold": 0.5841,
+      "p95_ms": 1.76
+    },
+    {
+      "name": "hybrid",
+      "recall@1": 0.8437,
+      "recall@3": 0.9757,
+      "recall@5": 0.9892,
+      "recall@10": 1.0,
+      "mrr@10": 0.9075,
+      "refusal_auroc": 0.8273,
+      "refusal_threshold": 0.4694,
+      "p95_ms": 1.51
+    },
+    {
+      "name": "hybrid_intent",
+      "recall@1": 0.9111,
+      "recall@3": 0.9919,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.9491,
+      "refusal_auroc": 0.824,
+      "refusal_threshold": 0.4694,
+      "p95_ms": 2.54
+    },
+    {
+      "name": "bm25_rerank",
+      "recall@1": 0.841,
+      "recall@3": 0.9677,
+      "recall@5": 0.9838,
+      "recall@10": 0.9946,
+      "mrr@10": 0.9056,
+      "refusal_auroc": 0.8434,
+      "refusal_threshold": 0.0796,
+      "p95_ms": 476.85
+    },
+    {
+      "name": "bm25_rerank_intent",
+      "recall@1": 0.9003,
+      "recall@3": 0.9838,
+      "recall@5": 0.9973,
+      "recall@10": 0.9973,
+      "mrr@10": 0.9425,
+      "refusal_auroc": 0.843,
+      "refusal_threshold": 0.0599,
+      "p95_ms": 40.88
+    },
+    {
+      "name": "hybrid_rerank",
+      "recall@1": 0.8302,
+      "recall@3": 0.9704,
+      "recall@5": 0.9892,
+      "recall@10": 1.0,
+      "mrr@10": 0.9006,
+      "refusal_auroc": 0.8421,
+      "refusal_threshold": 0.1263,
+      "p95_ms": 170.94
+    },
+    {
+      "name": "hybrid_rerank_intent",
+      "recall@1": 0.8868,
+      "recall@3": 0.9865,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.9366,
+      "refusal_auroc": 0.8502,
+      "refusal_threshold": 0.0893,
+      "p95_ms": 68.55
+    }
+  ],
+  "dense_models": [
+    {
+      "name": "dense_bge-base",
+      "recall@1": 0.8571,
+      "recall@3": 0.9434,
+      "recall@5": 0.9704,
+      "recall@10": 0.9919,
+      "mrr@10": 0.9082,
+      "refusal_auroc": 0.8502,
+      "refusal_threshold": 0.6471,
+      "p95_ms": 1.79,
+      "gpu_p95_ms_cold": 16.136063100248066
+    },
+    {
+      "name": "dense_bge-base_steps",
+      "recall@1": 0.8544,
+      "recall@3": 0.9623,
+      "recall@5": 0.9838,
+      "recall@10": 0.9865,
+      "mrr@10": 0.9098,
+      "refusal_auroc": 0.8514,
+      "refusal_threshold": 0.6223,
+      "p95_ms": 22.27,
+      "gpu_p95_ms_cold": 15.575873050056536
+    },
+    {
+      "name": "dense_bge-small",
+      "recall@1": 0.8113,
+      "recall@3": 0.938,
+      "recall@5": 0.9569,
+      "recall@10": 0.9865,
+      "mrr@10": 0.8738,
+      "refusal_auroc": 0.8506,
+      "refusal_threshold": 0.7121,
+      "p95_ms": 21.02,
+      "gpu_p95_ms_cold": 21.76263335004478
+    },
+    {
+      "name": "dense_bge-small_steps",
+      "recall@1": 0.7736,
+      "recall@3": 0.9218,
+      "recall@5": 0.965,
+      "recall@10": 0.9838,
+      "mrr@10": 0.8528,
+      "refusal_auroc": 0.8525,
+      "refusal_threshold": 0.665,
+      "p95_ms": 15.05,
+      "gpu_p95_ms_cold": 16.225461099929817
+    },
+    {
+      "name": "dense_e5-base-v2",
+      "recall@1": 0.7601,
+      "recall@3": 0.938,
+      "recall@5": 0.965,
+      "recall@10": 0.9919,
+      "mrr@10": 0.8498,
+      "refusal_auroc": 0.7711,
+      "refusal_threshold": 0.7985,
+      "p95_ms": 16.24,
+      "gpu_p95_ms_cold": 14.419381300012898
+    },
+    {
+      "name": "dense_e5-base-v2_steps",
+      "recall@1": 0.8032,
+      "recall@3": 0.938,
+      "recall@5": 0.9677,
+      "recall@10": 0.9865,
+      "mrr@10": 0.8733,
+      "refusal_auroc": 0.7595,
+      "refusal_threshold": 0.8108,
+      "p95_ms": 21.35,
+      "gpu_p95_ms_cold": 16.16991075011356
+    }
+  ],
+  "best_config": {
+    "method": "hybrid",
+    "hybrid": {
+      "rrf_k": 60,
+      "weights": {
+        "bm25": 0.5,
+        "dense": 1.0
+      }
+    },
+    "intent_filter": {
+      "mode": "boost",
+      "boost": 0.1
+    },
+    "use_intent_filter": true,
+    "rerank": {
+      "enabled": true,
+      "top_n": 5
+    }
+  },
+  "best_name": "best_hybrid_intent_rerank",
+  "recall_curve": {
+    "1": 0.8895,
+    "2": 0.9677,
+    "3": 0.9865,
+    "4": 0.9946,
+    "5": 0.9973,
+    "6": 1.0,
+    "7": 1.0,
+    "8": 1.0,
+    "9": 1.0,
+    "10": 1.0
+  },
+  "latency": [
+    {
+      "index": "gpu bm25",
+      "p50_ms": 1.2,
+      "p95_ms": 1.5,
+      "mean_ms": 1.2
+    },
+    {
+      "index": "gpu hybrid",
+      "p50_ms": 15.3,
+      "p95_ms": 23.1,
+      "mean_ms": 16.3
+    },
+    {
+      "index": "gpu best_hybrid_intent_rerank",
+      "p50_ms": 97.2,
+      "p95_ms": 118.0,
+      "mean_ms": 100.5
+    },
+    {
+      "index": "cpu best_hybrid_intent_rerank",
+      "p50_ms": 2399.5,
+      "p95_ms": 3599.5,
+      "mean_ms": 2541.9
+    },
+    {
+      "index": "cpu hybrid (no rerank)",
+      "p50_ms": 145.7,
+      "p95_ms": 179.9,
+      "mean_ms": 147.4
+    },
+    {
+      "index": "cpu bm25",
+      "p50_ms": 1.0,
+      "p95_ms": 1.3,
+      "mean_ms": 1.0
+    }
+  ]
+}

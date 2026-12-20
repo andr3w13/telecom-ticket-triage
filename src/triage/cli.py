@@ -52,6 +52,13 @@ def _gold_import(a):
     return run_gold_import(strict=not a.no_strict)
 
 
+def _gold_assisted(a):
+    from pathlib import Path
+
+    from triage.labeling.gold import run_gold_assisted
+    return run_gold_assisted(Path(a.human_sheet), a.human_rows, Path(a.assistant))
+
+
 def _split(a):
     from triage.data.split import run_split
     return run_split(provisional_test=not a.final)
@@ -137,6 +144,10 @@ COMMANDS: dict[str, tuple[Callable[[argparse.Namespace], Any], str, Setup | None
                     lambda p: p.add_argument("--no-blind", action="store_true", help="prefill overlap rows with LLM labels")),
     "gold-import": (_gold_import, "import filled sheets, compute kappa, write gold",
                     lambda p: p.add_argument("--no-strict", action="store_true")),
+    "gold-assisted": (_gold_assisted, "gold from a partial human sheet + a second LLM annotator",
+                      lambda p: (p.add_argument("--human-sheet", required=True),
+                                 p.add_argument("--human-rows", type=int, required=True),
+                                 p.add_argument("--assistant", default="data/annotation/claude_labels.jsonl"))),
     "split": (_split, "write train/val/test splits",
               lambda p: p.add_argument("--final", action="store_true", help="use gold as test (after gold-import)")),
     "train-baseline": (_train_baseline, "TF-IDF baselines for intent/sub-intent", None),

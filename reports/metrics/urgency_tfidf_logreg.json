@@ -34,10 +34,218 @@
     }
   },
   "seed": 42,
-  "git_commit": "93458b6ea3a07e6d9484ba31af377c117f52f5c4",
-  "split": "val",
-  "created_at": "2026-12-08T10:59:47+00:00",
+  "git_commit": "9559f58ddd05c7b40b1de740a1a700fba17f45bd",
+  "split": "test",
+  "created_at": "2026-12-20T13:16:36+00:00",
   "metrics": {
+    "macro_f1": 0.4269772296925035,
+    "accuracy": 0.6285714285714286,
+    "n": 595,
+    "per_class": {
+      "low": {
+        "precision": 0.6449704142011834,
+        "recall": 0.923728813559322,
+        "f1": 0.759581881533101,
+        "support": 236
+      },
+      "medium": {
+        "precision": 0.6456310679611651,
+        "recall": 0.5782608695652174,
+        "f1": 0.6100917431192661,
+        "support": 230
+      },
+      "high": {
+        "precision": 0.45098039215686275,
+        "recall": 0.27058823529411763,
+        "f1": 0.3382352941176471,
+        "support": 85
+      },
+      "critical": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 44
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "matrix": [
+        [
+          218,
+          12,
+          6,
+          0
+        ],
+        [
+          91,
+          133,
+          6,
+          0
+        ],
+        [
+          17,
+          45,
+          23,
+          0
+        ],
+        [
+          12,
+          16,
+          16,
+          0
+        ]
+      ]
+    },
+    "rules_ablation": {
+      "without_rules": {
+        "macro_f1": 0.4269772296925035,
+        "accuracy": 0.6285714285714286,
+        "n": 595,
+        "per_class": {
+          "low": {
+            "precision": 0.6449704142011834,
+            "recall": 0.923728813559322,
+            "f1": 0.759581881533101,
+            "support": 236
+          },
+          "medium": {
+            "precision": 0.6456310679611651,
+            "recall": 0.5782608695652174,
+            "f1": 0.6100917431192661,
+            "support": 230
+          },
+          "high": {
+            "precision": 0.45098039215686275,
+            "recall": 0.27058823529411763,
+            "f1": 0.3382352941176471,
+            "support": 85
+          },
+          "critical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 44
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "matrix": [
+            [
+              218,
+              12,
+              6,
+              0
+            ],
+            [
+              91,
+              133,
+              6,
+              0
+            ],
+            [
+              17,
+              45,
+              23,
+              0
+            ],
+            [
+              12,
+              16,
+              16,
+              0
+            ]
+          ]
+        }
+      },
+      "with_rules": {
+        "macro_f1": 0.500069054953698,
+        "accuracy": 0.626890756302521,
+        "n": 595,
+        "per_class": {
+          "low": {
+            "precision": 0.6525679758308157,
+            "recall": 0.9152542372881356,
+            "f1": 0.7619047619047619,
+            "support": 236
+          },
+          "medium": {
+            "precision": 0.6542553191489362,
+            "recall": 0.5347826086956522,
+            "f1": 0.5885167464114832,
+            "support": 230
+          },
+          "high": {
+            "precision": 0.48936170212765956,
+            "recall": 0.27058823529411763,
+            "f1": 0.3484848484848485,
+            "support": 85
+          },
+          "critical": {
+            "precision": 0.3793103448275862,
+            "recall": 0.25,
+            "f1": 0.3013698630136986,
+            "support": 44
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "matrix": [
+            [
+              216,
+              12,
+              8,
+              0
+            ],
+            [
+              88,
+              123,
+              7,
+              12
+            ],
+            [
+              16,
+              40,
+              23,
+              6
+            ],
+            [
+              11,
+              13,
+              9,
+              11
+            ]
+          ]
+        }
+      },
+      "delta_macro_f1": 0.07309182526119451,
+      "n_changed": 33,
+      "n_fixed": 12,
+      "n_broken": 13,
+      "signals_fired": {
+        "repeat_contact": 18,
+        "urgent_request": 5,
+        "theft_or_loss": 7,
+        "total_outage": 1,
+        "fraud": 3
+      }
+    }
+  },
+  "val_metrics": {
     "macro_f1": 0.5973012235894576,
     "accuracy": 0.7848101265822784,
     "n": 553,
