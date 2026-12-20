@@ -4,14 +4,18 @@
 #   rules       — словари из configs/attribute_rules.yaml (работает всегда, слабое качество)
 #   tfidf       — TF-IDF + LogReg (обучается локально за секунды: train-attributes)
 #   transformer — модель, обученная тренером P2 в Colab (TextClassifier из model_dir)
+# Выбор по ноутбуку 20_p3 (test macro-F1, reports/metrics/*_transformer.json):
+#   sentiment RoBERTa 0.85 (TF-IDF 0.82); urgency RoBERTa 0.52 (TF-IDF 0.43).
+#   CPU p95 обеих голов вместе 27 ms. Веса: models/{sentiment,urgency}_transformer (Drive, папка p3/models).
+# Без torch или весов голова откатывается на TF-IDF (fallback_tfidf_dir), затем на правила.
 sentiment:
-  backend: tfidf
-  model_dir: models/attributes/sentiment_tfidf_logreg
-  # после Colab: backend: transformer, model_dir: models/sentiment_transformer
+  backend: transformer
+  model_dir: models/sentiment_transformer
+  fallback_tfidf_dir: models/attributes/sentiment_tfidf_logreg
 urgency:
-  backend: tfidf
-  model_dir: models/attributes/urgency_tfidf_logreg
-  # после Colab: backend: transformer, model_dir: models/urgency_transformer
+  backend: transformer
+  model_dir: models/urgency_transformer
+  fallback_tfidf_dir: models/attributes/urgency_tfidf_logreg
 
 fallback_to_rules: true      # нет весов / нет torch -> rules + warning (демо не падает)
 rules_path: configs/attribute_rules.yaml
@@ -19,7 +23,12 @@ rules_path: configs/attribute_rules.yaml
 # Правила-сигналы срочности поверх модели (кража, мошенничество, полная потеря связи,
 # экстренный случай, повторное обращение, крупная спорная сумма).
 urgency_rules:
-  enabled: true        # абляция в Colab: true vs false
+  # Абляция 20_p3 (решаем по val, test только для отчёта):
+  #   transformer: val 0.618 -> 0.576 (-0.042; 3 fixed / 19 broken), test 0.519 -> 0.555 (+0.036)
+  #   tfidf:       val 0.597 -> 0.532 (-0.065; 3 fixed / 20 broken), test 0.427 -> 0.500 (+0.073)
+  # На val правила вредят, поэтому выключены. Расхождение val/test: val размечен Qwen (critical < 1%),
+  # test по гайдлайнам (critical 7%), т.е. правила совпадают с гайдлайнами, но не с silver.
+  enabled: false
   mode: raise          # raise — только повышать уровень; override — ставить уровень сигнала
   scan_context: false  # искать сигналы ещё и в прошлых репликах клиента
   confidence: 0.9      # confidence, если правило изменило уровень

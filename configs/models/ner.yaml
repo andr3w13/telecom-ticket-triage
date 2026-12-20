@@ -6,7 +6,9 @@ entity_types: [SERVICE, DEVICE, TIME_PERIOD, LOCATION, AMOUNT, NETWORK_TECH, PLA
 # rules  — regex + газеттиры (CPU, ~1 ms), всегда доступен
 # model  — дообученный transformer из model_dir
 # gliner — zero-shot GLiNER (только для сравнения в Colab)
-backend: rules            # после обучения в Colab переключить на model
+# Остаёмся на rules: на test F1 0.635 против 0.41 у roberta-base (обучена на шумных silver-сущностях Qwen),
+# и CPU p95 0.8 ms против 622 ms (reports/metrics/ner_*.json, latency_p3_cpu.json).
+backend: rules
 fallback_to_rules: true   # если весов нет / нет torch -> rules + warning
 gazetteers: configs/ner_gazetteers.yaml
 device: auto              # auto | cpu | cuda

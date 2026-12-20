@@ -60,10 +60,15 @@
 | sub-intent TF-IDF + LogReg | 0.48 | 0.52 |
 | sub-intent RoBERTa (P2) | 0.52 | 0.53 |
 | sentiment TF-IDF | 0.82 | 0.86 |
+| sentiment RoBERTa (P3) | 0.85 | 0.88 |
 | urgency TF-IDF | 0.43 | 0.60 |
+| urgency RoBERTa (P3) | 0.52 | 0.62 |
 | NER rules (entity F1) | 0.63 | 0.31 |
+| NER RoBERTa (entity F1) | 0.41 | 0.59 |
 
 RoBERTa прогнана на test в Colab (`error-analysis --split test`), сводка лежит в `reports/metrics/classification_test.json`. Чаще всего модель путает payment → billing (9 случаев), roaming → plan_change (7), plan_change → billing (7) и mobile_data → digital_services (7).
+
+P3 (ноутбук 20, 20.12): в демо стоят sentiment и urgency на RoBERTa (CPU p95 27 ms на обе головы) и NER на правилах (RoBERTa-NER хуже и медленнее: p95 622 ms). Правила urgency выключены: на val они ухудшают macro-F1 (−0.04), хотя на test улучшают (+0.04). Причина в разнице разметок: в silver (Qwen) почти нет `critical`, а в test он есть. Таблица абляции: `reports/metrics/urgency_rules_ablation_val_test.csv`.
 
 ## Порядок работ
 

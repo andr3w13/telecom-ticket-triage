@@ -61,6 +61,11 @@ def _load_head(task: str, head_cfg: dict, rules: dict, fallback: bool):
     except (ImportError, OSError, FileNotFoundError) as exc:
         if not fallback:
             raise
+        # transformer without torch/weights -> TF-IDF head (if configured) is much better than rules
+        tfidf_dir = head_cfg.get("fallback_tfidf_dir")
+        if backend == "transformer" and tfidf_dir and resolve_path(tfidf_dir).exists():
+            logger.warning("%s backend 'transformer' unavailable (%s); falling back to tfidf", task, exc)
+            return "tfidf", TfidfAttributeModel.load(resolve_path(tfidf_dir))
         logger.warning("%s backend %r unavailable (%s); falling back to rules", task, backend, exc)
         return "rules", rule_head
 

@@ -1,0 +1,251 @@
+{
+  "task": "urgency",
+  "model": "transformer+rules_ablation",
+  "config": {
+    "sentiment": {
+      "backend": "transformer",
+      "model_dir": "models/sentiment_transformer"
+    },
+    "urgency": {
+      "backend": "transformer",
+      "model_dir": "models/urgency_transformer"
+    },
+    "fallback_to_rules": true,
+    "rules_path": "configs/attribute_rules.yaml",
+    "urgency_rules": {
+      "enabled": true,
+      "mode": "raise",
+      "scan_context": false,
+      "confidence": 0.9
+    },
+    "baseline": {
+      "data_dir": "data/processed",
+      "model_root": "models/attributes",
+      "metrics_dir": "reports/metrics",
+      "seed": 42,
+      "sentiment": {
+        "use_context": false,
+        "C": 4.0,
+        "min_df": 1
+      },
+      "urgency": {
+        "use_context": true,
+        "max_context_turns": 3,
+        "C": 4.0,
+        "min_df": 1
+      }
+    }
+  },
+  "seed": 42,
+  "git_commit": "6360a259b29943238eb6bb8669bd442142404cbf",
+  "split": "test",
+  "created_at": "2026-12-20T14:08:40+00:00",
+  "metrics": {
+    "macro_f1": 0.5546333427352396,
+    "accuracy": 0.6504201680672269,
+    "n": 595,
+    "per_class": {
+      "low": {
+        "precision": 0.7098976109215017,
+        "recall": 0.8813559322033898,
+        "f1": 0.7863894139886578,
+        "support": 236
+      },
+      "medium": {
+        "precision": 0.6333333333333333,
+        "recall": 0.5782608695652174,
+        "f1": 0.6045454545454545,
+        "support": 230
+      },
+      "high": {
+        "precision": 0.5263157894736842,
+        "recall": 0.35294117647058826,
+        "f1": 0.4225352112676056,
+        "support": 85
+      },
+      "critical": {
+        "precision": 0.45714285714285713,
+        "recall": 0.36363636363636365,
+        "f1": 0.4050632911392405,
+        "support": 44
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "matrix": [
+        [
+          208,
+          23,
+          5,
+          0
+        ],
+        [
+          72,
+          133,
+          12,
+          13
+        ],
+        [
+          8,
+          41,
+          30,
+          6
+        ],
+        [
+          5,
+          13,
+          10,
+          16
+        ]
+      ]
+    }
+  },
+  "ablation": {
+    "without_rules": {
+      "macro_f1": 0.5190474047240704,
+      "accuracy": 0.6588235294117647,
+      "n": 595,
+      "per_class": {
+        "low": {
+          "precision": 0.7084745762711865,
+          "recall": 0.885593220338983,
+          "f1": 0.7871939736346516,
+          "support": 236
+        },
+        "medium": {
+          "precision": 0.6347826086956522,
+          "recall": 0.6347826086956522,
+          "f1": 0.6347826086956522,
+          "support": 230
+        },
+        "high": {
+          "precision": 0.49206349206349204,
+          "recall": 0.36470588235294116,
+          "f1": 0.4189189189189189,
+          "support": 85
+        },
+        "critical": {
+          "precision": 0.8571428571428571,
+          "recall": 0.13636363636363635,
+          "f1": 0.23529411764705882,
+          "support": 44
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "matrix": [
+          [
+            209,
+            24,
+            3,
+            0
+          ],
+          [
+            72,
+            146,
+            11,
+            1
+          ],
+          [
+            8,
+            46,
+            31,
+            0
+          ],
+          [
+            6,
+            14,
+            18,
+            6
+          ]
+        ]
+      }
+    },
+    "with_rules": {
+      "macro_f1": 0.5546333427352396,
+      "accuracy": 0.6504201680672269,
+      "n": 595,
+      "per_class": {
+        "low": {
+          "precision": 0.7098976109215017,
+          "recall": 0.8813559322033898,
+          "f1": 0.7863894139886578,
+          "support": 236
+        },
+        "medium": {
+          "precision": 0.6333333333333333,
+          "recall": 0.5782608695652174,
+          "f1": 0.6045454545454545,
+          "support": 230
+        },
+        "high": {
+          "precision": 0.5263157894736842,
+          "recall": 0.35294117647058826,
+          "f1": 0.4225352112676056,
+          "support": 85
+        },
+        "critical": {
+          "precision": 0.45714285714285713,
+          "recall": 0.36363636363636365,
+          "f1": 0.4050632911392405,
+          "support": 44
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "matrix": [
+          [
+            208,
+            23,
+            5,
+            0
+          ],
+          [
+            72,
+            133,
+            12,
+            13
+          ],
+          [
+            8,
+            41,
+            30,
+            6
+          ],
+          [
+            5,
+            13,
+            10,
+            16
+          ]
+        ]
+      }
+    },
+    "delta_macro_f1": 0.03558593801116916,
+    "n_changed": 32,
+    "n_fixed": 11,
+    "n_broken": 16,
+    "signals_fired": {
+      "repeat_contact": 18,
+      "urgent_request": 5,
+      "theft_or_loss": 7,
+      "total_outage": 1,
+      "fraud": 3
+    }
+  }
+}

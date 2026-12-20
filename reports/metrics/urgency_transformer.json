@@ -1,0 +1,402 @@
+{
+  "task": "urgency",
+  "model": "roberta-base",
+  "config": {
+    "task": "urgency",
+    "label_field": "urgency",
+    "model_type": "transformer",
+    "model_name": "roberta-base",
+    "use_context": true,
+    "max_length": 256,
+    "epochs": 5,
+    "lr": 2e-05,
+    "batch_size": 16,
+    "seed": 42,
+    "data_dir": "data/processed",
+    "output_dir": "models/urgency_transformer",
+    "metrics_path": "reports/metrics/urgency_transformer.json"
+  },
+  "seed": 42,
+  "git_commit": "6360a259b29943238eb6bb8669bd442142404cbf",
+  "split": "test",
+  "metrics": {
+    "macro_f1": 0.5190474047240704,
+    "weighted_f1": 0.6348551715333722,
+    "accuracy": 0.6588235294117647,
+    "n": 595,
+    "per_class": {
+      "critical": {
+        "precision": 0.8571428571428571,
+        "recall": 0.13636363636363635,
+        "f1": 0.23529411764705882,
+        "support": 44
+      },
+      "high": {
+        "precision": 0.49206349206349204,
+        "recall": 0.36470588235294116,
+        "f1": 0.4189189189189189,
+        "support": 85
+      },
+      "low": {
+        "precision": 0.7084745762711865,
+        "recall": 0.885593220338983,
+        "f1": 0.7871939736346516,
+        "support": 236
+      },
+      "medium": {
+        "precision": 0.6347826086956522,
+        "recall": 0.6347826086956522,
+        "f1": 0.6347826086956522,
+        "support": 230
+      }
+    },
+    "ece": 0.17610880557228534,
+    "mean_confidence": 0.8255942109252224,
+    "unseen_labels": []
+  },
+  "labels": [
+    "critical",
+    "high",
+    "low",
+    "medium"
+  ],
+  "confusion_matrix": [
+    [
+      6,
+      18,
+      6,
+      14
+    ],
+    [
+      0,
+      31,
+      8,
+      46
+    ],
+    [
+      0,
+      3,
+      209,
+      24
+    ],
+    [
+      1,
+      11,
+      72,
+      146
+    ]
+  ],
+  "train_size": 3315,
+  "train_label_distribution": {
+    "critical": 27,
+    "high": 242,
+    "low": 1928,
+    "medium": 1118
+  },
+  "val_metrics": {
+    "macro_f1": 0.6184462881634263,
+    "weighted_f1": 0.8079632403829868,
+    "accuracy": 0.8047016274864376,
+    "n": 553,
+    "per_class": {
+      "critical": {
+        "precision": 0.3333333333333333,
+        "recall": 0.25,
+        "f1": 0.2857142857142857,
+        "support": 4
+      },
+      "high": {
+        "precision": 0.5102040816326531,
+        "recall": 0.5952380952380952,
+        "f1": 0.5494505494505495,
+        "support": 42
+      },
+      "low": {
+        "precision": 0.9137931034482759,
+        "recall": 0.8520900321543409,
+        "f1": 0.8818635607321131,
+        "support": 311
+      },
+      "medium": {
+        "precision": 0.7298578199052133,
+        "recall": 0.7857142857142857,
+        "f1": 0.7567567567567568,
+        "support": 196
+      }
+    },
+    "ece": 0.04205934436584252,
+    "mean_confidence": 0.8361665756318711,
+    "unseen_labels": []
+  },
+  "analysis": {
+    "confusion_matrix_png": "/content/telecom-ticket-triage/reports/figures/cm_urgency_transformer.png",
+    "errors_csv": "/content/telecom-ticket-triage/reports/errors/urgency_transformer_errors.csv",
+    "per_class_csv": "/content/telecom-ticket-triage/reports/errors/urgency_transformer_per_class.csv",
+    "n_errors_written": 100,
+    "top_confusions": [
+      {
+        "true": "medium",
+        "pred": "low",
+        "count": 72
+      },
+      {
+        "true": "high",
+        "pred": "medium",
+        "count": 46
+      },
+      {
+        "true": "low",
+        "pred": "medium",
+        "count": 24
+      },
+      {
+        "true": "critical",
+        "pred": "high",
+        "count": 18
+      },
+      {
+        "true": "critical",
+        "pred": "medium",
+        "count": 14
+      },
+      {
+        "true": "medium",
+        "pred": "high",
+        "count": 11
+      },
+      {
+        "true": "high",
+        "pred": "low",
+        "count": 8
+      },
+      {
+        "true": "critical",
+        "pred": "low",
+        "count": 6
+      },
+      {
+        "true": "low",
+        "pred": "high",
+        "count": 3
+      },
+      {
+        "true": "medium",
+        "pred": "critical",
+        "count": 1
+      }
+    ]
+  },
+  "training": {
+    "labels": [
+      "critical",
+      "high",
+      "low",
+      "medium"
+    ],
+    "best_val_macro_f1": 0.6193766137631413,
+    "best_checkpoint": "/content/telecom-ticket-triage/models/urgency_transformer/checkpoints/checkpoint-1040",
+    "epochs_trained": 5.0,
+    "temperature": 1.55,
+    "log_history": [
+      {
+        "loss": 1.3759390258789062,
+        "grad_norm": 6.719529628753662,
+        "learning_rate": 9.423076923076923e-06,
+        "epoch": 0.2403846153846154,
+        "step": 50
+      },
+      {
+        "loss": 1.1446282958984375,
+        "grad_norm": 11.587149620056152,
+        "learning_rate": 1.903846153846154e-05,
+        "epoch": 0.4807692307692308,
+        "step": 100
+      },
+      {
+        "loss": 1.0868604278564453,
+        "grad_norm": 12.217572212219238,
+        "learning_rate": 1.903846153846154e-05,
+        "epoch": 0.7211538461538461,
+        "step": 150
+      },
+      {
+        "loss": 1.0186390686035156,
+        "grad_norm": 15.495247840881348,
+        "learning_rate": 1.7970085470085473e-05,
+        "epoch": 0.9615384615384616,
+        "step": 200
+      },
+      {
+        "eval_loss": 0.9382609128952026,
+        "eval_macro_f1": 0.396453147422063,
+        "eval_accuracy": 0.593128390596745,
+        "eval_runtime": 1.6576,
+        "eval_samples_per_second": 333.606,
+        "eval_steps_per_second": 10.859,
+        "epoch": 1.0,
+        "step": 208
+      },
+      {
+        "loss": 0.7948606109619141,
+        "grad_norm": 13.961782455444336,
+        "learning_rate": 1.6901709401709403e-05,
+        "epoch": 1.2019230769230769,
+        "step": 250
+      },
+      {
+        "loss": 0.7165690612792969,
+        "grad_norm": 11.84045696258545,
+        "learning_rate": 1.5833333333333333e-05,
+        "epoch": 1.4423076923076923,
+        "step": 300
+      },
+      {
+        "loss": 0.5557748031616211,
+        "grad_norm": 20.47977066040039,
+        "learning_rate": 1.4764957264957267e-05,
+        "epoch": 1.6826923076923077,
+        "step": 350
+      },
+      {
+        "loss": 0.8813784790039062,
+        "grad_norm": 19.95985984802246,
+        "learning_rate": 1.3696581196581199e-05,
+        "epoch": 1.9230769230769231,
+        "step": 400
+      },
+      {
+        "eval_loss": 0.7077623605728149,
+        "eval_macro_f1": 0.5221388759198278,
+        "eval_accuracy": 0.7902350813743219,
+        "eval_runtime": 1.6573,
+        "eval_samples_per_second": 333.683,
+        "eval_steps_per_second": 10.861,
+        "epoch": 2.0,
+        "step": 416
+      },
+      {
+        "loss": 0.6298159408569336,
+        "grad_norm": 16.837228775024414,
+        "learning_rate": 1.2628205128205129e-05,
+        "epoch": 2.1634615384615383,
+        "step": 450
+      },
+      {
+        "loss": 0.5078284454345703,
+        "grad_norm": 24.4066219329834,
+        "learning_rate": 1.155982905982906e-05,
+        "epoch": 2.4038461538461537,
+        "step": 500
+      },
+      {
+        "loss": 0.5056954956054688,
+        "grad_norm": 8.711268424987793,
+        "learning_rate": 1.0491452991452993e-05,
+        "epoch": 2.644230769230769,
+        "step": 550
+      },
+      {
+        "loss": 0.5522193145751954,
+        "grad_norm": 93.56755065917969,
+        "learning_rate": 9.423076923076923e-06,
+        "epoch": 2.8846153846153846,
+        "step": 600
+      },
+      {
+        "eval_loss": 0.7313260436058044,
+        "eval_macro_f1": 0.6126097248643527,
+        "eval_accuracy": 0.810126582278481,
+        "eval_runtime": 1.6433,
+        "eval_samples_per_second": 336.516,
+        "eval_steps_per_second": 10.954,
+        "epoch": 3.0,
+        "step": 624
+      },
+      {
+        "loss": 0.47667125701904295,
+        "grad_norm": 42.55861282348633,
+        "learning_rate": 8.354700854700855e-06,
+        "epoch": 3.125,
+        "step": 650
+      },
+      {
+        "loss": 0.37334182739257815,
+        "grad_norm": 35.184261322021484,
+        "learning_rate": 7.286324786324786e-06,
+        "epoch": 3.3653846153846154,
+        "step": 700
+      },
+      {
+        "loss": 0.3193310546875,
+        "grad_norm": 13.741095542907715,
+        "learning_rate": 6.217948717948718e-06,
+        "epoch": 3.605769230769231,
+        "step": 750
+      },
+      {
+        "loss": 0.37529354095458983,
+        "grad_norm": 20.22873878479004,
+        "learning_rate": 5.149572649572649e-06,
+        "epoch": 3.8461538461538463,
+        "step": 800
+      },
+      {
+        "eval_loss": 1.0026382207870483,
+        "eval_macro_f1": 0.5933812988139598,
+        "eval_accuracy": 0.8137432188065099,
+        "eval_runtime": 1.7245,
+        "eval_samples_per_second": 320.673,
+        "eval_steps_per_second": 10.438,
+        "epoch": 4.0,
+        "step": 832
+      },
+      {
+        "loss": 0.25624258041381837,
+        "grad_norm": 21.039554595947266,
+        "learning_rate": 4.081196581196581e-06,
+        "epoch": 4.086538461538462,
+        "step": 850
+      },
+      {
+        "loss": 0.20434516906738281,
+        "grad_norm": 10.930959701538086,
+        "learning_rate": 3.012820512820513e-06,
+        "epoch": 4.326923076923077,
+        "step": 900
+      },
+      {
+        "loss": 0.24102149963378905,
+        "grad_norm": 20.600780487060547,
+        "learning_rate": 1.944444444444445e-06,
+        "epoch": 4.5673076923076925,
+        "step": 950
+      },
+      {
+        "loss": 0.21388940811157225,
+        "grad_norm": 6.274894714355469,
+        "learning_rate": 8.760683760683761e-07,
+        "epoch": 4.8076923076923075,
+        "step": 1000
+      },
+      {
+        "eval_loss": 0.9109532833099365,
+        "eval_macro_f1": 0.6193766137631413,
+        "eval_accuracy": 0.8065099457504521,
+        "eval_runtime": 1.7178,
+        "eval_samples_per_second": 321.925,
+        "eval_steps_per_second": 10.479,
+        "epoch": 5.0,
+        "step": 1040
+      },
+      {
+        "train_runtime": 286.8466,
+        "train_samples_per_second": 57.784,
+        "train_steps_per_second": 3.626,
+        "total_flos": 1627830010814904.0,
+        "train_loss": 0.5977850437164307,
+        "epoch": 5.0,
+        "step": 1040
+      }
+    ]
+  }
+}

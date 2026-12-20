@@ -1,0 +1,30 @@
+{
+  "task": "latency",
+  "model": "p3_cpu",
+  "config": {
+    "threads": 2,
+    "n": 100
+  },
+  "seed": 42,
+  "git_commit": "6360a259b29943238eb6bb8669bd442142404cbf",
+  "split": "test",
+  "created_at": "2026-12-20T14:09:05+00:00",
+  "metrics": {
+    "ner_rules": {
+      "p50_ms": 0.4,
+      "p95_ms": 0.8
+    },
+    "ner_roberta_cpu": {
+      "p50_ms": 127.7,
+      "p95_ms": 621.6
+    },
+    "attributes_tfidf": {
+      "p50_ms": 6.5,
+      "p95_ms": 7.6
+    },
+    "attributes_transformer_cpu": {
+      "p50_ms": 21.6,
+      "p95_ms": 27.2
+    }
+  }
+}

@@ -33,9 +33,9 @@
     }
   },
   "seed": 42,
-  "git_commit": "9559f58ddd05c7b40b1de740a1a700fba17f45bd",
+  "git_commit": "6360a259b29943238eb6bb8669bd442142404cbf",
   "split": "test",
-  "created_at": "2026-12-20T13:16:28+00:00",
+  "created_at": "2026-12-20T14:00:46+00:00",
   "metrics": {
     "macro_f1": 0.8229379848023916,
     "accuracy": 0.8100840336134454,

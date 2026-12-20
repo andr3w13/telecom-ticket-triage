@@ -29,6 +29,8 @@ mkdir -p models
 cp -r /tmp/p2/p2_classification/models/intent_transformer /tmp/p2/p2_classification/models/sub_intent_transformer models/
 ```
 
+**Sentiment / urgency (P3).** RoBERTa-base: [папка p3 на Drive](https://drive.google.com/drive/folders/1Pk-HNPrpwoOQmlEv2NuQFWTdJfypnuiK?usp=sharing), подпапки `models/sentiment_transformer` и `models/urgency_transformer` положить в `models/` репозитория. Без них (или без torch) используются TF-IDF-модели из `python -m triage.cli train-attributes`.
+
 Пути `models/intent_transformer` и `models/sub_intent_transformer` указаны в `configs/models/classification.yaml`. Для RoBERTa нужен `torch` (CPU-сборки достаточно).
 
 ## Подход
