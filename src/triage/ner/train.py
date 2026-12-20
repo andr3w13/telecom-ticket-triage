@@ -77,17 +77,25 @@ def _build_compute_metrics(id2label: dict[int, str]):
     return compute_metrics
 
 
-def _training_args(cfg: dict, output_dir: Path, use_fp16: bool):
+def _training_args(cfg: dict, output_dir: Path, use_fp16: bool, n_train: int):
+    import inspect
+    import math
+
     from transformers import TrainingArguments
+
+    batch_size = int(cfg.get("batch_size", 16))
+    epochs = float(cfg.get("epochs", 8))
+    # transformers 5.x removed warmup_ratio: pass warmup as steps (works in 4.x and 5.x)
+    warmup_steps = int(float(cfg.get("warmup_ratio", 0.1)) * math.ceil(n_train / batch_size) * epochs)
 
     kwargs: dict[str, Any] = dict(
         output_dir=str(output_dir / "checkpoints"),
         learning_rate=float(cfg.get("lr", 5e-5)),
-        per_device_train_batch_size=int(cfg.get("batch_size", 16)),
-        per_device_eval_batch_size=int(cfg.get("batch_size", 16)) * 2,
-        num_train_epochs=float(cfg.get("epochs", 8)),
+        per_device_train_batch_size=batch_size,
+        per_device_eval_batch_size=batch_size * 2,
+        num_train_epochs=epochs,
         weight_decay=float(cfg.get("weight_decay", 0.01)),
-        warmup_ratio=float(cfg.get("warmup_ratio", 0.1)),
+        warmup_steps=warmup_steps,
         save_strategy="epoch",
         save_total_limit=1,
         load_best_model_at_end=True,
@@ -98,10 +106,10 @@ def _training_args(cfg: dict, output_dir: Path, use_fp16: bool):
         report_to="none",
         seed=int(cfg.get("seed", 42)),
     )
-    try:  # transformers >= 4.41 renamed evaluation_strategy -> eval_strategy
-        return TrainingArguments(eval_strategy="epoch", **kwargs)
-    except TypeError:
-        return TrainingArguments(evaluation_strategy="epoch", **kwargs)
+    # transformers >= 4.41 renamed evaluation_strategy -> eval_strategy (old name removed in 5.x)
+    params = inspect.signature(TrainingArguments.__init__).parameters
+    key = "eval_strategy" if "eval_strategy" in params else "evaluation_strategy"
+    return TrainingArguments(**{key: "epoch"}, **kwargs)
 
 
 # --------------------------------------------------------------------------- training
@@ -153,7 +161,7 @@ def train_ner(cfg: dict) -> dict:
 
     trainer = Trainer(
         model=model,
-        args=_training_args(cfg, output_dir, use_fp16),
+        args=_training_args(cfg, output_dir, use_fp16, len(train_ds)),
         train_dataset=train_ds,
         eval_dataset=val_ds,
         data_collator=DataCollatorForTokenClassification(tokenizer),
