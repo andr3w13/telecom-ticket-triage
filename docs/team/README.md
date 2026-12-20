@@ -56,12 +56,14 @@
 | Модель | test | val (silver) |
 |---|---|---|
 | intent TF-IDF + LogReg | 0.62 | 0.69 |
+| intent RoBERTa (P2) | 0.68 | 0.72 |
 | sub-intent TF-IDF + LogReg | 0.48 | 0.52 |
+| sub-intent RoBERTa (P2) | 0.52 | 0.53 |
 | sentiment TF-IDF | 0.82 | 0.86 |
 | urgency TF-IDF | 0.43 | 0.60 |
 | NER rules (entity F1) | 0.63 | 0.31 |
 
-RoBERTa на test ещё не прогнана: локально нет torch, это делается в Colab.
+RoBERTa прогнана на test в Colab (`error-analysis --split test`), сводка лежит в `reports/metrics/classification_test.json`. Чаще всего модель путает payment → billing (9 случаев), roaming → plan_change (7), plan_change → billing (7) и mobile_data → digital_services (7).
 
 ## Порядок работ
 
