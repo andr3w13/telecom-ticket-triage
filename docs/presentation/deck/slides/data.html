@@ -1,0 +1,17 @@
+<section id="data" class="alt" data-transition="fade">
+<p class="eyebrow">P1 · Данные</p>
+<h2>200 000 диалогов и ни одной метки</h2>
+<div class="body" style="flex-direction:column;gap:24px;">
+<div class="row">
+<div class="card rise" style="flex:1;"><p class="num">200 000</p><p class="num-note">синтетических диалогов, talkmap, MIT</p></div>
+<div class="card rise d1" style="flex:1;"><p class="num">3.73 млн</p><p class="num-note">реплик, английский, много шума</p></div>
+<div class="card rise d2" style="flex:1;"><p class="num">4 500</p><p class="num-note">реплик клиента из 2 500 диалогов</p></div>
+<div class="card rise d3" style="flex:1;"><p class="num">16 / 47</p><p class="num-note">intent / sub-intent в таксономии</p></div>
+</div>
+<div class="row">
+<div class="card rise d4" style="flex:1;"><h3>Единица разметки</h3><p>Реплика клиента и до трёх предыдущих реплик. Приветствия и «my PIN is…» отфильтрованы. Выборка стратифицирована по предварительной теме, чтобы не потерять редкие классы.</p></div>
+<div class="card rise d5" style="flex:1;"><h3>Таксономия после EDA</h3><p>Классические темы покрывают только около 40% диалогов. Добавили equipment, digital_services, security_fraud. Убрали number_porting: в корпусе он не встретился.</p></div>
+</div>
+</div>
+<aside>P1. Датасет — 200 тысяч синтетических диалогов вымышленного оператора Union Mobile, почти 4 миллиона реплик, и в нём нет никакой разметки. Текст шумный: опечатки, обрывы, агенты иногда противоречат себе. Единицей мы взяли реплику клиента вместе с тремя предыдущими репликами, потому что «нет, всё ещё не работает» без контекста не классифицируется. После EDA оказалось, что классические телеком-темы — это только около 40% корпуса, а остальное — оборудование, страховка, цифровые сервисы, мошенничество. Поэтому таксономию расширили до 16 тем и 47 подтем, а номер-портинг убрали, потому что его в корпусе нет.</aside>
+</section>

@@ -1,0 +1,35 @@
+<section id="routing" class="alt" data-transition="fade">
+<p class="eyebrow">P3 · Маршрутизация</p>
+<h2>Очередь по теме, приоритет по срочности</h2>
+<div class="body">
+<div class="col">
+<div class="card rise">
+<p class="card-label">Срочность → приоритет и SLA</p>
+<table class="tbl">
+<tr><th>Urgency</th><th>Приоритет</th><th class="r">SLA</th></tr>
+<tr><td>critical</td><td class="m">P1</td><td class="r m">15 мин</td></tr>
+<tr><td>high</td><td class="m">P2</td><td class="r m">1 ч</td></tr>
+<tr><td>medium</td><td class="m">P3</td><td class="r m">4 ч</td></tr>
+<tr><td>low</td><td class="m">P4</td><td class="r m">24 ч</td></tr>
+</table>
+</div>
+</div>
+<div class="col wide">
+<div class="card rise d1">
+<p class="card-label">Тема → очередь (12 очередей)</p>
+<table class="tbl compact">
+<tr><td class="m">network_coverage, call_quality</td><td class="m">L1_network</td></tr>
+<tr><td class="m">mobile_data, messaging</td><td class="m">L1_data</td></tr>
+<tr><td class="m">billing, payment</td><td class="m">L1_billing</td></tr>
+<tr><td class="m">security_fraud, lost_stolen</td><td class="m hl">L2_security</td></tr>
+<tr><td class="muted">ещё 8 тем</td><td class="muted">по своей очереди L1</td></tr>
+</table>
+</div>
+<div class="card rise d2">
+<p class="card-label">Правила эскалации</p>
+<p>Потеря или кража — минимум critical. Critical переводится в L2-версию своей очереди (L1_data → L2_data). Негатив при high (уверенность ≥ 0.8) поднимает приоритет на ступень.</p>
+</div>
+</div>
+</div>
+<aside>P3. Маршрутизация — это не модель, а прозрачная таблица в конфиге, которую легко поменять под реальный контакт-центр. Тема определяет очередь, срочность — приоритет и SLA. Поверх этого три правила: потеря и кража телефона всегда критичны, всё критичное переходит в очередь второй линии той же темы, а сильный негатив при высокой срочности поднимает приоритет на одну ступень.</aside>
+</section>

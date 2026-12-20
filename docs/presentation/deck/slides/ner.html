@@ -1,0 +1,24 @@
+<section id="ner" data-transition="fade">
+<p class="eyebrow">P3 · Сущности</p>
+<h2>NER: правила обошли RoBERTa</h2>
+<div class="body">
+<div class="col">
+<div class="grid2">
+<div class="card flag rise"><p class="card-label">Правила</p><p class="num">0.64</p><p class="num-note">entity F1, strict</p><p class="val">p95 0.8 ms</p></div>
+<div class="card rise d1"><p class="card-label">RoBERTa-base</p><p class="num">0.41</p><p class="num-note">entity F1, strict</p><p class="val">p95 622 ms на CPU</p></div>
+</div>
+<p class="small">7 типов: SERVICE, DEVICE, TIME_PERIOD, LOCATION, AMOUNT, NETWORK_TECH, PLAN. Правила: precision 0.61, recall 0.67.</p>
+</div>
+<div class="col">
+<div class="card rise d2">
+<p class="card-label">Почему так вышло</p>
+<ul class="plain">
+<li>Модель училась на сущностях из silver, а две LLM совпадают по ним всего на 0.39 F1.</li>
+<li>Правила (regex и словари) написаны по тем же гайдлайнам, по которым размечен test.</li>
+<li>Правила работают в сотни раз быстрее и не требуют весов.</li>
+</ul>
+</div>
+</div>
+</div>
+<aside>P3. Для сущностей мы сделали два варианта: правила на регулярных выражениях и словарях и дообученную RoBERTa для token classification. Ожидали, что модель выиграет, но вышло наоборот: 0.64 у правил против 0.41 у модели. Модель училась на сущностях, которые разметила Qwen, а там больше всего шума: две LLM совпадают по сущностям только на 0.39. Правила же написаны прямо по гайдлайнам. Плюс правила работают меньше миллисекунды. Поэтому в итоговом пайплайне NER на правилах.</aside>
+</section>

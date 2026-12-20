@@ -1,0 +1,33 @@
+<section id="labeling" class="alt" data-transition="fade">
+<p class="eyebrow">P1 · Разметка</p>
+<h2>Две LLM-разметки и 50 строк от человека</h2>
+<div class="body">
+<div class="col">
+<div class="card rise">
+<p class="card-label">Silver · train и val</p>
+<p class="val">Qwen2.5-7B-Instruct, 4-bit, JSON-схема и гайдлайны</p>
+<p>4 463 реплики → train 3 315, val 553. Сплит строго по conversation_id, seed 42.</p>
+</div>
+<div class="card flag rise d1">
+<p class="card-label">Test · 595 реплик из других диалогов</p>
+<p class="val">50 проверил человек, 545 вслепую разметил Claude Opus 5.5</p>
+<p>Командную разметку не успели. Claude не видел ответов Qwen, источник строки записан в данных.</p>
+</div>
+</div>
+<div class="col">
+<div class="card rise d2">
+<p class="card-label">Согласие Qwen и Claude на 595 строках</p>
+<table class="tbl compact">
+<tr><th>Поле</th><th class="r">κ Коэна</th></tr>
+<tr><td>intent</td><td class="r m">0.67</td></tr>
+<tr><td>sub-intent</td><td class="r m">0.55</td></tr>
+<tr><td>sentiment</td><td class="r m">0.73</td></tr>
+<tr><td>urgency</td><td class="r m">0.41</td></tr>
+<tr><td>сущности, strict F1</td><td class="r m">0.39</td></tr>
+</table>
+</div>
+<p><span class="strong">Вывод:</span> потолок качества задаёт согласие разметок. Сами разметчики совпадают по intent только в 70% случаев.</p>
+</div>
+</div>
+<aside>P1. Разметки не было, поэтому делали её в два слоя. Обучающую часть разметила Qwen 7B по JSON-схеме и нашим гайдлайнам — это silver. Тестовую часть мы планировали разметить всей командой вручную и посчитать каппу между людьми. Честно: не успели. Человек проверил 50 строк, а остальные 545 вслепую, не видя ответов Qwen, разметила вторая, более сильная модель — Claude — по тем же гайдлайнам. Это записано в данных у каждой строки. Справа — насколько две модели согласны между собой. По теме каппа 0.67, по срочности 0.41, по сущностям ещё ниже. Это важно для всех следующих цифр: модель, обученная на разметке Qwen, не может стабильно попадать в разметку Claude выше этого уровня.</aside>
+</section>

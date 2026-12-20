@@ -1,0 +1,27 @@
+<section id="generation" class="alt" data-transition="fade">
+<p class="eyebrow">P5 · Генерация черновика</p>
+<h2>Черновик: только то, что подтверждают статьи</h2>
+<div class="body">
+<div class="col">
+<div class="card rise">
+<p class="card-label">Как работает</p>
+<ol class="plain">
+<li>Qwen2.5-7B (4-bit) пишет ответ по трём лучшим статьям и ставит ссылки [KB-xxx].</li>
+<li>NLI-модель deberta-v3 проверяет каждое предложение по статьям.</li>
+<li>Неподтверждённое вырезается. Если таких больше трети — отказ.</li>
+<li>Нет статей или модель сама ответила «нет данных» — отказ и совет эскалировать на L2.</li>
+</ol>
+</div>
+</div>
+<div class="col">
+<div class="grid2">
+<div class="card rise d1"><p class="card-label">Refusal recall</p><p class="num">1.00</p><p class="num-note">все неотвечаемые отклонены</p></div>
+<div class="card rise d2"><p class="card-label">Refusal precision</p><p class="num">0.83</p><p class="num-note">иногда отказ без нужды</p></div>
+<div class="card rise d3"><p class="card-label">Citation accuracy</p><p class="num">1.00</p><p class="num-note">ссылки ведут на нужные статьи</p></div>
+<div class="card rise d4"><p class="card-label">Groundedness</p><p class="num">1.00</p><p class="num-note">0.73 до вырезания</p></div>
+</div>
+<p class="small">Test: 45 запросов (20 с ответом, 25 без), отдельная база из 12 статей.</p>
+</div>
+</div>
+<aside>P5. Черновик пишет открытая модель Qwen2.5-7B в 4-bit, она помещается в T4 в Colab. Модель видит три лучшие статьи и обязана ссылаться на них. Затем NLI-модель проверяет каждое предложение: следует ли оно из статей. Неподтверждённые предложения вырезаются, а если их больше трети, черновик не выдаётся. Результат: все 25 неотвечаемых запросов отклонены, ссылки всегда верные. Сырые ответы модели были полностью подтверждены в 73% случаев, после вырезания — в 100%. Оговорка: генерацию мы оценивали на отдельной маленькой базе из 12 статей, а не на всех 120 статьях вместе с поиском P4.</aside>
+</section>

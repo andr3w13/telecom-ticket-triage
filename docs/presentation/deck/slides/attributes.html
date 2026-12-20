@@ -1,0 +1,26 @@
+<section id="attributes" class="alt" data-transition="fade">
+<p class="eyebrow">P3 · Тональность и срочность</p>
+<h2>Sentiment выше цели, urgency отстаёт</h2>
+<div class="body">
+<div class="col">
+<div class="card rise"><p class="card-label">Sentiment · RoBERTa</p><p class="num">0.85</p><p class="num-note">macro-F1 на test, цель 0.75, TF-IDF 0.82</p></div>
+<div class="card rise d1"><p class="card-label">Urgency · RoBERTa</p><p class="num">0.52</p><p class="num-note">macro-F1 на test, цель 0.75, TF-IDF 0.43</p></div>
+</div>
+<div class="col wide">
+<div class="card rise d2">
+<p class="card-label">Почему urgency низкая</p>
+<p>В silver-разметке Qwen класс <span class="strong">critical</span> встречается реже 1%, в test около 7%. Модели почти не видели примеров кражи, мошенничества и полной потери связи.</p>
+</div>
+<div class="card rise d3">
+<p class="card-label">Абляция: правила-сигналы для critical</p>
+<table class="tbl compact">
+<tr><th>Сплит</th><th class="r">Без правил</th><th class="r">С правилами</th><th class="r">Разница</th></tr>
+<tr><td>val</td><td class="r m">0.618</td><td class="r m">0.576</td><td class="r m no">−0.042</td></tr>
+<tr><td>test</td><td class="r m">0.519</td><td class="r m">0.555</td><td class="r m yes">+0.036</td></tr>
+</table>
+<p class="small">Решали по val, поэтому правила выключены. Подбирать что-либо на test нельзя.</p>
+</div>
+</div>
+</div>
+<aside>P3. Тональность получилась хорошо: 0.85 при цели 0.75. Срочность — 0.52. Причина в данных: Qwen при разметке почти не ставил critical, меньше одного процента, а в тесте таких примеров около семи процентов. Мы попробовали добавить правила: кража, мошенничество, повторное обращение поднимают срочность до critical. На валидации правила ухудшили качество на 4 пункта, на тесте улучшили бы на 3.6. Мы выбираем по валидации, поэтому правила выключены. Включи мы их, глядя на тест, цифра на тесте выросла бы, но перестала бы что-то значить.</aside>
+</section>

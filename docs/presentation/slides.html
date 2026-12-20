@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Telecom Ticket Triage — защита</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body{margin:0;background:#2a2f3a;display:flex;flex-direction:column;align-items:center;gap:32px;padding:32px 0}
+body>section{width:1920px;height:1080px;overflow:hidden;position:relative;flex:none;zoom:0.5}
+@media (min-width:1900px){body>section{zoom:0.9}}
+aside{display:none}
+:root {
+  --dark: #14213D;
+  --light: #F7F6F2;
+  --light2: #ECEAE3;
+  --paper: #FBFBF8;
+  --accent: #F2994A;
+  --accent-ink: #B04A12;
+  --blue: #3A6EA5;
+  --ink: #4A5568;
+  --ink-dark: #C9D3E3;
+  --line: #D5D2C8;
+  --track: #E3E0D7;
+}
+
+section {
+  padding: 128px;
+  box-sizing: border-box;
+  background: var(--light);
+  color: var(--dark);
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 30px;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+}
+section.alt { background: var(--light2); }
+section.dark { background: var(--dark); color: var(--light); }
+
+h1, h2, h3 { font-family: 'Rubik', Arial, sans-serif; margin: 0; color: var(--dark); }
+section.dark h1, section.dark h2, section.dark h3 { color: var(--light); }
+h1 { font-size: 104px; font-weight: 700; line-height: 1.05; }
+h2 { font-size: 56px; font-weight: 600; line-height: 1.12; }
+h3 { font-size: 30px; font-weight: 600; line-height: 1.25; }
+p { margin: 0; font-size: 30px; line-height: 1.4; color: var(--ink); }
+section.dark p { color: var(--ink-dark); }
+
+.eyebrow {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 24px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin-bottom: 16px;
+}
+section.dark .eyebrow { color: var(--accent); }
+section .mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+section .small { font-size: 24px; }
+section .strong { color: var(--dark); font-weight: 600; }
+section.dark .strong { color: var(--light); }
+section .hl { color: var(--accent-ink); font-weight: 600; }
+section.dark .hl { color: var(--accent); }
+
+.lead { margin-top: 24px; max-width: 1500px; }
+
+/* layout */
+.body { flex: 1; display: flex; gap: 48px; margin-top: 48px; min-height: 0; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.col.wide { flex: 1.5; }
+.row { display: flex; gap: 24px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+
+/* cards */
+.card {
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 24px 32px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+section.alt .card { background: var(--light); }
+.card.ink { background: var(--dark); border-color: var(--dark); }
+.card.ink p { color: var(--ink-dark); }
+.card.ink .card-label { color: var(--accent); }
+.card.ink .say { color: var(--light); }
+.card.flag { border-color: var(--accent-ink); }
+.card .card-label {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 24px;
+  color: var(--accent-ink);
+  letter-spacing: 0.04em;
+}
+.card .val { font-size: 30px; color: var(--dark); font-weight: 600; line-height: 1.3; }
+.card .num { font-family: 'Rubik', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1; color: var(--dark); }
+.card .num-note { font-size: 24px; color: var(--ink); }
+.card .say { font-size: 40px; line-height: 1.3; font-family: 'JetBrains Mono', 'Courier New', monospace; }
+
+/* tables */
+.tbl { border-collapse: collapse; width: 100%; }
+.tbl th {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  text-align: left;
+  padding: 10px 16px;
+  border-bottom: 2px solid var(--dark);
+}
+.tbl td { font-size: 28px; color: var(--dark); padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.tbl.compact td { font-size: 24px; padding: 8px 16px; }
+.tbl td.r, .tbl th.r { text-align: right; }
+.tbl td.m { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+.tbl td.muted { color: var(--ink); }
+.tbl td.yes { color: #2F6B3A; font-weight: 600; }
+.tbl td.no { color: var(--accent-ink); font-weight: 600; }
+
+/* bars */
+.bars { display: flex; flex-direction: column; gap: 18px; }
+.bar-row { display: flex; align-items: center; gap: 20px; }
+.bar-row .bar-name { width: 330px; font-size: 24px; color: var(--dark); }
+.bar-track { flex: 1; height: 40px; background: var(--track); border-radius: 6px; position: relative; }
+.bar-fill { height: 40px; background: var(--blue); border-radius: 6px; }
+.bar-fill.hi { background: var(--accent-ink); }
+.bar-row .bar-val { width: 110px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; color: var(--dark); text-align: right; }
+.bar-row .bar-val.hi { color: var(--accent-ink); font-weight: 600; }
+
+.source { font-size: 24px; color: var(--ink); margin-top: 24px; }
+section.dark .source { color: var(--ink-dark); }
+
+ul.plain, ol.plain { margin: 0; padding-left: 36px; }
+ul.plain li, ol.plain li { font-size: 30px; color: var(--ink); margin-bottom: 12px; line-height: 1.35; }
+
+/* cover */
+section.cover { justify-content: center; }
+.cover-foot { position: absolute; left: 128px; bottom: 96px; width: 1664px; display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
+.cover-foot p { font-size: 24px; }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+.rise { animation: rise 0.5s ease-out both; }
+.d1 { animation-delay: 0.1s; }
+.d2 { animation-delay: 0.2s; }
+.d3 { animation-delay: 0.3s; }
+.d4 { animation-delay: 0.4s; }
+.d5 { animation-delay: 0.5s; }
+
+</style></head><body>
+<section id="cover" class="dark cover" data-transition="fade">
+<p class="eyebrow">Хакатон МИФИ · защита проекта</p>
+<h1>Intelligent Telecom<br>Support Ticket Triage</h1>
+<p class="lead">На входе — сообщение клиента оператора связи. На выходе — тема, срочность, сущности, маршрут, статьи базы знаний и черновик ответа для агента.</p>
+<div class="cover-foot">
+<p>Команда: [P1 — имя] · [P2 — имя] · [P3 — имя] · [P4 — имя] · [P5 — имя]</p>
+<p class="mono">github.com/andr3w13/telecom-ticket-triage</p>
+</div>
+<aside>P1. Здравствуйте, мы команда [название]. Наш проект — автоматическая сортировка обращений в поддержку оператора связи. Система читает сообщение клиента и сразу говорит агенту: о чём обращение, насколько срочно, в какую очередь его отправить, какие статьи базы знаний помогут, и предлагает черновик ответа со ссылками на эти статьи. Дальше расскажем, как мы это сделали без единой готовой метки в данных, какие получились цифры и где система пока не дотягивает.</aside>
+</section>
+
+<section id="task" data-transition="fade">
+<p class="eyebrow">P1 · Задача</p>
+<h2>Одно сообщение — шесть подсказок для агента</h2>
+<div class="body">
+<div class="col">
+<div class="card ink rise">
+<p class="card-label">Клиент пишет</p>
+<p class="say">my internet has been super slow since monday on my iphone 13</p>
+</div>
+<p class="small">Реальный вывод системы на этом сообщении: разбор занял 432 ms на ноутбуке без GPU. Черновик здесь собран в режиме без LLM, из текста статьи.</p>
+</div>
+<div class="col wide">
+<div class="grid2">
+<div class="card rise d1"><p class="card-label">Тема</p><p class="val">mobile_data / slow_speed</p></div>
+<div class="card rise d1"><p class="card-label">Тон и срочность</p><p class="val">negative · medium</p></div>
+<div class="card rise d2"><p class="card-label">Сущности</p><p class="val">internet · monday · iphone 13</p></div>
+<div class="card rise d2"><p class="card-label">Маршрут</p><p class="val">L1_data · P3 · SLA 4 ч</p></div>
+<div class="card rise d3"><p class="card-label">Статьи базы знаний</p><p class="val">KB-016 Slow mobile data speeds</p></div>
+<div class="card rise d3"><p class="card-label">Черновик ответа</p><p class="val">«Check whether the high-speed allowance is used up [KB-016]»</p></div>
+</div>
+</div>
+</div>
+<aside>P1. Вот что делает система на одном примере. Клиент пишет, что интернет на iPhone тормозит с понедельника. Система определяет тему — мобильный интернет, низкая скорость. Тон негативный, срочность средняя. Находит сущности: услугу, время, устройство. Отправляет в очередь L1_data с приоритетом P3 и SLA четыре часа. Подбирает статьи базы знаний и пишет черновик ответа, где у каждого предложения есть ссылка на статью. Если подходящей статьи нет, черновик не выдаётся, и система советует передать обращение на вторую линию.</aside>
+</section>
+
+<section id="pipeline" data-transition="fade">
+<p class="eyebrow">P1 · Архитектура</p>
+<h2>Шесть модулей собирают один TriageResult</h2>
+<div class="body" style="flex-direction:column;gap:24px;">
+<table class="tbl compact">
+<tr><th>Модуль</th><th>Что отдаёт</th><th>Чем</th><th>Кто</th></tr>
+<tr><td class="m">classification</td><td>intent, sub-intent и уверенность</td><td class="muted">RoBERTa-base; sub-intent только внутри своего intent</td><td class="m">P2</td></tr>
+<tr><td class="m">attributes</td><td>sentiment, urgency</td><td class="muted">RoBERTa-base</td><td class="m">P3</td></tr>
+<tr><td class="m">ner</td><td>7 типов сущностей</td><td class="muted">regex + словари (газеттиры)</td><td class="m">P3</td></tr>
+<tr><td class="m">routing</td><td>очередь, приоритет, SLA</td><td class="muted">таблица в configs/routing.yaml</td><td class="m">P3</td></tr>
+<tr><td class="m">retrieval</td><td>топ-5 статей из 120</td><td class="muted">BM25 + bge-base, слияние RRF, буст по intent</td><td class="m">P4</td></tr>
+<tr><td class="m">generation</td><td>черновик с [KB-xxx] или отказ</td><td class="muted">Qwen2.5-7B в 4-bit + NLI-проверка предложений</td><td class="m">P5</td></tr>
+</table>
+<p class="small">Вход: реплика клиента и до трёх предыдущих реплик диалога; PIN, телефоны и номера карт маскируются. Каждый модуль загружается отдельно: если весов нет, включается запасной вариант, и демо не падает.</p>
+</div>
+<aside>P1. Система — это шесть независимых модулей с общим контрактом: у каждого есть load и predict, а на выходе собирается один объект TriageResult. Классификатор темы — RoBERTa, причём sub-intent выбирается только среди дочерних для предсказанного intent, чтобы не было пар вроде «роуминг / возврат денег». Тон и срочность — тоже RoBERTa. Сущности ищем правилами, дальше покажу почему. Маршрут — это таблица в конфиге. Поиск — гибрид BM25 и плотных эмбеддингов. Черновик пишет Qwen 7B, а отдельная NLI-модель проверяет каждое предложение. Если какой-то модуль не загрузился, пайплайн переключается на запасной вариант, поэтому демо работает даже без весов.</aside>
+</section>
+
+<section id="data" class="alt" data-transition="fade">
+<p class="eyebrow">P1 · Данные</p>
+<h2>200 000 диалогов и ни одной метки</h2>
+<div class="body" style="flex-direction:column;gap:24px;">
+<div class="row">
+<div class="card rise" style="flex:1;"><p class="num">200 000</p><p class="num-note">синтетических диалогов, talkmap, MIT</p></div>
+<div class="card rise d1" style="flex:1;"><p class="num">3.73 млн</p><p class="num-note">реплик, английский, много шума</p></div>
+<div class="card rise d2" style="flex:1;"><p class="num">4 500</p><p class="num-note">реплик клиента из 2 500 диалогов</p></div>
+<div class="card rise d3" style="flex:1;"><p class="num">16 / 47</p><p class="num-note">intent / sub-intent в таксономии</p></div>
+</div>
+<div class="row">
+<div class="card rise d4" style="flex:1;"><h3>Единица разметки</h3><p>Реплика клиента и до трёх предыдущих реплик. Приветствия и «my PIN is…» отфильтрованы. Выборка стратифицирована по предварительной теме, чтобы не потерять редкие классы.</p></div>
+<div class="card rise d5" style="flex:1;"><h3>Таксономия после EDA</h3><p>Классические темы покрывают только около 40% диалогов. Добавили equipment, digital_services, security_fraud. Убрали number_porting: в корпусе он не встретился.</p></div>
+</div>
+</div>
+<aside>P1. Датасет — 200 тысяч синтетических диалогов вымышленного оператора Union Mobile, почти 4 миллиона реплик, и в нём нет никакой разметки. Текст шумный: опечатки, обрывы, агенты иногда противоречат себе. Единицей мы взяли реплику клиента вместе с тремя предыдущими репликами, потому что «нет, всё ещё не работает» без контекста не классифицируется. После EDA оказалось, что классические телеком-темы — это только около 40% корпуса, а остальное — оборудование, страховка, цифровые сервисы, мошенничество. Поэтому таксономию расширили до 16 тем и 47 подтем, а номер-портинг убрали, потому что его в корпусе нет.</aside>
+</section>
+
+<section id="labeling" class="alt" data-transition="fade">
+<p class="eyebrow">P1 · Разметка</p>
+<h2>Две LLM-разметки и 50 строк от человека</h2>
+<div class="body">
+<div class="col">
+<div class="card rise">
+<p class="card-label">Silver · train и val</p>
+<p class="val">Qwen2.5-7B-Instruct, 4-bit, JSON-схема и гайдлайны</p>
+<p>4 463 реплики → train 3 315, val 553. Сплит строго по conversation_id, seed 42.</p>
+</div>
+<div class="card flag rise d1">
+<p class="card-label">Test · 595 реплик из других диалогов</p>
+<p class="val">50 проверил человек, 545 вслепую разметил Claude Opus 5.5</p>
+<p>Командную разметку не успели. Claude не видел ответов Qwen, источник строки записан в данных.</p>
+</div>
+</div>
+<div class="col">
+<div class="card rise d2">
+<p class="card-label">Согласие Qwen и Claude на 595 строках</p>
+<table class="tbl compact">
+<tr><th>Поле</th><th class="r">κ Коэна</th></tr>
+<tr><td>intent</td><td class="r m">0.67</td></tr>
+<tr><td>sub-intent</td><td class="r m">0.55</td></tr>
+<tr><td>sentiment</td><td class="r m">0.73</td></tr>
+<tr><td>urgency</td><td class="r m">0.41</td></tr>
+<tr><td>сущности, strict F1</td><td class="r m">0.39</td></tr>
+</table>
+</div>
+<p><span class="strong">Вывод:</span> потолок качества задаёт согласие разметок. Сами разметчики совпадают по intent только в 70% случаев.</p>
+</div>
+</div>
+<aside>P1. Разметки не было, поэтому делали её в два слоя. Обучающую часть разметила Qwen 7B по JSON-схеме и нашим гайдлайнам — это silver. Тестовую часть мы планировали разметить всей командой вручную и посчитать каппу между людьми. Честно: не успели. Человек проверил 50 строк, а остальные 545 вслепую, не видя ответов Qwen, разметила вторая, более сильная модель — Claude — по тем же гайдлайнам. Это записано в данных у каждой строки. Справа — насколько две модели согласны между собой. По теме каппа 0.67, по срочности 0.41, по сущностям ещё ниже. Это важно для всех следующих цифр: модель, обученная на разметке Qwen, не может стабильно попадать в разметку Claude выше этого уровня.</aside>
+</section>
+
+<section id="results" data-transition="fade">
+<p class="eyebrow">Результаты</p>
+<h2>Итог по метрикам: 3 цели из 9 выполнены</h2>
+<div class="body" style="flex-direction:column;gap:20px;">
+<table class="tbl compact">
+<tr><th>Компонент</th><th>Метрика</th><th class="r">Бейзлайн</th><th class="r">Итоговая модель</th><th class="r">Цель</th><th>Цель выполнена</th></tr>
+<tr><td>Intent, 16 классов</td><td class="muted">macro-F1</td><td class="r m">0.62</td><td class="r m">0.68</td><td class="r m">0.85</td><td class="no">нет</td></tr>
+<tr><td>Sub-intent, 47 классов</td><td class="muted">macro-F1</td><td class="r m">0.48</td><td class="r m">0.52</td><td class="r m">0.70</td><td class="no">нет</td></tr>
+<tr><td>Sentiment</td><td class="muted">macro-F1</td><td class="r m">0.82</td><td class="r m">0.85</td><td class="r m">0.75</td><td class="yes">да</td></tr>
+<tr><td>Urgency</td><td class="muted">macro-F1</td><td class="r m">0.43</td><td class="r m">0.52</td><td class="r m">0.75</td><td class="no">нет</td></tr>
+<tr><td>NER</td><td class="muted">entity F1, strict</td><td class="r m">0.41</td><td class="r m">0.64</td><td class="r m">0.75</td><td class="no">нет</td></tr>
+<tr><td>Retrieval (dev)</td><td class="muted">Recall@5</td><td class="r m">0.96</td><td class="r m">1.00</td><td class="r m">0.90</td><td class="yes">да</td></tr>
+<tr><td>Генерация</td><td class="muted">groundedness</td><td class="r m">—</td><td class="r m">1.00</td><td class="r m">0.90</td><td class="yes">да</td></tr>
+<tr><td>Генерация</td><td class="muted">refusal recall</td><td class="r m">—</td><td class="r m">1.00</td><td class="r m">—</td><td class="muted">цели не было</td></tr>
+<tr><td>Скорость без LLM</td><td class="muted">p95, CPU</td><td class="r m">—</td><td class="r m">0.88 s</td><td class="r m">0.3 s</td><td class="no">нет</td></tr>
+<tr><td>Скорость генерации</td><td class="muted">p95, T4</td><td class="r m">—</td><td class="r m">6.9 s</td><td class="r m">5 s</td><td class="no">нет</td></tr>
+</table>
+<p class="small">Test: 595 реплик из диалогов, которых нет в train. Бейзлайны: TF-IDF + LogReg для классификации, RoBERTa для NER (там выиграли правила), BM25 для поиска.</p>
+</div>
+<aside>P1. Сводка. Тональность, поиск и генерация достигли целей. Тема, подтема, срочность и сущности — нет, и скорость тоже нет. Цели мы ставили до того, как увидели данные, и в плане прямо было написано, что это гипотезы. Главная причина недобора по классификации — шумная разметка, о которой я сказал на прошлом слайде. Дальше каждый расскажет о своём модуле.</aside>
+</section>
+
+<section id="classification" data-transition="fade">
+<p class="eyebrow">P2 · Классификация</p>
+<h2>Intent: RoBERTa на 6 пунктов лучше TF-IDF</h2>
+<div class="body">
+<div class="col wide">
+<p class="card-label mono small" style="color:var(--accent-ink);">macro-F1 на test</p>
+<div class="bars">
+<div class="bar-row"><p class="bar-name">Intent · TF-IDF</p><div class="bar-track"><div class="bar-fill" style="width:62%;"></div></div><p class="bar-val">0.62</p></div>
+<div class="bar-row"><p class="bar-name">Intent · RoBERTa</p><div class="bar-track"><div class="bar-fill hi" style="width:68%;"></div></div><p class="bar-val hi">0.68</p></div>
+<div class="bar-row"><p class="bar-name">Sub-intent · TF-IDF</p><div class="bar-track"><div class="bar-fill" style="width:48%;"></div></div><p class="bar-val">0.48</p></div>
+<div class="bar-row"><p class="bar-name">Sub-intent · RoBERTa</p><div class="bar-track"><div class="bar-fill hi" style="width:52%;"></div></div><p class="bar-val hi">0.52</p></div>
+</div>
+<div class="card" style="margin-top:16px;">
+<p class="card-label">Абляция: контекст диалога</p>
+<p>TF-IDF для intent на val: <span class="strong">0.57</span> без контекста → <span class="hl">0.69</span> с тремя предыдущими репликами.</p>
+</div>
+</div>
+<div class="col">
+<div class="card">
+<p class="card-label">Частые ошибки RoBERTa</p>
+<table class="tbl compact">
+<tr><th>Правильно → предсказано</th><th class="r">раз</th></tr>
+<tr><td>payment → billing</td><td class="r m">9</td></tr>
+<tr><td>roaming → plan_change</td><td class="r m">7</td></tr>
+<tr><td>plan_change → billing</td><td class="r m">7</td></tr>
+<tr><td>mobile_data → digital_services</td><td class="r m">7</td></tr>
+</table>
+</div>
+<p>Темы пересекаются: оплата и счёт часто в одном сообщении. Precision billing всего 0.29.</p>
+</div>
+</div>
+<aside>P2. Для темы мы сравнили TF-IDF с логистической регрессией и дообученную RoBERTa-base. RoBERTa лучше на 6 пунктов по теме и на 4 по подтеме. Подтема предсказывается только среди дочерних классов предсказанной темы. Отдельно проверили, нужен ли контекст: без трёх предыдущих реплик качество падает с 0.69 до 0.57, то есть контекст даёт 12 пунктов. Справа — главные ошибки. Модель путает соседние темы: оплату и счёт, роуминг и смену тарифа. В этих местах и сами разметчики расходятся чаще всего.</aside>
+</section>
+
+<section id="attributes" class="alt" data-transition="fade">
+<p class="eyebrow">P3 · Тональность и срочность</p>
+<h2>Sentiment выше цели, urgency отстаёт</h2>
+<div class="body">
+<div class="col">
+<div class="card rise"><p class="card-label">Sentiment · RoBERTa</p><p class="num">0.85</p><p class="num-note">macro-F1 на test, цель 0.75, TF-IDF 0.82</p></div>
+<div class="card rise d1"><p class="card-label">Urgency · RoBERTa</p><p class="num">0.52</p><p class="num-note">macro-F1 на test, цель 0.75, TF-IDF 0.43</p></div>
+</div>
+<div class="col wide">
+<div class="card rise d2">
+<p class="card-label">Почему urgency низкая</p>
+<p>В silver-разметке Qwen класс <span class="strong">critical</span> встречается реже 1%, в test около 7%. Модели почти не видели примеров кражи, мошенничества и полной потери связи.</p>
+</div>
+<div class="card rise d3">
+<p class="card-label">Абляция: правила-сигналы для critical</p>
+<table class="tbl compact">
+<tr><th>Сплит</th><th class="r">Без правил</th><th class="r">С правилами</th><th class="r">Разница</th></tr>
+<tr><td>val</td><td class="r m">0.618</td><td class="r m">0.576</td><td class="r m no">−0.042</td></tr>
+<tr><td>test</td><td class="r m">0.519</td><td class="r m">0.555</td><td class="r m yes">+0.036</td></tr>
+</table>
+<p class="small">Решали по val, поэтому правила выключены. Подбирать что-либо на test нельзя.</p>
+</div>
+</div>
+</div>
+<aside>P3. Тональность получилась хорошо: 0.85 при цели 0.75. Срочность — 0.52. Причина в данных: Qwen при разметке почти не ставил critical, меньше одного процента, а в тесте таких примеров около семи процентов. Мы попробовали добавить правила: кража, мошенничество, повторное обращение поднимают срочность до critical. На валидации правила ухудшили качество на 4 пункта, на тесте улучшили бы на 3.6. Мы выбираем по валидации, поэтому правила выключены. Включи мы их, глядя на тест, цифра на тесте выросла бы, но перестала бы что-то значить.</aside>
+</section>
+
+<section id="ner" data-transition="fade">
+<p class="eyebrow">P3 · Сущности</p>
+<h2>NER: правила обошли RoBERTa</h2>
+<div class="body">
+<div class="col">
+<div class="grid2">
+<div class="card flag rise"><p class="card-label">Правила</p><p class="num">0.64</p><p class="num-note">entity F1, strict</p><p class="val">p95 0.8 ms</p></div>
+<div class="card rise d1"><p class="card-label">RoBERTa-base</p><p class="num">0.41</p><p class="num-note">entity F1, strict</p><p class="val">p95 622 ms на CPU</p></div>
+</div>
+<p class="small">7 типов: SERVICE, DEVICE, TIME_PERIOD, LOCATION, AMOUNT, NETWORK_TECH, PLAN. Правила: precision 0.61, recall 0.67.</p>
+</div>
+<div class="col">
+<div class="card rise d2">
+<p class="card-label">Почему так вышло</p>
+<ul class="plain">
+<li>Модель училась на сущностях из silver, а две LLM совпадают по ним всего на 0.39 F1.</li>
+<li>Правила (regex и словари) написаны по тем же гайдлайнам, по которым размечен test.</li>
+<li>Правила работают в сотни раз быстрее и не требуют весов.</li>
+</ul>
+</div>
+</div>
+</div>
+<aside>P3. Для сущностей мы сделали два варианта: правила на регулярных выражениях и словарях и дообученную RoBERTa для token classification. Ожидали, что модель выиграет, но вышло наоборот: 0.64 у правил против 0.41 у модели. Модель училась на сущностях, которые разметила Qwen, а там больше всего шума: две LLM совпадают по сущностям только на 0.39. Правила же написаны прямо по гайдлайнам. Плюс правила работают меньше миллисекунды. Поэтому в итоговом пайплайне NER на правилах.</aside>
+</section>
+
+<section id="routing" class="alt" data-transition="fade">
+<p class="eyebrow">P3 · Маршрутизация</p>
+<h2>Очередь по теме, приоритет по срочности</h2>
+<div class="body">
+<div class="col">
+<div class="card rise">
+<p class="card-label">Срочность → приоритет и SLA</p>
+<table class="tbl">
+<tr><th>Urgency</th><th>Приоритет</th><th class="r">SLA</th></tr>
+<tr><td>critical</td><td class="m">P1</td><td class="r m">15 мин</td></tr>
+<tr><td>high</td><td class="m">P2</td><td class="r m">1 ч</td></tr>
+<tr><td>medium</td><td class="m">P3</td><td class="r m">4 ч</td></tr>
+<tr><td>low</td><td class="m">P4</td><td class="r m">24 ч</td></tr>
+</table>
+</div>
+</div>
+<div class="col wide">
+<div class="card rise d1">
+<p class="card-label">Тема → очередь (12 очередей)</p>
+<table class="tbl compact">
+<tr><td class="m">network_coverage, call_quality</td><td class="m">L1_network</td></tr>
+<tr><td class="m">mobile_data, messaging</td><td class="m">L1_data</td></tr>
+<tr><td class="m">billing, payment</td><td class="m">L1_billing</td></tr>
+<tr><td class="m">security_fraud, lost_stolen</td><td class="m hl">L2_security</td></tr>
+<tr><td class="muted">ещё 8 тем</td><td class="muted">по своей очереди L1</td></tr>
+</table>
+</div>
+<div class="card rise d2">
+<p class="card-label">Правила эскалации</p>
+<p>Потеря или кража — минимум critical. Critical переводится в L2-версию своей очереди (L1_data → L2_data). Негатив при high (уверенность ≥ 0.8) поднимает приоритет на ступень.</p>
+</div>
+</div>
+</div>
+<aside>P3. Маршрутизация — это не модель, а прозрачная таблица в конфиге, которую легко поменять под реальный контакт-центр. Тема определяет очередь, срочность — приоритет и SLA. Поверх этого три правила: потеря и кража телефона всегда критичны, всё критичное переходит в очередь второй линии той же темы, а сильный негатив при высокой срочности поднимает приоритет на одну ступень.</aside>
+</section>
+
+<section id="retrieval" data-transition="fade">
+<p class="eyebrow">P4 · База знаний и поиск</p>
+<h2>Поиск: гибрид и мягкий буст по intent</h2>
+<div class="body">
+<div class="col wide">
+<p class="mono small" style="color:var(--accent-ink);">Recall@1 на dev, 371 запрос с ответом в базе</p>
+<div class="bars">
+<div class="bar-row"><p class="bar-name">BM25</p><div class="bar-track"><div class="bar-fill" style="width:76%;"></div></div><p class="bar-val">0.76</p></div>
+<div class="bar-row"><p class="bar-name">Dense, bge-base</p><div class="bar-track"><div class="bar-fill" style="width:86%;"></div></div><p class="bar-val">0.86</p></div>
+<div class="bar-row"><p class="bar-name">Hybrid, RRF</p><div class="bar-track"><div class="bar-fill" style="width:84%;"></div></div><p class="bar-val">0.84</p></div>
+<div class="bar-row"><p class="bar-name">Hybrid + intent</p><div class="bar-track"><div class="bar-fill hi" style="width:91%;"></div></div><p class="bar-val hi">0.91</p></div>
+<div class="bar-row"><p class="bar-name">+ reranker</p><div class="bar-track"><div class="bar-fill" style="width:89%;"></div></div><p class="bar-val">0.89</p></div>
+</div>
+<p class="small" style="margin-top:8px;">База: 120 статей по таксономии, написаны по советам агентов из корпуса. Dev: 397 запросов, из них 26 без ответа в базе.</p>
+</div>
+<div class="col">
+<div class="card flag rise"><p class="card-label">Выбранная схема</p><p class="val">Recall@5 1.00 · MRR@10 0.95</p><p class="small">p95 110 ms на CPU в пайплайне</p></div>
+<div class="card rise d1"><p class="card-label">Reranker не взяли</p><p>Качество не выросло, а на CPU p95 3.6 s.</p></div>
+<div class="card rise d2"><p class="card-label">Intent как фильтр опасен</p><p>Тест на BM25: при 50% ошибочных intent жёсткий фильтр даёт Recall@5 0.55, буст держит 0.97.</p></div>
+</div>
+</div>
+<aside>P4. Базы знаний не было, поэтому я написал 120 статей по нашей таксономии, опираясь на реальные советы агентов из корпуса. Для оценки собрал dev-набор: 371 запрос с правильной статьёй и 26 запросов, на которые в базе ответа нет. Сравнил BM25, плотный поиск на bge-base, их гибрид через RRF и добавку предсказанного intent. Лучший вариант — гибрид плюс intent: первая статья верна в 91% случаев, а нужная статья есть в топ-5 всегда. Cross-encoder reranker качество не поднял, а на CPU стоит три с половиной секунды, поэтому выключен. Важная деталь: intent используется как мягкий буст, а не как фильтр. Если классификатор ошибается, жёсткий фильтр выкидывает правильную статью, а буст — нет.</aside>
+</section>
+
+<section id="generation" class="alt" data-transition="fade">
+<p class="eyebrow">P5 · Генерация черновика</p>
+<h2>Черновик: только то, что подтверждают статьи</h2>
+<div class="body">
+<div class="col">
+<div class="card rise">
+<p class="card-label">Как работает</p>
+<ol class="plain">
+<li>Qwen2.5-7B (4-bit) пишет ответ по трём лучшим статьям и ставит ссылки [KB-xxx].</li>
+<li>NLI-модель deberta-v3 проверяет каждое предложение по статьям.</li>
+<li>Неподтверждённое вырезается. Если таких больше трети — отказ.</li>
+<li>Нет статей или модель сама ответила «нет данных» — отказ и совет эскалировать на L2.</li>
+</ol>
+</div>
+</div>
+<div class="col">
+<div class="grid2">
+<div class="card rise d1"><p class="card-label">Refusal recall</p><p class="num">1.00</p><p class="num-note">все неотвечаемые отклонены</p></div>
+<div class="card rise d2"><p class="card-label">Refusal precision</p><p class="num">0.83</p><p class="num-note">иногда отказ без нужды</p></div>
+<div class="card rise d3"><p class="card-label">Citation accuracy</p><p class="num">1.00</p><p class="num-note">ссылки ведут на нужные статьи</p></div>
+<div class="card rise d4"><p class="card-label">Groundedness</p><p class="num">1.00</p><p class="num-note">0.73 до вырезания</p></div>
+</div>
+<p class="small">Test: 45 запросов (20 с ответом, 25 без), отдельная база из 12 статей.</p>
+</div>
+</div>
+<aside>P5. Черновик пишет открытая модель Qwen2.5-7B в 4-bit, она помещается в T4 в Colab. Модель видит три лучшие статьи и обязана ссылаться на них. Затем NLI-модель проверяет каждое предложение: следует ли оно из статей. Неподтверждённые предложения вырезаются, а если их больше трети, черновик не выдаётся. Результат: все 25 неотвечаемых запросов отклонены, ссылки всегда верные. Сырые ответы модели были полностью подтверждены в 73% случаев, после вырезания — в 100%. Оговорка: генерацию мы оценивали на отдельной маленькой базе из 12 статей, а не на всех 120 статьях вместе с поиском P4.</aside>
+</section>
+
+<section id="limits" class="alt" data-transition="fade">
+<p class="eyebrow">Ограничения</p>
+<h2>Что нужно знать, читая наши цифры</h2>
+<div class="body" style="flex-direction:column;">
+<div class="grid3">
+<div class="card rise"><h3>Синтетический корпус</h3><p>Диалоги сгенерированы. На реальных обращениях модели мы не проверяли.</p></div>
+<div class="card rise d1"><h3>Test без полной ручной разметки</h3><p>545 из 595 строк разметила LLM. Каппы между людьми нет.</p></div>
+<div class="card rise d2"><h3>Обучение на LLM-метках</h3><p>Шум silver сильнее всего бьёт по сущностям и классу critical.</p></div>
+<div class="card rise d3"><h3>Генерация оценена отдельно</h3><p>45 запросов и 12 статей, без связки с поиском по всей базе.</p></div>
+<div class="card rise d4"><h3>Синтетическая база знаний</h3><p>120 статей написал и вычитал один человек.</p></div>
+<div class="card rise d5"><h3>Скорость</h3><p>0.88 s без LLM на CPU и 6.9 s на черновик вместо 0.3 s и 5 s.</p></div>
+</div>
+</div>
+<aside>P1. Перечислю ограничения прямо. Корпус синтетический, как модели поведут себя на настоящих обращениях, мы не знаем. Тест в основном размечен второй LLM, а не людьми. Обучали на разметке Qwen, и её шум особенно заметен на сущностях и критичной срочности. Генерацию оценивали отдельно от поиска. Базу знаний писал один человек. И по скорости мы не уложились. Всё это записано в README.</aside>
+</section>
+
+<section id="outro" class="dark" data-transition="fade">
+<p class="eyebrow">Итоги</p>
+<h2>Пайплайн работает целиком: от сообщения до черновика со ссылками</h2>
+<div class="body" style="flex-direction:column;">
+<p class="lead" style="margin-top:0;">Все шесть модулей, демо на Streamlit и API на FastAPI запускаются на обычном CPU. Метрики, конфиги и инструкции для воспроизведения лежат в репозитории.</p>
+<div class="grid3" style="margin-top:48px;">
+<div class="card ink rise" style="border-color:#2C3B5E;"><p class="card-label">Дальше 1</p><p>Ручной test с каппой между людьми</p></div>
+<div class="card ink rise d1" style="border-color:#2C3B5E;"><p class="card-label">Дальше 2</p><p>Сквозная оценка генерации на всей базе из 120 статей</p></div>
+<div class="card ink rise d2" style="border-color:#2C3B5E;"><p class="card-label">Дальше 3</p><p>ONNX и дистилляция, чтобы уложиться в 300 ms</p></div>
+</div>
+<p class="mono small" style="margin-top:auto;">github.com/andr3w13/telecom-ticket-triage · Спасибо! Ждём вопросов.</p>
+</div>
+<aside>P1. Итог: система работает от начала до конца, все модули интегрированы, демо и API запускаются без GPU, а метрики и инструкции для воспроизведения лежат в репозитории. Следующие шаги: разметить тест вручную и посчитать согласие между людьми, оценить генерацию вместе с поиском по полной базе, ускорить классификаторы. Спасибо, готовы ответить на вопросы.</aside>
+</section>
+
+</body></html>

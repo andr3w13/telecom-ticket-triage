@@ -1,0 +1,21 @@
+<section id="results" data-transition="fade">
+<p class="eyebrow">Результаты</p>
+<h2>Итог по метрикам: 3 цели из 9 выполнены</h2>
+<div class="body" style="flex-direction:column;gap:20px;">
+<table class="tbl compact">
+<tr><th>Компонент</th><th>Метрика</th><th class="r">Бейзлайн</th><th class="r">Итоговая модель</th><th class="r">Цель</th><th>Цель выполнена</th></tr>
+<tr><td>Intent, 16 классов</td><td class="muted">macro-F1</td><td class="r m">0.62</td><td class="r m">0.68</td><td class="r m">0.85</td><td class="no">нет</td></tr>
+<tr><td>Sub-intent, 47 классов</td><td class="muted">macro-F1</td><td class="r m">0.48</td><td class="r m">0.52</td><td class="r m">0.70</td><td class="no">нет</td></tr>
+<tr><td>Sentiment</td><td class="muted">macro-F1</td><td class="r m">0.82</td><td class="r m">0.85</td><td class="r m">0.75</td><td class="yes">да</td></tr>
+<tr><td>Urgency</td><td class="muted">macro-F1</td><td class="r m">0.43</td><td class="r m">0.52</td><td class="r m">0.75</td><td class="no">нет</td></tr>
+<tr><td>NER</td><td class="muted">entity F1, strict</td><td class="r m">0.41</td><td class="r m">0.64</td><td class="r m">0.75</td><td class="no">нет</td></tr>
+<tr><td>Retrieval (dev)</td><td class="muted">Recall@5</td><td class="r m">0.96</td><td class="r m">1.00</td><td class="r m">0.90</td><td class="yes">да</td></tr>
+<tr><td>Генерация</td><td class="muted">groundedness</td><td class="r m">—</td><td class="r m">1.00</td><td class="r m">0.90</td><td class="yes">да</td></tr>
+<tr><td>Генерация</td><td class="muted">refusal recall</td><td class="r m">—</td><td class="r m">1.00</td><td class="r m">—</td><td class="muted">цели не было</td></tr>
+<tr><td>Скорость без LLM</td><td class="muted">p95, CPU</td><td class="r m">—</td><td class="r m">0.88 s</td><td class="r m">0.3 s</td><td class="no">нет</td></tr>
+<tr><td>Скорость генерации</td><td class="muted">p95, T4</td><td class="r m">—</td><td class="r m">6.9 s</td><td class="r m">5 s</td><td class="no">нет</td></tr>
+</table>
+<p class="small">Test: 595 реплик из диалогов, которых нет в train. Бейзлайны: TF-IDF + LogReg для классификации, RoBERTa для NER (там выиграли правила), BM25 для поиска.</p>
+</div>
+<aside>P1. Сводка. Тональность, поиск и генерация достигли целей. Тема, подтема, срочность и сущности — нет, и скорость тоже нет. Цели мы ставили до того, как увидели данные, и в плане прямо было написано, что это гипотезы. Главная причина недобора по классификации — шумная разметка, о которой я сказал на прошлом слайде. Дальше каждый расскажет о своём модуле.</aside>
+</section>

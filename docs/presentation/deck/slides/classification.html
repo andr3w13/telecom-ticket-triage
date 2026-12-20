@@ -1,0 +1,33 @@
+<section id="classification" data-transition="fade">
+<p class="eyebrow">P2 · Классификация</p>
+<h2>Intent: RoBERTa на 6 пунктов лучше TF-IDF</h2>
+<div class="body">
+<div class="col wide">
+<p class="card-label mono small" style="color:var(--accent-ink);">macro-F1 на test</p>
+<div class="bars">
+<div class="bar-row"><p class="bar-name">Intent · TF-IDF</p><div class="bar-track"><div class="bar-fill" style="width:62%;"></div></div><p class="bar-val">0.62</p></div>
+<div class="bar-row"><p class="bar-name">Intent · RoBERTa</p><div class="bar-track"><div class="bar-fill hi" style="width:68%;"></div></div><p class="bar-val hi">0.68</p></div>
+<div class="bar-row"><p class="bar-name">Sub-intent · TF-IDF</p><div class="bar-track"><div class="bar-fill" style="width:48%;"></div></div><p class="bar-val">0.48</p></div>
+<div class="bar-row"><p class="bar-name">Sub-intent · RoBERTa</p><div class="bar-track"><div class="bar-fill hi" style="width:52%;"></div></div><p class="bar-val hi">0.52</p></div>
+</div>
+<div class="card" style="margin-top:16px;">
+<p class="card-label">Абляция: контекст диалога</p>
+<p>TF-IDF для intent на val: <span class="strong">0.57</span> без контекста → <span class="hl">0.69</span> с тремя предыдущими репликами.</p>
+</div>
+</div>
+<div class="col">
+<div class="card">
+<p class="card-label">Частые ошибки RoBERTa</p>
+<table class="tbl compact">
+<tr><th>Правильно → предсказано</th><th class="r">раз</th></tr>
+<tr><td>payment → billing</td><td class="r m">9</td></tr>
+<tr><td>roaming → plan_change</td><td class="r m">7</td></tr>
+<tr><td>plan_change → billing</td><td class="r m">7</td></tr>
+<tr><td>mobile_data → digital_services</td><td class="r m">7</td></tr>
+</table>
+</div>
+<p>Темы пересекаются: оплата и счёт часто в одном сообщении. Precision billing всего 0.29.</p>
+</div>
+</div>
+<aside>P2. Для темы мы сравнили TF-IDF с логистической регрессией и дообученную RoBERTa-base. RoBERTa лучше на 6 пунктов по теме и на 4 по подтеме. Подтема предсказывается только среди дочерних классов предсказанной темы. Отдельно проверили, нужен ли контекст: без трёх предыдущих реплик качество падает с 0.69 до 0.57, то есть контекст даёт 12 пунктов. Справа — главные ошибки. Модель путает соседние темы: оплату и счёт, роуминг и смену тарифа. В этих местах и сами разметчики расходятся чаще всего.</aside>
+</section>

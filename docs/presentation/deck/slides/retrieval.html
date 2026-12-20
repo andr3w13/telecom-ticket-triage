@@ -1,0 +1,23 @@
+<section id="retrieval" data-transition="fade">
+<p class="eyebrow">P4 · База знаний и поиск</p>
+<h2>Поиск: гибрид и мягкий буст по intent</h2>
+<div class="body">
+<div class="col wide">
+<p class="mono small" style="color:var(--accent-ink);">Recall@1 на dev, 371 запрос с ответом в базе</p>
+<div class="bars">
+<div class="bar-row"><p class="bar-name">BM25</p><div class="bar-track"><div class="bar-fill" style="width:76%;"></div></div><p class="bar-val">0.76</p></div>
+<div class="bar-row"><p class="bar-name">Dense, bge-base</p><div class="bar-track"><div class="bar-fill" style="width:86%;"></div></div><p class="bar-val">0.86</p></div>
+<div class="bar-row"><p class="bar-name">Hybrid, RRF</p><div class="bar-track"><div class="bar-fill" style="width:84%;"></div></div><p class="bar-val">0.84</p></div>
+<div class="bar-row"><p class="bar-name">Hybrid + intent</p><div class="bar-track"><div class="bar-fill hi" style="width:91%;"></div></div><p class="bar-val hi">0.91</p></div>
+<div class="bar-row"><p class="bar-name">+ reranker</p><div class="bar-track"><div class="bar-fill" style="width:89%;"></div></div><p class="bar-val">0.89</p></div>
+</div>
+<p class="small" style="margin-top:8px;">База: 120 статей по таксономии, написаны по советам агентов из корпуса. Dev: 397 запросов, из них 26 без ответа в базе.</p>
+</div>
+<div class="col">
+<div class="card flag rise"><p class="card-label">Выбранная схема</p><p class="val">Recall@5 1.00 · MRR@10 0.95</p><p class="small">p95 110 ms на CPU в пайплайне</p></div>
+<div class="card rise d1"><p class="card-label">Reranker не взяли</p><p>Качество не выросло, а на CPU p95 3.6 s.</p></div>
+<div class="card rise d2"><p class="card-label">Intent как фильтр опасен</p><p>Тест на BM25: при 50% ошибочных intent жёсткий фильтр даёт Recall@5 0.55, буст держит 0.97.</p></div>
+</div>
+</div>
+<aside>P4. Базы знаний не было, поэтому я написал 120 статей по нашей таксономии, опираясь на реальные советы агентов из корпуса. Для оценки собрал dev-набор: 371 запрос с правильной статьёй и 26 запросов, на которые в базе ответа нет. Сравнил BM25, плотный поиск на bge-base, их гибрид через RRF и добавку предсказанного intent. Лучший вариант — гибрид плюс intent: первая статья верна в 91% случаев, а нужная статья есть в топ-5 всегда. Cross-encoder reranker качество не поднял, а на CPU стоит три с половиной секунды, поэтому выключен. Важная деталь: intent используется как мягкий буст, а не как фильтр. Если классификатор ошибается, жёсткий фильтр выкидывает правильную статью, а буст — нет.</aside>
+</section>
