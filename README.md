@@ -1,6 +1,6 @@
 # Intelligent Telecom Support Ticket Triage
 
-Презентация: [docs/presentation/slides.html](docs/presentation/slides.html). Видео работы веб-приложения: [Яндекс Диск](https://disk.yandex.ru/i/pq1Okq_uLR5jDA).
+Презентация: [открыть в браузере](https://andr3w13.github.io/telecom-ticket-triage/docs/presentation/slides.html) (исходник: [docs/presentation/slides.html](docs/presentation/slides.html)). Видео работы веб-приложения: [Яндекс Диск](https://disk.yandex.ru/i/pq1Okq_uLR5jDA).
 
 Система разбирает сообщение клиента телеком-оператора (можно вместе с историей диалога) и возвращает:
 
