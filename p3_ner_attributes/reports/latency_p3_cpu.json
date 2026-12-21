@@ -1,0 +1,32 @@
+{
+  "split": "validation",
+  "n": 100,
+  "threads": 2,
+  "batch_size": 1,
+  "text_only": {
+    "ner_rules": {
+      "p50_ms": 0.159,
+      "p95_ms": 0.285
+    },
+    "ner_roberta_cpu": {
+      "p50_ms": 78.365,
+      "p95_ms": 107.111
+    },
+    "attributes_tfidf": {
+      "p50_ms": 4.675,
+      "p95_ms": 6.406
+    },
+    "attributes_transformer_cpu": {
+      "p50_ms": 152.963,
+      "p95_ms": 200.801
+    },
+    "attributes_selected": {
+      "p50_ms": 71.775,
+      "p95_ms": 95.33
+    }
+  },
+  "p3_with_context_excluding_p2": {
+    "p50_ms": 141.31,
+    "p95_ms": 188.343
+  }
+}

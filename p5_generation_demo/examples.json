@@ -1,0 +1,7 @@
+[
+  {"name":"Мобильный интернет","text":"My mobile data is not working. I have signal but I can't access the internet when Wi-Fi is off.","context":[]},
+  {"name":"Срочное обращение","text":"My phone was stolen! I'm furious. Please suspend my line and block the SIM immediately.","context":[]},
+  {"name":"Несколько сущностей","text":"My Samsung Galaxy S21 has very slow 5G mobile data in London since Monday. Videos keep buffering.","context":[{"speaker":"agent","text":"Where are you experiencing the slow connection?"}]},
+  {"name":"Неясный запрос","text":"Something is wrong. Can you help me?","context":[]},
+  {"name":"Вне базы знаний","text":"How can I renew my passport before my trip?","context":[]}
+]

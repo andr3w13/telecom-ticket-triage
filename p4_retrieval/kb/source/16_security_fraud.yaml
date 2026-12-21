@@ -1,0 +1,22 @@
+# Intent: security_fraud (new in taxonomy v1). Also security_fraud: KB-030 (05_billing.yaml),
+# KB-072 (10_account.yaml), KB-092 (11_device_support.yaml), KB-102 (13_lost_stolen.yaml).
+
+- kb_id: KB-120
+  title: Phishing, scam texts and fake Union Mobile messages
+  intent: security_fraud
+  sub_intents: [spam_scam]
+  basis: corpus
+  symptoms:
+    - I received a suspicious email or text that may be a phishing attempt
+    - I got a message from Union Mobile asking me to click a link and reset my password
+    - I got a text saying I won a prize and to click a link
+    - I clicked on a suspicious link, what should I do now?
+    - How can I protect myself from scams?
+  steps:
+    - Explain that Union Mobile never asks for a PIN, password, verification code or card details by text, email or an unexpected call.
+    - Do not click links or reply; report scam texts with Report junk in the messages app and forward scam emails to the Union Mobile security team from the app (Help > Report a scam).
+    - To check a message, the customer opens the Union Mobile app directly or calls the number on the bill instead of using contact details in the message.
+    - If the customer clicked a link or entered details - change the Union Mobile password and PIN (KB-073, KB-074), change passwords of email and banking, and turn on sign-in verification (KB-072).
+    - Install apps only from the official app store and remove apps that ask for unusual permissions; Union Mobile Secure scans the phone for malware (KB-119).
+  preconditions: None.
+  escalation: If account details were shared or there are changes the customer did not make, follow KB-102 and open a Fraud case. Card details shared - the customer contacts the bank immediately.

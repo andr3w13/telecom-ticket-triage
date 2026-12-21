@@ -1,0 +1,192 @@
+[
+  {
+    "id": "52fcfc9327a944718784c1ebca49c1a2_5",
+    "conversation_id": "52fcfc9327a944718784c1ebca49c1a2",
+    "turn_idx": 5,
+    "context": [
+      {
+        "speaker": "agent",
+        "text": "Of course, Kaylee. I understandd be happy to help you with that. Can you tell me a little bit more about your current plan and what kind of data usage you're looking for? That way, I can better understand your needs and find the best solution for you."
+      },
+      {
+        "speaker": "client",
+        "text": "Sure. I'm currently on the 5GB data plan, but I find that I'm constantly running out of data. I'm not sure if I need to upgrade to a higher data plan or if there's a way to manage my data usage better."
+      },
+      {
+        "speaker": "agent",
+        "text": "I understand. There me check on a few things for you. Can you tell me a little bit more about how you use your phone? Do you stream a lot of videos or play games, or use social media frequently?"
+      }
+    ],
+    "text": "Yeah, I do stream videos and play games sometimes. And I'm always on social media.",
+    "intent": "mobile_data",
+    "sub_intent": "data_limit",
+    "sentiment": "neutral",
+    "urgency": "low",
+    "entities": [
+      {
+        "start": 11,
+        "end": 24,
+        "label": "SERVICE",
+        "text": "stream videos"
+      },
+      {
+        "start": 69,
+        "end": 81,
+        "label": "SERVICE",
+        "text": "social media"
+      }
+    ],
+    "label_source": "llm",
+    "split": "test",
+    "pool": "gold",
+    "pre_label": "digital_services",
+    "llm_model": "ChatGPT",
+    "annotator": "assistant",
+    "prompt_version": "v1",
+    "verified": false
+  },
+  {
+    "id": "83c64f6d0fcc4ff6ac4d0d10e7008414_1",
+    "conversation_id": "83c64f6d0fcc4ff6ac4d0d10e7008414",
+    "turn_idx": 1,
+    "context": [
+      {
+        "speaker": "agent",
+        "text": "Good morning, thank you for calling Union Mobile. My name is <NAME>, how can I assist you today?"
+      }
+    ],
+    "text": "Hi Lynne, I'm calling about business accounts. I'm interested in getting a plan for my company's smartphones. Can you help me with that?",
+    "intent": "plan_change",
+    "sub_intent": "plan_info",
+    "sentiment": "neutral",
+    "urgency": "low",
+    "entities": [
+      {
+        "start": 97,
+        "end": 108,
+        "label": "DEVICE",
+        "text": "smartphones"
+      }
+    ],
+    "label_source": "llm",
+    "split": "test",
+    "pool": "gold",
+    "pre_label": "plan_change",
+    "llm_model": "ChatGPT",
+    "annotator": "assistant",
+    "prompt_version": "v1",
+    "verified": false
+  },
+  {
+    "id": "8542464f0a8b413d8dedc99741a090ff_7",
+    "conversation_id": "8542464f0a8b413d8dedc99741a090ff",
+    "turn_idx": 7,
+    "context": [
+      {
+        "speaker": "agent",
+        "text": "Thank you, Fern. One moment please while I check on our available options. (pause) It looks like we have a few different plans that offer identity theft protection. Would you like me to walk you through them?"
+      },
+      {
+        "speaker": "client",
+        "text": "Yes, please. I want to make sure I get the best protection for my needs."
+      },
+      {
+        "speaker": "agent",
+        "text": "Absolutely. Our basic plan offers monitoring of your credit reports and alerts for any suspicious activity. Our premium plan also includes identity theft insurance and assistance with resolving any issues that may be stolen. Which one would you like to go with?"
+      }
+    ],
+    "text": "That sounds great! I think I'll go with the premium plan. Can you tell me more about the identity theft insurance?",
+    "intent": "digital_services",
+    "sub_intent": "security_services",
+    "sentiment": "positive",
+    "urgency": "low",
+    "entities": [
+      {
+        "start": 44,
+        "end": 56,
+        "label": "PLAN",
+        "text": "premium plan"
+      },
+      {
+        "start": 89,
+        "end": 113,
+        "label": "SERVICE",
+        "text": "identity theft insurance"
+      }
+    ],
+    "label_source": "llm",
+    "split": "test",
+    "pool": "gold",
+    "pre_label": "security_fraud",
+    "llm_model": "ChatGPT",
+    "annotator": "assistant",
+    "prompt_version": "v1",
+    "verified": false
+  },
+  {
+    "id": "8dced111f996421485cb1ad09c339aa1_18",
+    "conversation_id": "8dced111f996421485cb1ad09c339aa1",
+    "turn_idx": 18,
+    "context": [
+      {
+        "speaker": "agent",
+        "text": "I understand your frustration, but a assure you that the supervisor won't be able to provide anything differently. The issue is with the headset and not with our service."
+      },
+      {
+        "speaker": "client",
+        "text": "Just give me a supervisor!"
+      },
+      {
+        "speaker": "agent",
+        "text": "I'm not able to connect you with a supervisor. They arere only available for escalated issues that involve our service, and this issue is with the hardware."
+      }
+    ],
+    "text": "This is ridiculous. I can't believe how unhelpful you guys are.",
+    "intent": "equipment",
+    "sub_intent": "accessories",
+    "sentiment": "negative",
+    "urgency": "medium",
+    "entities": [],
+    "label_source": "llm",
+    "split": "test",
+    "pool": "gold",
+    "pre_label": "equipment",
+    "llm_model": "ChatGPT",
+    "annotator": "assistant",
+    "prompt_version": "v1",
+    "verified": false
+  },
+  {
+    "id": "cfb1afd7f2ac4dc89b7c2a329f350d9b_5",
+    "conversation_id": "cfb1afd7f2ac4dc89b7c2a329f350d9b",
+    "turn_idx": 5,
+    "context": [
+      {
+        "speaker": "agent",
+        "text": "Sorry to hear that, Ken. I you tell me more about the issue you're experiencing with your Mobile VPN? What specifically is happening, and when did you first notice the problem?"
+      },
+      {
+        "speaker": "client",
+        "text": "Well, I've been trying to connect to the VPN for the past few days, but it keeps saying that it's an authentication error. I've tried restarting my phone, resetting my password, and even reinstalling the app, but nothing seems to work. And this is not the first time this has happened. I've had to call you guys multiple times already, and each time I'm told that it will be fixed, but it never is."
+      },
+      {
+        "speaker": "agent",
+        "text": "I apologize for the inconvenience you've been, Ken. I sounds like we may have a technical issue on our end. Let me see if I can help you troubleshoot the problem. Can you tried connecting to a different Wi-Fi network to see if that makes a difference?"
+      }
+    ],
+    "text": "Yes, I've tried that already. It've tried connecting to different networks, but the issue persists. And like I said, this isn't the first time this has happened. I'm starting to feel like no can't rely on your service.",
+    "intent": "digital_services",
+    "sub_intent": "security_services",
+    "sentiment": "negative",
+    "urgency": "critical",
+    "entities": [],
+    "label_source": "llm",
+    "split": "test",
+    "pool": "gold",
+    "pre_label": "digital_services",
+    "llm_model": "ChatGPT",
+    "annotator": "assistant",
+    "prompt_version": "v1",
+    "verified": false
+  }
+]

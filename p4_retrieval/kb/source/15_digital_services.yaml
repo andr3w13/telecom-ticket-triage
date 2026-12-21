@@ -1,0 +1,140 @@
+# Intent: digital_services (new in taxonomy v1).
+
+- kb_id: KB-113
+  title: Streaming video buffers or the streaming app says not authorized
+  intent: digital_services
+  sub_intents: [streaming_tv]
+  basis: corpus
+  symptoms:
+    - Videos keep buffering and pausing when I stream on my phone
+    - My streaming app says my account is not authorized
+    - Netflix says the subscription from my plan is not active
+    - Mobile TV channels won't load in the app
+  steps:
+    - Check whether the problem is the connection - try another video or Wi-Fi. If all apps are slow on mobile data, follow KB-016.
+    - Check that the plan allows HD video; some plans stream at standard quality, and after the high-speed data is used up video is slowed (KB-017).
+    - For subscriptions included with the plan, check in the console that the subscription is activated; the customer must accept the activation link sent by text before signing in to the app.
+    - Not authorized - sign out of the streaming app, update it, sign in with the account that was activated through Union Mobile, and check that the payment for the subscription went through (KB-114).
+    - Close other apps, restart the phone and clear the app cache (Android) or reinstall the app.
+  preconditions: None.
+  escalation: Send to Digital Services L2 if an included subscription is active in the console but the app still says not authorized after re-activation. Problems inside a third-party app (content, account settings) go to that provider.
+
+- kb_id: KB-114
+  title: Manage streaming, TV, gaming and other subscriptions on your bill
+  intent: digital_services
+  sub_intents: [streaming_tv]
+  basis: corpus
+  symptoms:
+    - I want to change my Cloud DVR package or add-ons
+    - How do I cancel my game subscription and get a refund?
+    - There's a charge for a game app on my phone bill
+    - How do I cancel the music streaming add-on?
+  steps:
+    - Union Mobile subscriptions (mobile TV, Cloud DVR, music and video packs) are managed in the app (Account > Add-ons & subscriptions) or by the agent in the console; changes apply from the next billing cycle.
+    - Subscriptions bought in an app and paid by Union Mobile carrier billing appear as third-party charges on the bill; open the console's Third-party purchases list to see the provider, date and amount.
+    - Cancel a third-party subscription in the app store (Subscriptions) or with the provider; Union Mobile cannot cancel it, but can block new third-party charges on the line.
+    - Refunds for third-party purchases are requested from the provider or the app store; if the customer did not make the purchase, follow KB-029 and open a dispute.
+    - To prevent new charges (for example by children), turn on Block third-party purchases or set a monthly spending limit in the app (Account > Security).
+  preconditions: Account holder for changes and blocks.
+  escalation: Send to Billing L2 if a third-party charge is disputed and the provider refuses. Content complaints inside a game or app go to the provider.
+
+- kb_id: KB-115
+  title: Cloud storage and backup - back up, restore and access problems
+  intent: digital_services
+  sub_intents: [cloud_storage]
+  basis: corpus
+  symptoms:
+    - I can't access my files in cloud storage, I get an error
+    - How do I check that my phone has been backed up?
+    - I need to restore my photos from the backup on my new phone
+    - My cloud storage is full or syncing is very slow
+    - I forgot the password for my cloud account
+  steps:
+    - Union Mobile Cloud is managed in the Union Mobile Cloud app; sign in with the Union Mobile ID. A forgotten password is reset in the app with a code sent by text (KB-074).
+    - Check the backup status - Cloud app > Backup shows the last successful backup per app and device; turn on automatic backup on Wi-Fi while charging.
+    - Restore - sign in on the new phone and choose Restore from backup during setup or in Cloud app > Backup > Restore (KB-086).
+    - Access errors or slow sync - check the connection, update the app, sign out and in again; check the service status in the console for known incidents.
+    - Storage full - delete large files, empty the trash, or upgrade the storage plan in the app; deleted files stay in the trash for 30 days, then are removed permanently.
+    - A VPN or battery saver can stop background sync; allow the Cloud app in these settings (KB-119).
+  preconditions: Union Mobile Cloud subscription (business backup plans are managed by the business admin).
+  escalation: Send to Digital Services L2 if files are missing after a successful backup or the error continues for more than 24 hours.
+
+- kb_id: KB-116
+  title: IoT and smart home devices - connectivity and IoT plans
+  intent: digital_services
+  sub_intents: [iot_smart_home]
+  basis: corpus
+  symptoms:
+    - My smart lights, thermostat and camera keep going offline
+    - My IoT sensors on the farm keep losing their data connection
+    - What plans do you have for IoT devices?
+    - How do I add or remove devices from my IoT account?
+  steps:
+    - Ask which devices use a Union Mobile SIM or data plan and which use the home Wi-Fi; home Wi-Fi devices depend on the router, not on Union Mobile.
+    - For SIM-based devices, check in the console that the IoT line is active, has data left and is not suspended; restart the device.
+    - Check coverage at the device location (KB-002); devices in basements or fields may need an external antenna.
+    - IoT plans have small data allowances (for example 1 GB per month with unlimited SMS) and can be pooled across devices; add or remove devices in the Union Mobile IoT portal or the app (Devices > IoT).
+    - For smart home apps, update the app and the device firmware and re-link the device in the app.
+    - Business IoT projects (many devices, custom platforms) are handled by the IoT Business team through a consultation request.
+  preconditions: Devices with a Union Mobile IoT SIM or plan.
+  escalation: Send to the IoT Business team for business deployments and to Digital Services L2 if an active IoT line has no data connection after a restart in an area with coverage.
+
+- kb_id: KB-117
+  title: App crashes, won't connect or location doesn't work
+  intent: digital_services
+  sub_intents: [apps_issue]
+  basis: corpus
+  symptoms:
+    - An app keeps crashing when I open it
+    - The app says unable to connect to server
+    - A game I downloaded slows down my phone and freezes
+    - My GPS app doesn't find places or shows the wrong location
+    - The camera app crashes and says camera not available
+  steps:
+    - Close the app fully and restart the phone; update the app and install the latest phone software update (KB-088).
+    - Unable to connect - check that mobile data or Wi-Fi works in other apps (KB-014) and that the app is allowed to use mobile data (Settings > Mobile data / Data usage).
+    - Clear the app cache (Android Settings > Apps > the app > Storage) or delete and reinstall the app; data synced to the cloud is kept.
+    - Check the app's permissions (camera, location, storage); for location turn on Location services and precise location for the app.
+    - Free storage space if less than 10% is left, and close background apps if the phone is slow.
+  preconditions: The app is installed from the official app store.
+  escalation: Union Mobile supports its own apps (Union Mobile, Cloud, TV). For problems inside other apps after these steps, the customer contacts the app developer.
+
+- kb_id: KB-118
+  title: Mobile wallet, contactless payments and Union Mobile gift cards
+  intent: digital_services
+  sub_intents: [mobile_payments]
+  basis: corpus
+  symptoms:
+    - Contactless payment with my phone doesn't work at the store
+    - How do I set up tap to pay on my phone?
+    - How do I redeem my gift card for my plan?
+    - Can I use my Union Mobile gift card with other providers?
+    - Someone used my digital gift card without my permission
+  steps:
+    - Set up tap to pay in the wallet app (Apple Wallet or Google Wallet) by adding a bank card; the bank approves the card.
+    - If contactless fails - turn on NFC (Android Settings > Connected devices), set the wallet as the default payment app, unlock the phone and hold the top of it near the reader.
+    - Declined wallet payments are decided by the bank or the wallet provider, not by Union Mobile; the customer contacts the bank if the card is declined.
+    - Union Mobile gift cards are redeemed in the app (Payments > Redeem gift card) with the card number and PIN; they pay for bills, plans, devices and accessories, only with Union Mobile.
+    - Digital gift cards are bought in the app with a personal message and sent by email; a card with a wrong PIN is reissued by the agent.
+    - If a gift card was used without permission, freeze the card in the console and open a case (KB-030).
+  preconditions: NFC-capable phone for contactless payments.
+  escalation: Send to Payments L2 if a redeemed gift card balance does not appear on the account within 24 hours.
+
+- kb_id: KB-119
+  title: Parental controls, content filtering and VPN security services
+  intent: digital_services
+  sub_intents: [security_services]
+  basis: corpus
+  symptoms:
+    - I need help setting up parental controls to limit games for my child
+    - Content filtering is blocking websites and apps by mistake
+    - My automatic sync stops when I connect to the VPN
+    - Can you recommend a VPN?
+  steps:
+    - Union Mobile Family Controls (in the app, Account > Family Controls) filter websites and apps by age, set screen-time limits and block third-party purchases for a line.
+    - Phone settings add more limits - iPhone Screen Time > Content & Privacy Restrictions, Android Digital Wellbeing & parental controls (Google Family Link).
+    - Content filtering blocks a site or app by mistake - check the filter level for the line in the app and add the site to the allowed list; changes apply in a few minutes.
+    - Union Mobile Secure (VPN and antivirus) is an add-on in the app; after installing it, sign in and turn on Protection.
+    - If a VPN breaks other apps or sync, turn the VPN off to test, update the VPN app and allow the affected apps to bypass the VPN (split tunneling).
+  preconditions: Account holder for Family Controls and add-ons.
+  escalation: Send to Digital Services L2 if the filter level cannot be changed or a site stays blocked after it is allowed. Parental controls on other devices (game consoles, AR or VR headsets) are set with the device maker.

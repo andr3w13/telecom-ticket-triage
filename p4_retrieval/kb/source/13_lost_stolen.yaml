@@ -1,0 +1,90 @@
+# Intent: lost_stolen (taxonomy v1). KB-102 (SIM swap / account takeover) is security_fraud/account_compromised.
+
+- kb_id: KB-098
+  title: Report a lost or stolen phone and suspend the line
+  intent: lost_stolen
+  sub_intents: [block_sim]
+  basis: corpus
+  symptoms:
+    - My phone was stolen
+    - I lost my phone and want to block my SIM
+    - Someone took my phone, stop my line
+  steps:
+    - Verify the customer's identity with questions that do not need the phone (account PIN, billing address).
+    - Suspend the line immediately in the console with the reason "Lost" or "Stolen". This blocks calls, texts and data on the SIM; there is no fee for a lost/stolen suspension.
+    - Ask the customer to change passwords for email and banking apps, because texts with codes could be read on an unlocked phone.
+    - Help the customer locate, lock or erase the phone (KB-099). For stolen phones, offer to block the device by IMEI (KB-100).
+    - Explain that billing continues during suspension and how to restore service later (KB-101).
+  preconditions: Any account holder or authorized user.
+  escalation: If the customer sees calls, texts or purchases they did not make after the loss, open a Fraud case (KB-102).
+
+- kb_id: KB-099
+  title: Locate, lock or erase a lost phone
+  intent: lost_stolen
+  sub_intents: [device_blocking]
+  basis: corpus
+  symptoms:
+    - Can you help me find my lost phone?
+    - How do I track my phone's location?
+    - I want to lock my phone remotely
+  steps:
+    - Union Mobile cannot share the phone's location; the customer uses the phone maker's service.
+    - iPhone - sign in to Find My on another Apple device or on the Find My website and choose Mark As Lost.
+    - Android - use Find My Device from another device signed in to the same Google account and choose Secure device.
+    - Erase the phone remotely only when it will not be recovered; after erasing it cannot be located.
+    - If the phone was stolen, suspend the line (KB-098) and report the theft to the police; do not try to recover it yourself.
+  preconditions: The phone's location service was turned on before it was lost.
+  escalation: No escalation needed.
+
+- kb_id: KB-100
+  title: Block a stolen phone by IMEI
+  intent: lost_stolen
+  sub_intents: [device_blocking]
+  basis: general
+  symptoms:
+    - Block my stolen phone so nobody can use it
+    - Blacklist my phone's IMEI
+    - Make sure the thief can't use my phone with another SIM
+  steps:
+    - Get the IMEI from the console device record, the original box or the receipt.
+    - Add the IMEI to the stolen device list in the console. The phone then cannot be used on Union Mobile or on partner networks that share the list.
+    - Give the customer the block reference number for the police report and insurance.
+    - If the phone is found later, the block can be removed only by the account holder with the reference number.
+  preconditions: The phone is registered to the account; the line was suspended (KB-098).
+  escalation: Send to Fraud L2 if the IMEI is not on the account or another customer reports the same IMEI.
+
+- kb_id: KB-101
+  title: Restore service after a lost phone is found or replaced
+  intent: lost_stolen
+  sub_intents: [block_sim]
+  basis: general
+  symptoms:
+    - I found my phone, can you turn my line back on?
+    - Restore my number on a new phone after theft
+    - Unsuspend my line
+  steps:
+    - Verify the customer's identity.
+    - If the phone and SIM are back, remove the lost/stolen suspension in the console; service returns within 15 minutes after a restart.
+    - If the SIM is gone, order a replacement SIM or eSIM (KB-063, KB-067) and remove the suspension when it is activated.
+    - If the phone was blocked by IMEI and is found, remove the block with the reference number (KB-100).
+  preconditions: The line was suspended as lost or stolen.
+  escalation: No escalation needed.
+
+- kb_id: KB-102
+  title: Suspected SIM swap or account takeover
+  intent: security_fraud
+  sub_intents: [account_compromised]
+  basis: corpus
+  symptoms:
+    - My phone suddenly lost service and I got a message that my SIM was changed
+    - Someone else is getting my texts and calls
+    - I got a notification about a new SIM I didn't order
+    - I think someone hacked my account
+  steps:
+    - Treat this as critical. Verify identity with questions that do not depend on the phone.
+    - Check the account history for a recent SIM change, eSIM download, port-out request or password reset.
+    - If a SIM change was not made by the customer, suspend the line immediately and issue a new SIM to the customer in a store with photo ID.
+    - Reset the account PIN and app password (KB-073, KB-074) and turn on port-out protection (KB-072).
+    - Tell the customer to secure email and banking accounts, which may receive codes by text.
+  preconditions: The customer did not request the SIM change or account changes.
+  escalation: Always open a Fraud case with priority critical and transfer to the Fraud team during their working hours.

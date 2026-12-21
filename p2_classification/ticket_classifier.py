@@ -90,12 +90,14 @@ class TicketClassifier:
     в службу поддержки телекоммуникационной компании.
 
     Доступные режимы:
+        main     - сначала категория, затем подкатегория этой категории
         quality  — RoBERTa с мягким иерархическим ограничением
         balanced — RoBERTa с определением категории снизу вверх
         fast     — TF-IDF + LinearSVC
     """
 
     SUPPORTED_MODES = {
+        "main",
         "quality",
         "balanced",
         "fast"
@@ -258,7 +260,7 @@ class TicketClassifier:
             self.sub_labels
         )
 
-        if self.mode == "quality":
+        if self.mode in {"main", "quality"}:
 
             intent_path = (
                 self.models_dir
@@ -556,6 +558,23 @@ class TicketClassifier:
                 self.intent_model,
                 inputs
             )
+
+            if self.mode == "main":
+                # Декодирование из main. Выбор подкатегории ограничен выбранной темой.
+                intent_probs = softmax(intent_logits, axis=1)
+                for probs, logits in zip(intent_probs, sub_logits):
+                    parent = int(probs.argmax())
+                    allowed = np.flatnonzero(self.parent_ids == parent)
+                    local_probs = softmax(logits[allowed])
+                    best = int(local_probs.argmax())
+                    row = self._make_result(
+                        self.intent_labels[parent],
+                        self.sub_labels[allowed[best]],
+                        confidence=float(probs[parent]),
+                    )
+                    row["sub_confidence"] = float(local_probs[best])
+                    results.append(row)
+                continue
 
             joint_scores = (
 

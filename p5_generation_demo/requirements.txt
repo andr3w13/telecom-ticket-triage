@@ -1,0 +1,6 @@
+# Полная цепочка с весами P2 и P3
+-r ../p4_retrieval/requirements.txt
+-r ../p3_ner_attributes/requirements.txt
+
+sentence-transformers==6.3.0
+bitsandbytes==0.51.0 ; sys_platform == "win32" or sys_platform == "linux"

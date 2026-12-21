@@ -20,3 +20,7 @@ p1_data/model/
 /p2_classification/**/*.joblib
 /p2_classification/**/*.safetensors
 /p2_classification/**/*.zip
+presentation/
+
+# Локальные веса и токенизаторы P3
+/p3_ner_attributes/models/

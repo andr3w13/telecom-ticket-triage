@@ -1,0 +1,121 @@
+# Intent: network_coverage. Source of truth for kb/kb.jsonl (built by `build-kb`).
+# basis: corpus = steps/symptoms follow real client problems and agent advice from the
+# talkmap corpus; general = general telecom support knowledge.
+
+- kb_id: KB-001
+  title: No service or "SOS only" on the phone
+  intent: network_coverage
+  sub_intents: [no_signal]
+  basis: corpus
+  symptoms:
+    - Phone shows No Service, Searching or SOS only
+    - No bars at all and cannot make or receive calls or texts
+    - Signal disappeared suddenly in a place where it used to work
+    - Lost signal after a restart or a software update
+  steps:
+    - Check the outage map in the Union Mobile app (Support > Network status) or in the agent console for the customer's address. If an outage is listed, follow KB-003 instead.
+    - Turn Airplane mode on, wait 30 seconds, then turn it off so the phone registers on the network again.
+    - Restart the phone.
+    - Check that the line is active in the account. An overdue balance (KB-039) or a lost/stolen suspension (KB-098) removes service.
+    - Set network selection to automatic. iPhone - Settings > Cellular > Network Selection > Automatic. Android - Settings > Connections > Mobile networks > Network operators > Select automatically.
+    - Power off the phone, remove the SIM card, check it for damage and insert it again. If the phone shows "No SIM", use KB-064.
+    - Reset network settings as described in KB-089. Saved Wi-Fi passwords will be erased.
+  preconditions: The phone has no mobile signal at all. If calls work but mobile data does not, use KB-014.
+  escalation: Escalate to Network Operations (L2) if there is no reported outage, the line is active and the phone still shows No Service after all steps, or if several phones on the account lose service at the same place. Record the device model, the address and when the problem started.
+
+- kb_id: KB-002
+  title: Weak signal or poor reception in a specific area
+  intent: network_coverage
+  sub_intents: [weak_signal_area]
+  basis: corpus
+  symptoms:
+    - Only one or two bars at home, at work or in one neighbourhood
+    - Signal is fine elsewhere but poor in one place
+    - Calls break up and data is slow in the same area
+    - Reception in my area got worse recently
+  steps:
+    - Ask for the exact address or nearest cross streets and whether the problem happens indoors, outdoors or both.
+    - Check the coverage map in the Union Mobile app (Coverage tab) for that address and note the expected 4G/5G coverage.
+    - Check for planned maintenance or a reported outage near the address (KB-003).
+    - Ask the customer to test outdoors or next to a window. Thick walls, basements and metal roofs weaken the signal; for indoor-only problems use KB-006.
+    - Make sure the phone software is up to date (KB-088) and the network mode is set to automatic (5G/4G/LTE auto), not 3G only.
+    - Restart the phone after moving to the problem area so it picks the strongest cell.
+    - If the address should have good coverage, open a coverage ticket with the address, device model and the times when the problem happens.
+  preconditions: The problem is tied to a location. If the phone has no signal everywhere, use KB-001.
+  escalation: Escalate a coverage ticket to Network Engineering when the address is inside the expected coverage area and reception is poor outdoors as well, or when several customers report the same area. Engineering usually reviews coverage tickets within 3 business days; do not promise a fix date.
+
+- kb_id: KB-003
+  title: Check for and report a network outage
+  intent: network_coverage
+  sub_intents: [outage]
+  basis: corpus
+  symptoms:
+    - Service stopped working for several people in the same area
+    - Sudden loss of calls and data in my neighbourhood
+    - Is there an outage in my area?
+    - Neighbours on Union Mobile also have no service
+  steps:
+    - Check the outage map in the Union Mobile app (Support > Network status) or the outage tool in the agent console for the customer's address.
+    - If an outage is listed, tell the customer which services are affected and the latest update. Do not give a restoration time unless the outage record shows one.
+    - Offer a text notification when service is restored (opt-in in the outage record).
+    - Suggest workarounds - Wi-Fi Calling over a working Wi-Fi network (KB-090) or using the phone outside the affected area.
+    - If no outage is listed, troubleshoot the device with KB-001. If several customers report the same area, create a new outage report with the address, affected services and start time.
+    - After restoration, ask the customer to restart the phone if it does not reconnect within 15 minutes.
+  preconditions: The customer suspects a wider network problem, or several devices are affected at the same place.
+  escalation: Create or attach to an outage ticket for Network Operations when 3 or more customers report the same area or when emergency calling is affected. For outages longer than 24 hours, see KB-004 for service credits.
+
+- kb_id: KB-004
+  title: Service credit after a long network outage
+  intent: network_coverage
+  sub_intents: [outage]
+  basis: corpus
+  symptoms:
+    - Can I get money back for the days without service?
+    - The outage lasted more than a day and I still paid for it
+    - Compensation for network downtime
+  steps:
+    - Confirm in the outage record that the customer's address was inside the affected area and note the start and end time.
+    - Outage credits apply only when a confirmed outage lasted more than 24 consecutive hours.
+    - The credit equals the daily share of the monthly plan price for each full day without service.
+    - Apply the credit in the billing console with the reason "Network outage credit" and the outage ticket number.
+    - Tell the customer the credit amount and that it appears on the next bill.
+  preconditions: Only for outages confirmed in the outage record. Device faults and coverage gaps do not qualify for outage credits.
+  escalation: Send to Billing L2 if the requested credit is larger than one month of plan charges, the account is a business account, or the customer reports an outage that is not in the outage record.
+
+- kb_id: KB-005
+  title: 5G not showing or phone stuck on 4G/LTE
+  intent: network_coverage
+  sub_intents: [weak_signal_area]
+  basis: corpus
+  symptoms:
+    - Phone shows 4G or LTE instead of 5G
+    - The 5G icon disappeared
+    - I pay for 5G but never get it
+    - 5G connection keeps falling back to LTE
+  steps:
+    - Check that the phone model supports 5G on Union Mobile and that its software is up to date (KB-088).
+    - Check that the plan includes 5G access (Union Mobile app > Plan > Plan details).
+    - Check the coverage map. 5G is not available everywhere; outside 5G areas the phone correctly uses 4G/LTE.
+    - Turn on 5G. iPhone - Settings > Cellular > Cellular Data Options > Voice & Data > 5G Auto. Android - Settings > Connections > Mobile networks > Network mode > 5G/LTE/3G/2G (auto connect).
+    - Turn off Low Power Mode or Battery Saver, because it can disable 5G.
+    - Restart the phone. If it still shows LTE inside a 5G area, reset network settings (KB-089).
+  preconditions: 5G-capable phone and a plan that includes 5G.
+  escalation: Open a network ticket if the customer is inside a 5G area, on a 5G plan, with an up-to-date 5G phone and still never connects to 5G after all steps.
+
+- kb_id: KB-006
+  title: Poor signal indoors at home or in the office
+  intent: network_coverage
+  sub_intents: [weak_signal_area]
+  basis: general
+  symptoms:
+    - Signal is good outside but drops as soon as I go inside
+    - No reception in the basement or in some rooms
+    - I have to stand by the window to make a call
+  steps:
+    - Confirm that outdoor reception at the same address is good. If it is poor outdoors too, use KB-002.
+    - Turn on Wi-Fi Calling (KB-090) so calls and texts go over the home or office Wi-Fi.
+    - Ask the customer to keep the phone away from metal objects and thick walls and to test near a window or on a higher floor.
+    - Remove thick or metal phone cases and test again.
+    - If Wi-Fi Calling is not possible, check in the agent console whether the address is eligible for a Union Mobile signal booster and explain the eligibility conditions shown there.
+  preconditions: Outdoor reception at the address is acceptable; the problem is indoors only.
+  escalation: Escalate to Network Engineering only if outdoor reception is also poor. Signal booster requests that are not eligible in the console go to L2 for review.

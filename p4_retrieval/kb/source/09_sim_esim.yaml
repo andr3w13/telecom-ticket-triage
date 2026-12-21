@@ -1,0 +1,163 @@
+# Intent: sim_esim (taxonomy v1: puk_locked -> replacement, esim_transfer -> activation).
+
+- kb_id: KB-061
+  title: Activate a new Union Mobile SIM card
+  intent: sim_esim
+  sub_intents: [activation]
+  basis: corpus
+  symptoms:
+    - I received my new SIM card, how do I activate it?
+    - Activate SIM for my new line
+    - New SIM card setup
+  steps:
+    - Power off the phone, insert the SIM card into the SIM tray and power the phone on.
+    - Open the Union Mobile app > Activate SIM and enter the 19 or 20 digit ICCID number printed on the SIM card, or scan its barcode.
+    - Follow the prompts on the screen to choose a plan or confirm the existing line.
+    - Activation usually completes within 15 minutes. Restart the phone when the app shows "Activated".
+    - Make a test call and send a test text.
+  preconditions: The SIM card was ordered for this account. For an eSIM use KB-067.
+  escalation: If the SIM is not active after 1 hour, use KB-062.
+
+- kb_id: KB-062
+  title: New SIM or line not activating
+  intent: sim_esim
+  sub_intents: [activation]
+  basis: general
+  symptoms:
+    - My new SIM still says no service after activation
+    - Activation failed in the app
+    - SIM not provisioned error
+  steps:
+    - Check the activation status of the SIM (ICCID) and the line in the console.
+    - If the status is "Pending", wait 1 hour from the request and then restart the phone.
+    - If the status is "Failed", check that the ICCID matches the card in the phone and retry the activation in the console.
+    - Check that the phone is unlocked or a Union Mobile phone (KB-087).
+    - If the line is a ported number, check the port status (KB-095).
+  preconditions: The customer has tried to activate a SIM using KB-061.
+  escalation: Send to Provisioning L2 if activation fails twice in the console or stays pending for more than 4 hours.
+
+- kb_id: KB-063
+  title: Replace a damaged or lost SIM card
+  intent: sim_esim
+  sub_intents: [replacement]
+  basis: corpus
+  symptoms:
+    - My SIM card is damaged and doesn't work
+    - I need a new SIM card
+    - My SIM is broken or bent
+    - Lost my SIM card
+  steps:
+    - Verify the customer's identity fully, because a SIM replacement moves the phone number to a new card.
+    - Order a replacement - in a Union Mobile store with photo ID (same day) or by mail to the address on the account (2-3 business days). eSIM is an instant alternative on compatible phones (KB-067).
+    - When the new SIM arrives, activate it with KB-061. The old SIM stops working as soon as the new one is activated.
+    - The phone number, plan and balance stay the same. Contacts stored on the old SIM are not transferred.
+    - If the SIM was lost together with the phone, follow KB-098 first.
+  preconditions: Account holder or authorized user.
+  escalation: Send to Fraud L2 if the identity check fails or the customer reports that a SIM replacement was made without their request (KB-102).
+
+- kb_id: KB-064
+  title: "\"No SIM\" or \"SIM not detected\" error"
+  intent: sim_esim
+  sub_intents: [replacement]
+  basis: general
+  symptoms:
+    - Phone says No SIM card inserted
+    - SIM card not detected
+    - Invalid SIM message
+  steps:
+    - Power off the phone, remove the SIM tray, check the SIM for scratches or bending, and insert it again with the right orientation.
+    - Clean the gold contacts gently with a dry soft cloth.
+    - Restart the phone and check for software updates (KB-088).
+    - Test the SIM in another phone and another SIM in this phone, if available.
+    - If the SIM does not work in any phone, order a replacement (KB-063). If no SIM works in this phone, the SIM tray or phone is faulty.
+  preconditions: Physical SIM card in the phone.
+  escalation: Refer to device repair if other SIM cards also fail in the phone (repair is not covered by this KB).
+
+- kb_id: KB-065
+  title: "SIM locked: wrong PIN entered and PUK code required"
+  intent: sim_esim
+  sub_intents: [replacement]
+  basis: general
+  symptoms:
+    - My phone asks for a PUK code
+    - SIM is locked after entering the wrong PIN
+    - PIN blocked on my SIM card
+  steps:
+    - Explain that the SIM locks after 3 wrong SIM PIN attempts and then needs the 8-digit PUK code.
+    - After full identity verification, give the PUK from the console, or the customer can see it in the Union Mobile app > Account > SIM details.
+    - Ask the customer to enter the PUK slowly, then choose a new SIM PIN.
+    - Warn that after 10 wrong PUK attempts the SIM is permanently blocked and must be replaced (KB-063).
+    - Remind the customer that the SIM PIN is different from the account PIN (KB-073).
+  preconditions: Identity verified. Never read the PUK to someone who is not the account holder or an authorized user.
+  escalation: If the SIM is permanently blocked, order a replacement (KB-063). Send to Fraud L2 if someone else tried to get the PUK.
+
+- kb_id: KB-066
+  title: Turn the SIM PIN on or off, or change it
+  intent: sim_esim
+  sub_intents: [replacement]
+  basis: general
+  symptoms:
+    - How do I remove the PIN request when my phone starts?
+    - I want to set a PIN on my SIM card
+    - Change my SIM PIN
+  steps:
+    - iPhone - Settings > Cellular > SIM PIN.
+    - Android - Settings > Security > Other security settings > Set up SIM card lock.
+    - The default SIM PIN is printed on the SIM card holder; if it is unknown, do not guess, because 3 wrong attempts lock the SIM (KB-065).
+    - Turn the lock on or off, or choose Change PIN, and enter the current PIN.
+  preconditions: The customer knows the current SIM PIN.
+  escalation: No escalation needed.
+
+- kb_id: KB-067
+  title: Set up an eSIM on your phone
+  intent: sim_esim
+  sub_intents: [activation]
+  basis: general
+  symptoms:
+    - How do I activate an eSIM?
+    - I want to use eSIM instead of a physical SIM
+    - Where do I get the eSIM QR code?
+  steps:
+    - Check that the phone supports eSIM and is unlocked or a Union Mobile phone (KB-087).
+    - Connect the phone to Wi-Fi.
+    - Union Mobile app > Account > SIM > Get eSIM. The app installs the eSIM directly or shows a QR code to scan.
+    - iPhone - Settings > Cellular > Add eSIM > Use QR Code. Android - Settings > Connections > SIM manager > Add eSIM.
+    - Label the line, choose it for calls and data, and restart the phone.
+    - The physical SIM for the same number stops working when the eSIM is active.
+  preconditions: eSIM-compatible phone, identity verified.
+  escalation: Send to Provisioning L2 if the QR code fails with an error after 2 attempts.
+
+- kb_id: KB-068
+  title: Move an eSIM to a new phone
+  intent: sim_esim
+  sub_intents: [activation]
+  basis: general
+  symptoms:
+    - I got a new phone, how do I move my eSIM?
+    - Transfer eSIM from old iPhone to new iPhone
+    - Switch from physical SIM to eSIM on my new phone
+  steps:
+    - Keep both phones nearby, charged and on Wi-Fi.
+    - iPhone to iPhone - on the new iPhone go to Settings > Cellular > Add eSIM > Transfer From Nearby iPhone and confirm on the old phone.
+    - Android, or between different brands - request a new eSIM in the Union Mobile app (Account > SIM > Get eSIM) and install it on the new phone (KB-067).
+    - The eSIM on the old phone stops working after the transfer.
+    - Do not delete the eSIM from the old phone before the new one works.
+  preconditions: The new phone supports eSIM and is unlocked or a Union Mobile phone.
+  escalation: If the transfer fails, use KB-069.
+
+- kb_id: KB-069
+  title: eSIM deleted or not working after a phone reset
+  intent: sim_esim
+  sub_intents: [activation]
+  basis: general
+  symptoms:
+    - I deleted my eSIM by mistake
+    - eSIM disappeared after factory reset
+    - eSIM shows no service
+  steps:
+    - Verify the customer's identity fully.
+    - A deleted eSIM cannot be restored; issue a new eSIM profile in the console or ask the customer to request one in the app (Account > SIM > Get eSIM).
+    - Install the new profile on Wi-Fi (KB-067) and restart the phone.
+    - If the eSIM is installed but shows no service, check that it is selected for calls and data and that the line is active.
+  preconditions: eSIM line on the account.
+  escalation: Send to Provisioning L2 if a new eSIM profile cannot be issued or still shows no service.

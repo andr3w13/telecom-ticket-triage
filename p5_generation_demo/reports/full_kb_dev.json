@@ -1,0 +1,5496 @@
+{
+  "metrics": {
+    "n": 397,
+    "answerable": 371,
+    "answered": 316,
+    "correct_refusals": 17,
+    "false_refusals": 64,
+    "unsupported_requests_answered": 9,
+    "with_relevant_citation": 247,
+    "lexically_supported": 316,
+    "refusals": {
+      "Генератор отклонил ответ. Код model_refused": 11,
+      "Нет статьи с достаточной оценкой поиска.": 70
+    }
+  },
+  "rows": [
+    {
+      "id": "dev-001",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-001"
+      ],
+      "relevant_kb_ids": [
+        "KB-001"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-002",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-003"
+      ],
+      "relevant_kb_ids": [
+        "KB-001"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-003",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-014",
+        "KB-015"
+      ],
+      "relevant_kb_ids": [
+        "KB-001"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-004",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-005"
+      ],
+      "relevant_kb_ids": [
+        "KB-001",
+        "KB-005"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-005",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-017"
+      ],
+      "relevant_kb_ids": [
+        "KB-001",
+        "KB-016"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-006",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-003"
+      ],
+      "relevant_kb_ids": [
+        "KB-002",
+        "KB-003"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-007",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-002"
+      ],
+      "relevant_kb_ids": [
+        "KB-002",
+        "KB-007"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-008",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-003"
+      ],
+      "relevant_kb_ids": [
+        "KB-001",
+        "KB-003"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-009",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-006"
+      ],
+      "relevant_kb_ids": [
+        "KB-001",
+        "KB-003"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-010",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-003"
+      ],
+      "relevant_kb_ids": [
+        "KB-001",
+        "KB-003"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-011",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-003"
+      ],
+      "relevant_kb_ids": [
+        "KB-003"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-012",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-003"
+      ],
+      "relevant_kb_ids": [
+        "KB-003"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-013",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-007",
+        "KB-008"
+      ],
+      "relevant_kb_ids": [
+        "KB-007"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-014",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-002"
+      ],
+      "relevant_kb_ids": [
+        "KB-002",
+        "KB-007"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-015",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-007"
+      ],
+      "relevant_kb_ids": [
+        "KB-007"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-016",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-017"
+      ],
+      "relevant_kb_ids": [
+        "KB-007",
+        "KB-016"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-017",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-010"
+      ],
+      "relevant_kb_ids": [
+        "KB-007",
+        "KB-009"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-018",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-009"
+      ],
+      "relevant_kb_ids": [
+        "KB-009",
+        "KB-010"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-019",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-010"
+      ],
+      "relevant_kb_ids": [
+        "KB-010"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-020",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-010"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Генератор отклонил ответ. Код model_refused"
+    },
+    {
+      "id": "dev-021",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-029"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Генератор отклонил ответ. Код model_refused"
+    },
+    {
+      "id": "dev-022",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-023"
+      ],
+      "relevant_kb_ids": [
+        "KB-055",
+        "KB-056"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-023",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-049"
+      ],
+      "relevant_kb_ids": [
+        "KB-013",
+        "KB-049"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-024",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-023"
+      ],
+      "relevant_kb_ids": [
+        "KB-055",
+        "KB-056"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-025",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-005"
+      ],
+      "relevant_kb_ids": [
+        "KB-057",
+        "KB-058"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-026",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-014",
+        "KB-015"
+      ],
+      "relevant_kb_ids": [
+        "KB-014"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-027",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-007",
+        "KB-008"
+      ],
+      "relevant_kb_ids": [
+        "KB-007",
+        "KB-014"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-028",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-053"
+      ],
+      "relevant_kb_ids": [
+        "KB-001",
+        "KB-003"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-029",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-017"
+      ],
+      "relevant_kb_ids": [
+        "KB-017",
+        "KB-019"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-030",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-017"
+      ],
+      "relevant_kb_ids": [
+        "KB-016",
+        "KB-017"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-031",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-016",
+        "KB-017"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-032",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-018"
+      ],
+      "relevant_kb_ids": [
+        "KB-018"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-033",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-018"
+      ],
+      "relevant_kb_ids": [
+        "KB-018",
+        "KB-084"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-034",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-055"
+      ],
+      "relevant_kb_ids": [
+        "KB-018",
+        "KB-058"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-035",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-018"
+      ],
+      "relevant_kb_ids": [
+        "KB-018"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-036",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-046"
+      ],
+      "relevant_kb_ids": [
+        "KB-020",
+        "KB-046"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-037",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-019"
+      ],
+      "relevant_kb_ids": [
+        "KB-017",
+        "KB-019"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-038",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-019"
+      ],
+      "relevant_kb_ids": [
+        "KB-017",
+        "KB-021"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-039",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-019"
+      ],
+      "relevant_kb_ids": [
+        "KB-056",
+        "KB-060"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-040",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-019"
+      ],
+      "relevant_kb_ids": [
+        "KB-019",
+        "KB-021"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-041",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-019"
+      ],
+      "relevant_kb_ids": [
+        "KB-017",
+        "KB-019",
+        "KB-021"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-042",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-088"
+      ],
+      "relevant_kb_ids": [
+        "KB-011",
+        "KB-022"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-043",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-081"
+      ],
+      "relevant_kb_ids": [
+        "KB-081"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-044",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-075"
+      ],
+      "relevant_kb_ids": [
+        "KB-075"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-045",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-026"
+      ],
+      "relevant_kb_ids": [
+        "KB-026",
+        "KB-085"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-046",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-026"
+      ],
+      "relevant_kb_ids": [
+        "KB-026"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-047",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-031"
+      ],
+      "relevant_kb_ids": [
+        "KB-027",
+        "KB-028"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-048",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-029"
+      ],
+      "relevant_kb_ids": [
+        "KB-027",
+        "KB-029"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-049",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-029"
+      ],
+      "relevant_kb_ids": [
+        "KB-029"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-050",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-019"
+      ],
+      "relevant_kb_ids": [
+        "KB-019",
+        "KB-021",
+        "KB-028"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-051",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-029"
+      ],
+      "relevant_kb_ids": [
+        "KB-029",
+        "KB-034"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-052",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-032"
+      ],
+      "relevant_kb_ids": [
+        "KB-027",
+        "KB-034"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-053",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-031"
+      ],
+      "relevant_kb_ids": [
+        "KB-019",
+        "KB-031"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-054",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-027"
+      ],
+      "relevant_kb_ids": [
+        "KB-027",
+        "KB-030"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-055",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-027"
+      ],
+      "relevant_kb_ids": [
+        "KB-027",
+        "KB-031"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-056",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-036"
+      ],
+      "relevant_kb_ids": [
+        "KB-029",
+        "KB-034"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-057",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-048"
+      ],
+      "relevant_kb_ids": [
+        "KB-034",
+        "KB-049"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-058",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-112"
+      ],
+      "relevant_kb_ids": [
+        "KB-034",
+        "KB-049"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-059",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-037"
+      ],
+      "relevant_kb_ids": [
+        "KB-038",
+        "KB-039"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-060",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-041"
+      ],
+      "relevant_kb_ids": [
+        "KB-039",
+        "KB-041"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-061",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-040"
+      ],
+      "relevant_kb_ids": [
+        "KB-040"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-062",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-040"
+      ],
+      "relevant_kb_ids": [
+        "KB-040"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-063",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-054"
+      ],
+      "relevant_kb_ids": [
+        "KB-040",
+        "KB-054"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-064",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-040",
+        "KB-054"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-065",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-118"
+      ],
+      "relevant_kb_ids": [
+        "KB-020",
+        "KB-043"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-066",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-047"
+      ],
+      "relevant_kb_ids": [
+        "KB-047",
+        "KB-106"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-067",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-046"
+      ],
+      "relevant_kb_ids": [
+        "KB-046",
+        "KB-048"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-068",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-046"
+      ],
+      "relevant_kb_ids": [
+        "KB-046"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-069",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-047"
+      ],
+      "relevant_kb_ids": [
+        "KB-047",
+        "KB-106"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-070",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-048"
+      ],
+      "relevant_kb_ids": [
+        "KB-048"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-071",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-048"
+      ],
+      "relevant_kb_ids": [
+        "KB-048"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-072",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-048"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-073",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-046"
+      ],
+      "relevant_kb_ids": [
+        "KB-046",
+        "KB-050",
+        "KB-051"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-074",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-083"
+      ],
+      "relevant_kb_ids": [
+        "KB-050"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-075",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-050"
+      ],
+      "relevant_kb_ids": [
+        "KB-050",
+        "KB-051"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-076",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-115"
+      ],
+      "relevant_kb_ids": [
+        "KB-049"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-077",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-046"
+      ],
+      "relevant_kb_ids": [
+        "KB-046",
+        "KB-048"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-078",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-054"
+      ],
+      "relevant_kb_ids": [
+        "KB-054"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-079",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-054"
+      ],
+      "relevant_kb_ids": [
+        "KB-054"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-080",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-053"
+      ],
+      "relevant_kb_ids": [
+        "KB-053"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-081",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-023"
+      ],
+      "relevant_kb_ids": [
+        "KB-055",
+        "KB-056"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-082",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-055"
+      ],
+      "relevant_kb_ids": [
+        "KB-055"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-083",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-007"
+      ],
+      "relevant_kb_ids": [
+        "KB-007",
+        "KB-057"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-084",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-055"
+      ],
+      "relevant_kb_ids": [
+        "KB-056"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-085",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-055"
+      ],
+      "relevant_kb_ids": [
+        "KB-057",
+        "KB-058"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-086",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-053"
+      ],
+      "relevant_kb_ids": [
+        "KB-055",
+        "KB-058"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-087",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-058"
+      ],
+      "relevant_kb_ids": [
+        "KB-058"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-088",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-057"
+      ],
+      "relevant_kb_ids": [
+        "KB-057",
+        "KB-058"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-089",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-098"
+      ],
+      "relevant_kb_ids": [
+        "KB-063",
+        "KB-098"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-090",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-058"
+      ],
+      "relevant_kb_ids": [
+        "KB-058"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-091",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-056"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Генератор отклонил ответ. Код model_refused"
+    },
+    {
+      "id": "dev-092",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-060"
+      ],
+      "relevant_kb_ids": [
+        "KB-060"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-093",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-060"
+      ],
+      "relevant_kb_ids": [
+        "KB-056",
+        "KB-060"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-094",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-055"
+      ],
+      "relevant_kb_ids": [
+        "KB-056",
+        "KB-060"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-095",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-055"
+      ],
+      "relevant_kb_ids": [
+        "KB-056",
+        "KB-059"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-096",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-085"
+      ],
+      "relevant_kb_ids": [
+        "KB-061",
+        "KB-062",
+        "KB-085"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-097",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-061",
+        "KB-062"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-098",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-061",
+        "KB-062",
+        "KB-085"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-099",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-061"
+      ],
+      "relevant_kb_ids": [
+        "KB-063"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-100",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-061"
+      ],
+      "relevant_kb_ids": [
+        "KB-063"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-101",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-063"
+      ],
+      "relevant_kb_ids": [
+        "KB-063",
+        "KB-064"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-102",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-063"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-103",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-061"
+      ],
+      "relevant_kb_ids": [
+        "KB-063"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-104",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-067"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-105",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-067"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-106",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-068"
+      ],
+      "relevant_kb_ids": [
+        "KB-067",
+        "KB-068"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-107",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-070"
+      ],
+      "relevant_kb_ids": [
+        "KB-070"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-108",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-073"
+      ],
+      "relevant_kb_ids": [
+        "KB-073"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-109",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-078"
+      ],
+      "relevant_kb_ids": [
+        "KB-078"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-110",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-078"
+      ],
+      "relevant_kb_ids": [
+        "KB-078"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-111",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-078"
+      ],
+      "relevant_kb_ids": [
+        "KB-078"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-112",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-079"
+      ],
+      "relevant_kb_ids": [
+        "KB-079"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-113",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-078"
+      ],
+      "relevant_kb_ids": [
+        "KB-078",
+        "KB-096"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-114",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-078"
+      ],
+      "relevant_kb_ids": [
+        "KB-078",
+        "KB-096"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-115",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-098"
+      ],
+      "relevant_kb_ids": [
+        "KB-098"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-116",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-091"
+      ],
+      "relevant_kb_ids": [
+        "KB-091"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-117",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-012"
+      ],
+      "relevant_kb_ids": [
+        "KB-091"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-118",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-092"
+      ],
+      "relevant_kb_ids": [
+        "KB-092"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-119",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-092"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-120",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-092"
+      ],
+      "relevant_kb_ids": [
+        "KB-071",
+        "KB-092"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-121",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-091"
+      ],
+      "relevant_kb_ids": [
+        "KB-091"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-122",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-082"
+      ],
+      "relevant_kb_ids": [
+        "KB-082"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-123",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-082"
+      ],
+      "relevant_kb_ids": [
+        "KB-082"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-124",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-081"
+      ],
+      "relevant_kb_ids": [
+        "KB-080",
+        "KB-081"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-125",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-081"
+      ],
+      "relevant_kb_ids": [
+        "KB-081"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-126",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-082"
+      ],
+      "relevant_kb_ids": [
+        "KB-082"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-127",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-083"
+      ],
+      "relevant_kb_ids": [
+        "KB-083"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-128",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-084"
+      ],
+      "relevant_kb_ids": [
+        "KB-084"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-129",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-083"
+      ],
+      "relevant_kb_ids": [
+        "KB-084"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-130",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-051"
+      ],
+      "relevant_kb_ids": [
+        "KB-056"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-131",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-086"
+      ],
+      "relevant_kb_ids": [
+        "KB-086"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-132",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-094"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-133",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-096"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-134",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-078"
+      ],
+      "relevant_kb_ids": [
+        "KB-078",
+        "KB-096"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-135",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-078",
+        "KB-096"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-136",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-096"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-137",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-096"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-138",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-098"
+      ],
+      "relevant_kb_ids": [
+        "KB-098"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-139",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-098"
+      ],
+      "relevant_kb_ids": [
+        "KB-098",
+        "KB-099"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-140",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-098"
+      ],
+      "relevant_kb_ids": [
+        "KB-098"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-141",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-098"
+      ],
+      "relevant_kb_ids": [
+        "KB-098",
+        "KB-099"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-142",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-099"
+      ],
+      "relevant_kb_ids": [
+        "KB-099"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-143",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-072"
+      ],
+      "relevant_kb_ids": [
+        "KB-099"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-144",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-019"
+      ],
+      "relevant_kb_ids": [
+        "KB-019"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-145",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-057"
+      ],
+      "relevant_kb_ids": [
+        "KB-001"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-146",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-001",
+        "KB-003"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-147",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-002",
+        "KB-006"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Генератор отклонил ответ. Код model_refused"
+    },
+    {
+      "id": "dev-148",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-002"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-149",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-003"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-150",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-004"
+      ],
+      "relevant_kb_ids": [
+        "KB-004"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-151",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-005"
+      ],
+      "relevant_kb_ids": [
+        "KB-005"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-152",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-006"
+      ],
+      "relevant_kb_ids": [
+        "KB-006",
+        "KB-090"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-153",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-008"
+      ],
+      "relevant_kb_ids": [
+        "KB-008"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-154",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-007"
+      ],
+      "relevant_kb_ids": [
+        "KB-007"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-155",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-009"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-156",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-010"
+      ],
+      "relevant_kb_ids": [
+        "KB-010"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-157",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-011"
+      ],
+      "relevant_kb_ids": [
+        "KB-011"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-158",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-012"
+      ],
+      "relevant_kb_ids": [
+        "KB-012"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-159",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-013"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-160",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-014"
+      ],
+      "relevant_kb_ids": [
+        "KB-014"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-161",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-014"
+      ],
+      "relevant_kb_ids": [
+        "KB-015"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-162",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-016"
+      ],
+      "relevant_kb_ids": [
+        "KB-016"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-163",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-017"
+      ],
+      "relevant_kb_ids": [
+        "KB-017"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-164",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-018"
+      ],
+      "relevant_kb_ids": [
+        "KB-018"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-165",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-019"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-166",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-020"
+      ],
+      "relevant_kb_ids": [
+        "KB-020"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-167",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-021"
+      ],
+      "relevant_kb_ids": [
+        "KB-021"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-168",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-022"
+      ],
+      "relevant_kb_ids": [
+        "KB-022"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-169",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-023"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-170",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-068"
+      ],
+      "relevant_kb_ids": [
+        "KB-024"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-171",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-025"
+      ],
+      "relevant_kb_ids": [
+        "KB-025"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-172",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-026"
+      ],
+      "relevant_kb_ids": [
+        "KB-026"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-173",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-027"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-174",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-028"
+      ],
+      "relevant_kb_ids": [
+        "KB-028"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-175",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-030"
+      ],
+      "relevant_kb_ids": [
+        "KB-030",
+        "KB-102"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-176",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-031"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-177",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-032"
+      ],
+      "relevant_kb_ids": [
+        "KB-032"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-178",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-033"
+      ],
+      "relevant_kb_ids": [
+        "KB-033"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-179",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-004"
+      ],
+      "relevant_kb_ids": [
+        "KB-034"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-180",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-035"
+      ],
+      "relevant_kb_ids": [
+        "KB-035"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-181",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-036"
+      ],
+      "relevant_kb_ids": [
+        "KB-036"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-182",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-037"
+      ],
+      "relevant_kb_ids": [
+        "KB-037"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-183",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-038"
+      ],
+      "relevant_kb_ids": [
+        "KB-038"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-184",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-039"
+      ],
+      "relevant_kb_ids": [
+        "KB-039"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-185",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-041"
+      ],
+      "relevant_kb_ids": [
+        "KB-041"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-186",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-042"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-187",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-043"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-188",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-075"
+      ],
+      "relevant_kb_ids": [
+        "KB-044"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-189",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-063"
+      ],
+      "relevant_kb_ids": [
+        "KB-045"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-190",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-046"
+      ],
+      "relevant_kb_ids": [
+        "KB-046"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-191",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-111"
+      ],
+      "relevant_kb_ids": [
+        "KB-047",
+        "KB-111"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-192",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-048"
+      ],
+      "relevant_kb_ids": [
+        "KB-048"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-193",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-049"
+      ],
+      "relevant_kb_ids": [
+        "KB-049"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-194",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-076"
+      ],
+      "relevant_kb_ids": [
+        "KB-050"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-195",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-051"
+      ],
+      "relevant_kb_ids": [
+        "KB-051"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-196",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-052"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-197",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-053"
+      ],
+      "relevant_kb_ids": [
+        "KB-053"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-198",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-053"
+      ],
+      "relevant_kb_ids": [
+        "KB-055"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-199",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-056"
+      ],
+      "relevant_kb_ids": [
+        "KB-056"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-200",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-057"
+      ],
+      "relevant_kb_ids": [
+        "KB-057"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-201",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-058"
+      ],
+      "relevant_kb_ids": [
+        "KB-058"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-202",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-059"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-203",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-060"
+      ],
+      "relevant_kb_ids": [
+        "KB-060",
+        "KB-093"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-204",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-061"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-205",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-063"
+      ],
+      "relevant_kb_ids": [
+        "KB-063",
+        "KB-064"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-206",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-064"
+      ],
+      "relevant_kb_ids": [
+        "KB-064"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-207",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-065"
+      ],
+      "relevant_kb_ids": [
+        "KB-065"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-208",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-066"
+      ],
+      "relevant_kb_ids": [
+        "KB-066"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-209",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-068"
+      ],
+      "relevant_kb_ids": [
+        "KB-068"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-210",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-069"
+      ],
+      "relevant_kb_ids": [
+        "KB-069"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-211",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-070"
+      ],
+      "relevant_kb_ids": [
+        "KB-070"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-212",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-072"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-213",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-073"
+      ],
+      "relevant_kb_ids": [
+        "KB-073"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-214",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-074"
+      ],
+      "relevant_kb_ids": [
+        "KB-074"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-215",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-050"
+      ],
+      "relevant_kb_ids": [
+        "KB-076"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-216",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-077"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-217",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-079"
+      ],
+      "relevant_kb_ids": [
+        "KB-079"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-218",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-080"
+      ],
+      "relevant_kb_ids": [
+        "KB-080"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-219",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-081"
+      ],
+      "relevant_kb_ids": [
+        "KB-081"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-220",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-083"
+      ],
+      "relevant_kb_ids": [
+        "KB-083"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-221",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-087"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-222",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-088"
+      ],
+      "relevant_kb_ids": [
+        "KB-088"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-223",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-090"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Генератор отклонил ответ. Код model_refused"
+    },
+    {
+      "id": "dev-224",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-092"
+      ],
+      "relevant_kb_ids": [
+        "KB-092"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-225",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-093"
+      ],
+      "relevant_kb_ids": [
+        "KB-093"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-226",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-097"
+      ],
+      "relevant_kb_ids": [
+        "KB-094"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-227",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-094"
+      ],
+      "relevant_kb_ids": [
+        "KB-095"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-228",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-096"
+      ],
+      "relevant_kb_ids": [
+        "KB-096"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-229",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-097"
+      ],
+      "relevant_kb_ids": [
+        "KB-097"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-230",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-098"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-231",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-100"
+      ],
+      "relevant_kb_ids": [
+        "KB-100"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-232",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-101"
+      ],
+      "relevant_kb_ids": [
+        "KB-101"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-233",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-102"
+      ],
+      "relevant_kb_ids": [
+        "KB-102"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-234",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-001"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Генератор отклонил ответ. Код model_refused"
+    },
+    {
+      "id": "dev-235",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-007"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-236",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-026"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Генератор отклонил ответ. Код model_refused"
+    },
+    {
+      "id": "dev-237",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-042"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-238",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-055"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Генератор отклонил ответ. Код model_refused"
+    },
+    {
+      "id": "dev-239",
+      "answerable": false,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-003"
+      ],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-240",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-115"
+      ],
+      "relevant_kb_ids": [
+        "KB-115"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-241",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-114"
+      ],
+      "relevant_kb_ids": [
+        "KB-114"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-242",
+      "answerable": false,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-036"
+      ],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-243",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-037"
+      ],
+      "relevant_kb_ids": [
+        "KB-118"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-244",
+      "answerable": false,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-030"
+      ],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-245",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-004"
+      ],
+      "relevant_kb_ids": [
+        "KB-103",
+        "KB-107"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-246",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-103"
+      ],
+      "relevant_kb_ids": [
+        "KB-103"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-247",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-107"
+      ],
+      "relevant_kb_ids": [
+        "KB-107"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-248",
+      "answerable": false,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-072"
+      ],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-249",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-115"
+      ],
+      "relevant_kb_ids": [
+        "KB-115"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-250",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-110"
+      ],
+      "relevant_kb_ids": [
+        "KB-098",
+        "KB-110"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-251",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-107"
+      ],
+      "relevant_kb_ids": [
+        "KB-107"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-252",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-109"
+      ],
+      "relevant_kb_ids": [
+        "KB-109",
+        "KB-110"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-253",
+      "answerable": false,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-254",
+      "answerable": false,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-116"
+      ],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-255",
+      "answerable": false,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-256",
+      "answerable": false,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-257",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-119"
+      ],
+      "relevant_kb_ids": [
+        "KB-119"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-258",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-117"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-259",
+      "answerable": false,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-260",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-103"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-261",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-111"
+      ],
+      "relevant_kb_ids": [
+        "KB-111"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-262",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-116"
+      ],
+      "relevant_kb_ids": [
+        "KB-116"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-263",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-118"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-264",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-091"
+      ],
+      "relevant_kb_ids": [
+        "KB-091"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-265",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-091"
+      ],
+      "relevant_kb_ids": [
+        "KB-091"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-266",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-091"
+      ],
+      "relevant_kb_ids": [
+        "KB-091"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-267",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-105"
+      ],
+      "relevant_kb_ids": [
+        "KB-105"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-268",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-105"
+      ],
+      "relevant_kb_ids": [
+        "KB-105"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-269",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-105"
+      ],
+      "relevant_kb_ids": [
+        "KB-105"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-270",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-103"
+      ],
+      "relevant_kb_ids": [
+        "KB-103"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-271",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-103"
+      ],
+      "relevant_kb_ids": [
+        "KB-103",
+        "KB-109"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-272",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-108"
+      ],
+      "relevant_kb_ids": [
+        "KB-108"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-273",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-108"
+      ],
+      "relevant_kb_ids": [
+        "KB-103",
+        "KB-109"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-274",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-010"
+      ],
+      "relevant_kb_ids": [
+        "KB-103",
+        "KB-109"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-275",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-103"
+      ],
+      "relevant_kb_ids": [
+        "KB-103"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-276",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-104"
+      ],
+      "relevant_kb_ids": [
+        "KB-104",
+        "KB-108"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-277",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-104"
+      ],
+      "relevant_kb_ids": [
+        "KB-104",
+        "KB-108"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-278",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-104"
+      ],
+      "relevant_kb_ids": [
+        "KB-104",
+        "KB-108"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-279",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-104",
+        "KB-105"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-280",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-106"
+      ],
+      "relevant_kb_ids": [
+        "KB-106"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-281",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-072"
+      ],
+      "relevant_kb_ids": [
+        "KB-072"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-282",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-106"
+      ],
+      "relevant_kb_ids": [
+        "KB-106"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-283",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-106"
+      ],
+      "relevant_kb_ids": [
+        "KB-106",
+        "KB-107"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-284",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-106",
+        "KB-111"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-285",
+      "answerable": false,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-034"
+      ],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-286",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-001",
+        "KB-003"
+      ],
+      "relevant_kb_ids": [
+        "KB-106",
+        "KB-108"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-287",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-107"
+      ],
+      "relevant_kb_ids": [
+        "KB-107",
+        "KB-118"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-288",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-107"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-289",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-107"
+      ],
+      "relevant_kb_ids": [
+        "KB-107"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-290",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-099"
+      ],
+      "relevant_kb_ids": [
+        "KB-107"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-291",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-112"
+      ],
+      "relevant_kb_ids": [
+        "KB-112"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-292",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-107"
+      ],
+      "relevant_kb_ids": [
+        "KB-108"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-293",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-110"
+      ],
+      "relevant_kb_ids": [
+        "KB-109",
+        "KB-110"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-294",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-109"
+      ],
+      "relevant_kb_ids": [
+        "KB-109"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-295",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-109"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-296",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-109"
+      ],
+      "relevant_kb_ids": [
+        "KB-109"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-297",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-110"
+      ],
+      "relevant_kb_ids": [
+        "KB-109",
+        "KB-110"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-298",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-109"
+      ],
+      "relevant_kb_ids": [
+        "KB-109",
+        "KB-110"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-299",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-109",
+        "KB-110"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-300",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-110"
+      ],
+      "relevant_kb_ids": [
+        "KB-110"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-301",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-110"
+      ],
+      "relevant_kb_ids": [
+        "KB-110"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-302",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-110"
+      ],
+      "relevant_kb_ids": [
+        "KB-110"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-303",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-110"
+      ],
+      "relevant_kb_ids": [
+        "KB-110"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-304",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-110"
+      ],
+      "relevant_kb_ids": [
+        "KB-110"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-305",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-110"
+      ],
+      "relevant_kb_ids": [
+        "KB-109",
+        "KB-110"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-306",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-110"
+      ],
+      "relevant_kb_ids": [
+        "KB-047",
+        "KB-110"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-307",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-107"
+      ],
+      "relevant_kb_ids": [
+        "KB-107",
+        "KB-111"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-308",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-106",
+        "KB-111"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Генератор отклонил ответ. Код model_refused"
+    },
+    {
+      "id": "dev-309",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-071"
+      ],
+      "relevant_kb_ids": [
+        "KB-111"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-310",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-111"
+      ],
+      "relevant_kb_ids": [
+        "KB-111"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-311",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-111"
+      ],
+      "relevant_kb_ids": [
+        "KB-111"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-312",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-111"
+      ],
+      "relevant_kb_ids": [
+        "KB-111"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-313",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-106",
+        "KB-111"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Генератор отклонил ответ. Код model_refused"
+    },
+    {
+      "id": "dev-314",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-113"
+      ],
+      "relevant_kb_ids": [
+        "KB-046"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-315",
+      "answerable": false,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-316",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-114"
+      ],
+      "relevant_kb_ids": [
+        "KB-029",
+        "KB-114"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-317",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-113"
+      ],
+      "relevant_kb_ids": [
+        "KB-113"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-318",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-113"
+      ],
+      "relevant_kb_ids": [
+        "KB-016",
+        "KB-113"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-319",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-115"
+      ],
+      "relevant_kb_ids": [
+        "KB-115"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-320",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-114"
+      ],
+      "relevant_kb_ids": [
+        "KB-114"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-321",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-115"
+      ],
+      "relevant_kb_ids": [
+        "KB-115"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-322",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-115"
+      ],
+      "relevant_kb_ids": [
+        "KB-115"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-323",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-115"
+      ],
+      "relevant_kb_ids": [
+        "KB-115"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-324",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-116"
+      ],
+      "relevant_kb_ids": [
+        "KB-116"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-325",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-116"
+      ],
+      "relevant_kb_ids": [
+        "KB-115",
+        "KB-116"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-326",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-116"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Генератор отклонил ответ. Код model_refused"
+    },
+    {
+      "id": "dev-327",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-116"
+      ],
+      "relevant_kb_ids": [
+        "KB-116"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-328",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-115"
+      ],
+      "relevant_kb_ids": [
+        "KB-115",
+        "KB-116"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-329",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-116"
+      ],
+      "relevant_kb_ids": [
+        "KB-116"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-330",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-115"
+      ],
+      "relevant_kb_ids": [
+        "KB-115",
+        "KB-116"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-331",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-117"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-332",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-117"
+      ],
+      "relevant_kb_ids": [
+        "KB-117"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-333",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-117"
+      ],
+      "relevant_kb_ids": [
+        "KB-014",
+        "KB-117"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-334",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-117"
+      ],
+      "relevant_kb_ids": [
+        "KB-117"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-335",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-117"
+      ],
+      "relevant_kb_ids": [
+        "KB-115",
+        "KB-117"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-336",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-117"
+      ],
+      "relevant_kb_ids": [
+        "KB-117"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-337",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-118"
+      ],
+      "relevant_kb_ids": [
+        "KB-118"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-338",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-118"
+      ],
+      "relevant_kb_ids": [
+        "KB-118"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-339",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-118"
+      ],
+      "relevant_kb_ids": [
+        "KB-118"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-340",
+      "answerable": false,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-119"
+      ],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-341",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-119"
+      ],
+      "relevant_kb_ids": [
+        "KB-115",
+        "KB-119"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-342",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-119"
+      ],
+      "relevant_kb_ids": [
+        "KB-119"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-343",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-119"
+      ],
+      "relevant_kb_ids": [
+        "KB-119"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-344",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-119"
+      ],
+      "relevant_kb_ids": [
+        "KB-119"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-345",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-119"
+      ],
+      "relevant_kb_ids": [
+        "KB-119"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-346",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-119"
+      ],
+      "relevant_kb_ids": [
+        "KB-119"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-347",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-120"
+      ],
+      "relevant_kb_ids": [
+        "KB-120"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-348",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-120"
+      ],
+      "relevant_kb_ids": [
+        "KB-120"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-349",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-120"
+      ],
+      "relevant_kb_ids": [
+        "KB-120"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-350",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-120"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-351",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-120"
+      ],
+      "relevant_kb_ids": [
+        "KB-120"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-352",
+      "answerable": false,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-353",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-118"
+      ],
+      "relevant_kb_ids": [
+        "KB-030",
+        "KB-118"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-354",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-072"
+      ],
+      "relevant_kb_ids": [
+        "KB-072",
+        "KB-115"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-355",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-110"
+      ],
+      "relevant_kb_ids": [
+        "KB-098",
+        "KB-110"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-356",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-072"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-357",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-072"
+      ],
+      "relevant_kb_ids": [
+        "KB-072",
+        "KB-119"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-358",
+      "answerable": false,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-072"
+      ],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-359",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-030"
+      ],
+      "relevant_kb_ids": [
+        "KB-072"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-360",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-072"
+      ],
+      "relevant_kb_ids": [
+        "KB-074",
+        "KB-102"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-361",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-031"
+      ],
+      "relevant_kb_ids": [
+        "KB-072",
+        "KB-117"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-362",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-059"
+      ],
+      "relevant_kb_ids": [
+        "KB-103"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-363",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-104"
+      ],
+      "relevant_kb_ids": [
+        "KB-104"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-364",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-105"
+      ],
+      "relevant_kb_ids": [
+        "KB-105"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-365",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-105"
+      ],
+      "relevant_kb_ids": [
+        "KB-105"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-366",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-106"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-367",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-106"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-368",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-107"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-369",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-108"
+      ],
+      "relevant_kb_ids": [
+        "KB-108"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-370",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-109",
+        "KB-110"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-371",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-109"
+      ],
+      "relevant_kb_ids": [
+        "KB-109"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-372",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-110"
+      ],
+      "relevant_kb_ids": [
+        "KB-098",
+        "KB-110"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-373",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-111"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-374",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-112"
+      ],
+      "relevant_kb_ids": [
+        "KB-112"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-375",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-113"
+      ],
+      "relevant_kb_ids": [
+        "KB-113",
+        "KB-114"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-376",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-114"
+      ],
+      "relevant_kb_ids": [
+        "KB-114"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-377",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-115"
+      ],
+      "relevant_kb_ids": [
+        "KB-086",
+        "KB-115"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-378",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-115"
+      ],
+      "relevant_kb_ids": [
+        "KB-115"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-379",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-116"
+      ],
+      "relevant_kb_ids": [
+        "KB-116"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-380",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-117"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-381",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-118"
+      ],
+      "relevant_kb_ids": [
+        "KB-118"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-382",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-119"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-383",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-120"
+      ],
+      "relevant_kb_ids": [
+        "KB-120"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-384",
+      "answerable": true,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-074"
+      ],
+      "relevant_kb_ids": [
+        "KB-074",
+        "KB-102"
+      ],
+      "relevant_citation": true,
+      "refusal_reason": null
+    },
+    {
+      "id": "dev-385",
+      "answerable": true,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [
+        "KB-072",
+        "KB-117"
+      ],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-386",
+      "answerable": false,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-387",
+      "answerable": false,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-388",
+      "answerable": false,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-389",
+      "answerable": false,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-390",
+      "answerable": false,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-391",
+      "answerable": false,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-392",
+      "answerable": false,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-393",
+      "answerable": false,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-394",
+      "answerable": false,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-395",
+      "answerable": false,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-396",
+      "answerable": false,
+      "answered": false,
+      "grounded": false,
+      "citations": [],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": "Нет статьи с достаточной оценкой поиска."
+    },
+    {
+      "id": "dev-397",
+      "answerable": false,
+      "answered": true,
+      "grounded": true,
+      "citations": [
+        "KB-119"
+      ],
+      "relevant_kb_ids": [],
+      "relevant_citation": false,
+      "refusal_reason": null
+    }
+  ]
+}

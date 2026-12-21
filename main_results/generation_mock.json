@@ -1,0 +1,155 @@
+{
+  "task": "generation",
+  "model": "mock",
+  "config": {
+    "llm": {
+      "backend": "mock",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "load_in_4bit": true,
+      "max_new_tokens": 256,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "seed": 42,
+      "allow_cpu": false,
+      "cache_dir": "data/cache/llm",
+      "use_cache": true
+    },
+    "generation": {
+      "max_articles": 3,
+      "max_context_turns": 3,
+      "refusal_marker": "INSUFFICIENT_CONTEXT",
+      "escalation_hint": "Recommend escalation to L2 support.",
+      "refusal": {
+        "min_retrieval_score": null,
+        "max_unsupported_ratio": 0.34,
+        "other_intent_min_confidence": 0.6
+      },
+      "postprocess": {
+        "unsupported_action": "remove",
+        "auto_cite": true
+      },
+      "groundedness": {
+        "method": "lexical",
+        "lexical_threshold": 0.5,
+        "hybrid_lexical_threshold": 0.8,
+        "nli_model": "cross-encoder/nli-deberta-v3-base",
+        "nli_threshold": 0.5,
+        "strict_numbers": true
+      },
+      "eval": {
+        "eval_path": "data/eval/generation_eval.jsonl",
+        "kb_path": "tests/fixtures/generation_kb_sample.jsonl",
+        "retriever": "simple_bm25",
+        "top_k": 3,
+        "report_split": "test",
+        "judge_method": null,
+        "metrics_dir": "reports/metrics",
+        "predictions_dir": "reports/generation"
+      },
+      "api": {
+        "max_text_chars": 4000,
+        "max_context_turns": 20,
+        "max_turn_chars": 2000,
+        "min_latin_ratio": 0.8,
+        "allowed_speakers": [
+          "agent",
+          "client"
+        ]
+      }
+    },
+    "eval": {
+      "eval_path": "data/eval/generation_eval.jsonl",
+      "kb_path": "tests/fixtures/generation_kb_sample.jsonl",
+      "retriever": "simple_bm25",
+      "top_k": 3,
+      "report_split": "test",
+      "judge_method": null,
+      "metrics_dir": "reports/metrics",
+      "predictions_dir": "reports/generation"
+    },
+    "judge_method": "lexical"
+  },
+  "seed": 42,
+  "git_commit": "f1388b5b2633226c5de87221225b439f959a494c",
+  "split": "test",
+  "metrics": {
+    "n": 45,
+    "n_answerable": 20,
+    "n_unanswerable": 25,
+    "n_answered": 24,
+    "refusal_precision": 0.9524,
+    "refusal_recall": 0.8,
+    "refusal_f1": 0.8696,
+    "answer_rate_answerable": 0.95,
+    "groundedness_rate": 1.0,
+    "sentence_support_rate": 1.0,
+    "judge_groundedness_rate": 1.0,
+    "citation_accuracy": 0.9474,
+    "citation_coverage": 1.0,
+    "citation_validity_raw": 1.0,
+    "retrieval_hit_rate": 1.0,
+    "refusal_reasons": {
+      "answered": 24,
+      "model_refused": 17,
+      "no_articles": 4
+    },
+    "llm_latency_ms_p50": 0.1,
+    "llm_latency_ms_p95": 0.1,
+    "draft_latency_ms_p95": 1.0
+  },
+  "tuned_thresholds_on_dev": {
+    "min_retrieval_score": 2.9768,
+    "max_unsupported_ratio": null
+  },
+  "metrics_with_tuned_thresholds": {
+    "n": 45,
+    "n_answerable": 20,
+    "n_unanswerable": 25,
+    "n_answered": 22,
+    "refusal_precision": 0.913,
+    "refusal_recall": 0.84,
+    "refusal_f1": 0.875,
+    "answer_rate_answerable": 0.9,
+    "groundedness_rate": 1.0,
+    "sentence_support_rate": 1.0,
+    "judge_groundedness_rate": 1.0,
+    "citation_accuracy": 0.9444,
+    "citation_coverage": 1.0,
+    "citation_validity_raw": 1.0,
+    "retrieval_hit_rate": 1.0,
+    "refusal_reasons": {
+      "answered": 22,
+      "model_refused": 4,
+      "low_retrieval_score": 15,
+      "no_articles": 4
+    },
+    "llm_latency_ms_p50": 0.1,
+    "llm_latency_ms_p95": 0.1,
+    "draft_latency_ms_p95": 1.0
+  },
+  "metrics_dev": {
+    "n": 45,
+    "n_answerable": 20,
+    "n_unanswerable": 25,
+    "n_answered": 23,
+    "refusal_precision": 1.0,
+    "refusal_recall": 0.88,
+    "refusal_f1": 0.9362,
+    "answer_rate_answerable": 1.0,
+    "groundedness_rate": 1.0,
+    "sentence_support_rate": 1.0,
+    "judge_groundedness_rate": 1.0,
+    "citation_accuracy": 1.0,
+    "citation_coverage": 1.0,
+    "citation_validity_raw": 1.0,
+    "retrieval_hit_rate": 1.0,
+    "refusal_reasons": {
+      "answered": 23,
+      "model_refused": 15,
+      "no_articles": 7
+    },
+    "llm_latency_ms_p50": 0.1,
+    "llm_latency_ms_p95": 0.1,
+    "draft_latency_ms_p95": 0.9
+  }
+}

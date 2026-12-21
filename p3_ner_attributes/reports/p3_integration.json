@@ -1,0 +1,207 @@
+{
+  "selection_split": "silver_validation",
+  "ner": "roberta-base",
+  "sentiment": "roberta-base",
+  "urgency": "tfidf_logreg",
+  "urgency_rules_enabled": false,
+  "routing": {
+    "levels": [
+      "low",
+      "medium",
+      "high",
+      "critical"
+    ],
+    "default_queue": "L1_general",
+    "queues": {
+      "network_coverage": "L1_network",
+      "call_quality": "L1_network",
+      "mobile_data": "L1_data",
+      "messaging": "L1_data",
+      "billing": "L1_billing",
+      "payment": "L1_billing",
+      "plan_change": "L1_sales",
+      "roaming": "L1_roaming",
+      "sim_esim": "L1_sim",
+      "account": "L1_account",
+      "device_support": "L1_device",
+      "equipment": "L1_equipment",
+      "digital_services": "L1_digital",
+      "security_fraud": "L2_security",
+      "lost_stolen": "L2_security",
+      "other": "L1_general"
+    },
+    "priority": {
+      "critical": {
+        "priority": "P1",
+        "sla_minutes": 15
+      },
+      "high": {
+        "priority": "P2",
+        "sla_minutes": 60
+      },
+      "medium": {
+        "priority": "P3",
+        "sla_minutes": 240
+      },
+      "low": {
+        "priority": "P4",
+        "sla_minutes": 1440
+      }
+    },
+    "escalation": {
+      "min_urgency_by_intent": {
+        "lost_stolen": "critical"
+      },
+      "critical_to_l2": true,
+      "negative_bump": {
+        "enabled": true,
+        "urgencies": [
+          "high"
+        ],
+        "min_confidence": 0.8
+      }
+    }
+  },
+  "p2_demo_parameters": {
+    "alpha": 5.0,
+    "temperature": 5.865423513453972,
+    "confidence_threshold": 0.55
+  },
+  "p2_demo": [
+    {
+      "text": "My phone was stolen. Please block my SIM immediately.",
+      "intent": "lost_stolen",
+      "sub_intent": "device_blocking",
+      "classification": {
+        "intent": "lost_stolen",
+        "sub_intent": "lost_stolen/device_blocking",
+        "confidence": 0.48580455780029297,
+        "consistent": true,
+        "mode": "quality",
+        "calibrated": true,
+        "threshold_passed": false,
+        "routing_recommendation": "human_review"
+      },
+      "sentiment": {
+        "label": "negative",
+        "confidence": 0.9359413981437683
+      },
+      "urgency": {
+        "label": "critical",
+        "confidence": 0.5748457291796921
+      },
+      "effective_urgency": "critical",
+      "entities": [
+        {
+          "start": 3,
+          "end": 8,
+          "label": "DEVICE",
+          "text": "phone"
+        },
+        {
+          "start": 37,
+          "end": 40,
+          "label": "SERVICE",
+          "text": "SIM"
+        }
+      ],
+      "route": {
+        "queue": "L2_security",
+        "priority": "P1",
+        "sla_minutes": 15
+      },
+      "reasons": [
+        "Для темы lost_stolen выбрана очередь L2_security.",
+        "Приоритет P1, срок реакции 15 мин.",
+        "Маршрут требует подтверждения оператором."
+      ],
+      "requires_review": true
+    },
+    {
+      "text": "Could you explain the extra $120 charge on my bill?",
+      "intent": "billing",
+      "sub_intent": "refund",
+      "classification": {
+        "intent": "billing",
+        "sub_intent": "billing/refund",
+        "confidence": 0.3756258189678192,
+        "consistent": true,
+        "mode": "quality",
+        "calibrated": true,
+        "threshold_passed": false,
+        "routing_recommendation": "human_review"
+      },
+      "sentiment": {
+        "label": "neutral",
+        "confidence": 0.7533715963363647
+      },
+      "urgency": {
+        "label": "low",
+        "confidence": 0.7474361057531974
+      },
+      "effective_urgency": "low",
+      "entities": [
+        {
+          "start": 22,
+          "end": 27,
+          "label": "AMOUNT",
+          "text": "extra"
+        },
+        {
+          "start": 28,
+          "end": 39,
+          "label": "AMOUNT",
+          "text": "$120 charge"
+        }
+      ],
+      "route": {
+        "queue": "L1_billing",
+        "priority": "P4",
+        "sla_minutes": 1440
+      },
+      "reasons": [
+        "Для темы billing выбрана очередь L1_billing.",
+        "Приоритет P4, срок реакции 1440 мин.",
+        "Маршрут требует подтверждения оператором."
+      ],
+      "requires_review": true
+    },
+    {
+      "text": "Yes, twice. It still doesn't work and I'm really frustrated.",
+      "intent": "mobile_data",
+      "sub_intent": "no_internet",
+      "classification": {
+        "intent": "mobile_data",
+        "sub_intent": "mobile_data/no_internet",
+        "confidence": 0.46066027879714966,
+        "consistent": true,
+        "mode": "quality",
+        "calibrated": true,
+        "threshold_passed": false,
+        "routing_recommendation": "human_review"
+      },
+      "sentiment": {
+        "label": "negative",
+        "confidence": 0.9811074733734131
+      },
+      "urgency": {
+        "label": "medium",
+        "confidence": 0.714895292187
+      },
+      "effective_urgency": "medium",
+      "entities": [],
+      "route": {
+        "queue": "L1_data",
+        "priority": "P3",
+        "sla_minutes": 240
+      },
+      "reasons": [
+        "Для темы mobile_data выбрана очередь L1_data.",
+        "Приоритет P3, срок реакции 240 мин.",
+        "Маршрут требует подтверждения оператором."
+      ],
+      "requires_review": true
+    }
+  ],
+  "gold_evaluation": null
+}

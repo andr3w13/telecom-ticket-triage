@@ -1,0 +1,17 @@
+backend: mock
+model_id: Qwen/Qwen2.5-7B-Instruct
+load_in_4bit: true
+max_new_tokens: 256
+temperature: 0.0
+top_p: 1.0
+seed: 42
+allow_cpu: false
+cache_dir: .cache
+use_cache: false
+profiles:
+  fast:
+    model_id: Qwen/Qwen2.5-3B-Instruct
+    load_in_4bit: false
+  phi:
+    model_id: microsoft/Phi-3.5-mini-instruct
+    load_in_4bit: true

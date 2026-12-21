@@ -1,0 +1,259 @@
+{
+  "task": "sentiment",
+  "model": "roberta-base",
+  "config": {
+    "task": "sentiment",
+    "label_field": "sentiment",
+    "model_type": "transformer",
+    "model_name": "roberta-base",
+    "use_context": false,
+    "max_length": 128,
+    "epochs": 4,
+    "lr": 2e-05,
+    "batch_size": 32,
+    "seed": 42,
+    "data_dir": "data/processed",
+    "output_dir": "models/sentiment_transformer",
+    "metrics_path": "reports/metrics/sentiment_transformer.json"
+  },
+  "seed": 42,
+  "git_commit": "6360a259b29943238eb6bb8669bd442142404cbf",
+  "split": "test",
+  "metrics": {
+    "macro_f1": 0.8486253984284619,
+    "weighted_f1": 0.8408894112096951,
+    "accuracy": 0.8420168067226891,
+    "n": 595,
+    "per_class": {
+      "negative": {
+        "precision": 0.8664122137404581,
+        "recall": 0.8631178707224335,
+        "f1": 0.8647619047619047,
+        "support": 263
+      },
+      "neutral": {
+        "precision": 0.8235294117647058,
+        "recall": 0.7711864406779662,
+        "f1": 0.7964989059080962,
+        "support": 236
+      },
+      "positive": {
+        "precision": 0.8214285714285714,
+        "recall": 0.9583333333333334,
+        "f1": 0.8846153846153846,
+        "support": 96
+      }
+    },
+    "ece": 0.050139421775561424,
+    "mean_confidence": 0.8921562284982505,
+    "unseen_labels": []
+  },
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "confusion_matrix": [
+    [
+      227,
+      35,
+      1
+    ],
+    [
+      35,
+      182,
+      19
+    ],
+    [
+      0,
+      4,
+      92
+    ]
+  ],
+  "train_size": 3315,
+  "train_label_distribution": {
+    "negative": 1399,
+    "neutral": 1368,
+    "positive": 548
+  },
+  "val_metrics": {
+    "macro_f1": 0.8768796069456676,
+    "weighted_f1": 0.8679235035098511,
+    "accuracy": 0.8679927667269439,
+    "n": 553,
+    "per_class": {
+      "negative": {
+        "precision": 0.9023255813953488,
+        "recall": 0.8434782608695652,
+        "f1": 0.8719101123595505,
+        "support": 230
+      },
+      "neutral": {
+        "precision": 0.8297872340425532,
+        "recall": 0.8590308370044053,
+        "f1": 0.8441558441558441,
+        "support": 227
+      },
+      "positive": {
+        "precision": 0.883495145631068,
+        "recall": 0.9479166666666666,
+        "f1": 0.914572864321608,
+        "support": 96
+      }
+    },
+    "ece": 0.041270606233241566,
+    "mean_confidence": 0.8891395023244199,
+    "unseen_labels": []
+  },
+  "analysis": {
+    "confusion_matrix_png": "/content/telecom-ticket-triage/reports/figures/cm_sentiment_transformer.png",
+    "errors_csv": "/content/telecom-ticket-triage/reports/errors/sentiment_transformer_errors.csv",
+    "per_class_csv": "/content/telecom-ticket-triage/reports/errors/sentiment_transformer_per_class.csv",
+    "n_errors_written": 94,
+    "top_confusions": [
+      {
+        "true": "neutral",
+        "pred": "negative",
+        "count": 35
+      },
+      {
+        "true": "negative",
+        "pred": "neutral",
+        "count": 35
+      },
+      {
+        "true": "neutral",
+        "pred": "positive",
+        "count": 19
+      },
+      {
+        "true": "positive",
+        "pred": "neutral",
+        "count": 4
+      },
+      {
+        "true": "negative",
+        "pred": "positive",
+        "count": 1
+      }
+    ]
+  },
+  "training": {
+    "labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "best_val_macro_f1": 0.8768796069456676,
+    "best_checkpoint": "/content/telecom-ticket-triage/models/sentiment_transformer/checkpoints/checkpoint-312",
+    "epochs_trained": 4.0,
+    "temperature": 1.45,
+    "log_history": [
+      {
+        "loss": 0.9658622741699219,
+        "grad_norm": 12.210525512695312,
+        "learning_rate": 1.9573333333333335e-05,
+        "epoch": 0.4807692307692308,
+        "step": 50
+      },
+      {
+        "loss": 0.4428430938720703,
+        "grad_norm": 15.955134391784668,
+        "learning_rate": 1.690666666666667e-05,
+        "epoch": 0.9615384615384616,
+        "step": 100
+      },
+      {
+        "eval_loss": 0.33536943793296814,
+        "eval_macro_f1": 0.8564354166573472,
+        "eval_accuracy": 0.8481012658227848,
+        "eval_runtime": 0.496,
+        "eval_samples_per_second": 1114.966,
+        "eval_steps_per_second": 18.146,
+        "epoch": 1.0,
+        "step": 104
+      },
+      {
+        "loss": 0.30989679336547854,
+        "grad_norm": 6.784164905548096,
+        "learning_rate": 1.4240000000000001e-05,
+        "epoch": 1.4423076923076923,
+        "step": 150
+      },
+      {
+        "loss": 0.2816555404663086,
+        "grad_norm": 16.87544059753418,
+        "learning_rate": 1.1573333333333335e-05,
+        "epoch": 1.9230769230769231,
+        "step": 200
+      },
+      {
+        "eval_loss": 0.31120291352272034,
+        "eval_macro_f1": 0.8715565618415688,
+        "eval_accuracy": 0.8625678119349005,
+        "eval_runtime": 0.5145,
+        "eval_samples_per_second": 1074.859,
+        "eval_steps_per_second": 17.493,
+        "epoch": 2.0,
+        "step": 208
+      },
+      {
+        "loss": 0.22818931579589843,
+        "grad_norm": 9.376359939575195,
+        "learning_rate": 8.906666666666667e-06,
+        "epoch": 2.4038461538461537,
+        "step": 250
+      },
+      {
+        "loss": 0.19214338302612305,
+        "grad_norm": 8.649052619934082,
+        "learning_rate": 6.24e-06,
+        "epoch": 2.8846153846153846,
+        "step": 300
+      },
+      {
+        "eval_loss": 0.31333935260772705,
+        "eval_macro_f1": 0.8768796069456676,
+        "eval_accuracy": 0.8679927667269439,
+        "eval_runtime": 0.5247,
+        "eval_samples_per_second": 1053.84,
+        "eval_steps_per_second": 17.151,
+        "epoch": 3.0,
+        "step": 312
+      },
+      {
+        "loss": 0.16420583724975585,
+        "grad_norm": 5.206519603729248,
+        "learning_rate": 3.5733333333333336e-06,
+        "epoch": 3.3653846153846154,
+        "step": 350
+      },
+      {
+        "loss": 0.1520619010925293,
+        "grad_norm": 13.928740501403809,
+        "learning_rate": 9.066666666666668e-07,
+        "epoch": 3.8461538461538463,
+        "step": 400
+      },
+      {
+        "eval_loss": 0.33583706617355347,
+        "eval_macro_f1": 0.871350183984017,
+        "eval_accuracy": 0.8589511754068716,
+        "eval_runtime": 0.5285,
+        "eval_samples_per_second": 1046.301,
+        "eval_steps_per_second": 17.028,
+        "epoch": 4.0,
+        "step": 416
+      },
+      {
+        "train_runtime": 85.8728,
+        "train_samples_per_second": 154.414,
+        "train_steps_per_second": 4.844,
+        "total_flos": 386024384131344.0,
+        "train_loss": 0.3334742770172082,
+        "epoch": 4.0,
+        "step": 416
+      }
+    ]
+  }
+}

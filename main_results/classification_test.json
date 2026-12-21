@@ -1,0 +1,17 @@
+{
+  "split": "test",
+  "n": 595,
+  "label_source": {
+    "human": 50,
+    "llm (claude-opus-5.5)": 545
+  },
+  "note": "macro-F1 = mean of per-class F1 from reports/errors/<model>_test_per_class.csv. Transformers (P2 RoBERTa-base, p2_models_for_team.zip) evaluated in Colab with triage.cli error-analysis (our hierarchical decoder, not P2's soft-constraint + temperature).",
+  "macro_f1": {
+    "intent_baseline": 0.6209,
+    "intent_baseline_svm": 0.6153,
+    "intent_transformer": 0.6838,
+    "sub_intent_baseline": 0.4849,
+    "sub_intent_baseline_svm": 0.4733,
+    "sub_intent_transformer": 0.5156
+  }
+}

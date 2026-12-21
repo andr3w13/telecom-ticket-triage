@@ -1,0 +1,7 @@
+intent,urgency,effective_urgency,sentiment,confidence,queue,priority,sla_minutes,Причина
+plan_change,low,low,neutral,0.92,L1_sales,P4,1440,"Для темы plan_change выбрана очередь L1_sales. Приоритет P4, срок реакции 1440 мин."
+lost_stolen,medium,critical,neutral,0.9,L2_security,P1,15,"Для темы lost_stolen выбрана очередь L2_security. Срочность скорректирована с medium до critical. Приоритет P1, срок реакции 15 мин."
+network_coverage,critical,critical,negative,0.98,L2_network,P1,15,"Для темы network_coverage выбрана очередь L1_network. Критическое обращение передано на вторую линию. Приоритет P1, срок реакции 15 мин."
+billing,high,high,negative,0.79,L1_billing,P2,60,"Для темы billing выбрана очередь L1_billing. Приоритет P2, срок реакции 60 мин."
+billing,high,high,negative,0.8,L1_billing,P1,15,"Для темы billing выбрана очередь L1_billing. Отрицательная тональность повысила приоритет на одну ступень. Приоритет P1, срок реакции 15 мин."
+unknown,medium,medium,neutral,0.75,L1_general,P3,240,"Для темы unknown выбрана очередь L1_general. Приоритет P3, срок реакции 240 мин."

@@ -1,0 +1,137 @@
+# Intent: call_quality.
+
+- kb_id: KB-007
+  title: Calls keep dropping
+  intent: call_quality
+  sub_intents: [dropped_calls]
+  basis: corpus
+  symptoms:
+    - Calls disconnect in the middle of a conversation
+    - Frequent dropped calls even with good bars
+    - Calls drop several times a day
+    - Conference calls keep disconnecting
+  steps:
+    - Ask where and when calls drop. If it happens only in one place, also check KB-002.
+    - Restart the phone.
+    - Install the latest software update (KB-088). iPhone - Settings > General > Software Update.
+    - Switch the network mode and test. iPhone - Settings > Cellular > Cellular Data Options > Voice & Data (try LTE, then 5G Auto). Android - Settings > Connections > Mobile networks > Network mode.
+    - If calls drop when the customer leaves or enters a Wi-Fi area, follow KB-008.
+    - Reset network settings (KB-089).
+    - Test with the SIM in another phone, if available, to separate a phone fault from a network fault.
+  preconditions: Calls connect but disconnect during the call. If calls cannot be made at all, use KB-011.
+  escalation: Escalate to Network Engineering when calls still drop after all steps and the problem follows the SIM (happens in another phone too) or happens at a fixed location. If it happens only in this phone, refer the customer to device repair (not covered by this KB).
+
+- kb_id: KB-008
+  title: Calls drop when moving between Wi-Fi and the mobile network
+  intent: call_quality
+  sub_intents: [dropped_calls]
+  basis: general
+  symptoms:
+    - Calls drop when I leave the house or arrive at home
+    - Call ends as soon as I walk out of Wi-Fi range
+    - Wi-Fi calls cut out but normal calls are fine
+  steps:
+    - Check whether Wi-Fi Calling is on (KB-090). Dropped calls at the edge of Wi-Fi range usually come from the handover between Wi-Fi and the mobile network.
+    - Install the latest software update, because handover fixes are often delivered in updates (KB-088).
+    - On Android, set the Wi-Fi Calling preference to "Prefer mobile network" (Settings > Connections > Wi-Fi Calling > Preferences). On iPhone, keep Wi-Fi Calling on but forget weak public Wi-Fi networks.
+    - Ask the customer to restart the home router and to stay in one place for important calls.
+    - If calls drop only on Wi-Fi Calling, turn Wi-Fi Calling off and test for one day.
+  preconditions: Wi-Fi Calling is in use or the drops happen at the edge of a Wi-Fi network.
+  escalation: Escalate to L2 Voice Support if calls drop during handover with an up-to-date phone and a stable router, and record the router model and the phone model.
+
+- kb_id: KB-009
+  title: "Poor call audio: static, echo, robotic or choppy voice"
+  intent: call_quality
+  sub_intents: [poor_audio]
+  basis: corpus
+  symptoms:
+    - Callers sound robotic or choppy
+    - Static or crackling noise during calls
+    - I hear an echo of my own voice
+    - Voice cuts in and out during calls
+  steps:
+    - Ask whether the problem happens on all calls or with one contact only. If only one contact, the problem is probably on their side.
+    - Check the signal strength during the call. With one bar, follow KB-002.
+    - Turn on HD Voice / VoLTE. Android - Settings > Connections > Mobile networks > VoLTE calls. iPhone - Settings > Cellular > Cellular Data Options > Voice & Data > LTE with VoLTE on.
+    - Disconnect Bluetooth headsets and car kits and test again with the phone speaker.
+    - Restart the phone and install pending software updates (KB-088).
+    - If the problem happens only on Wi-Fi Calling, test with Wi-Fi Calling off.
+  preconditions: Calls connect and stay connected, but audio quality is bad.
+  escalation: Escalate to L2 Voice Support if poor audio happens on most calls with good signal after all steps. If audio is bad only in this phone, refer to device repair.
+
+- kb_id: KB-010
+  title: The other person cannot hear me, or I cannot hear them
+  intent: call_quality
+  sub_intents: [poor_audio]
+  basis: corpus
+  symptoms:
+    - People say they cannot hear me on calls
+    - I can't hear anything during calls
+    - One-way audio on calls
+    - Speaker or microphone stopped working during calls
+  steps:
+    - Check that the call is not muted and the volume is turned up during the call.
+    - Disconnect Bluetooth devices (Settings > Bluetooth > turn off) because audio may be routed to a headset or car.
+    - Remove the case and screen protector if they cover the microphone or earpiece, and clean the openings gently.
+    - Test speakerphone and record a short voice memo. If the voice memo has no sound, the microphone is faulty.
+    - Restart the phone and install pending software updates (KB-088).
+    - If one-way audio happens only on Wi-Fi Calling, turn Wi-Fi Calling off and test.
+  preconditions: Calls connect, but one side hears nothing or very little.
+  escalation: If the voice memo or speakerphone test fails, the issue is a hardware fault - refer the customer to device repair (not covered by this KB). If tests pass but one-way audio continues on the network, escalate to L2 Voice Support.
+
+- kb_id: KB-011
+  title: Cannot make outgoing calls
+  intent: call_quality
+  sub_intents: [cannot_call]
+  basis: corpus
+  symptoms:
+    - Calls fail as soon as I dial
+    - I get a message that the call cannot be completed
+    - I can receive calls but cannot make them
+    - Outgoing calls are blocked on my line
+  steps:
+    - Check the account status. An overdue balance can restrict outgoing calls (KB-039).
+    - Check in the account features that call barring or a spending limit is not turned on for outgoing calls.
+    - Ask the customer to dial the full number including the area code. For international numbers, use KB-013.
+    - On the phone, check that Fixed Dialing Numbers (FDN) is off. Android - Phone app > Settings > Supplementary services > Fixed Dialing Numbers.
+    - Turn Airplane mode on and off, then restart the phone.
+    - If the phone has no signal, use KB-001.
+  preconditions: The phone has signal but outgoing calls fail.
+  escalation: Escalate to L2 Voice Support if the account is active, no barring is set and outgoing calls still fail. Include the exact error message and a test number.
+
+- kb_id: KB-012
+  title: Incoming calls go straight to voicemail or do not ring
+  intent: call_quality
+  sub_intents: [cannot_call]
+  basis: corpus
+  symptoms:
+    - People say my phone goes straight to voicemail
+    - I don't get incoming calls but I can make calls
+    - Phone does not ring for incoming calls
+    - Missed calls appear without the phone ringing
+  steps:
+    - Check that Do Not Disturb or Focus mode is off.
+    - Check call forwarding. Unconditional forwarding sends all calls elsewhere (see KB-091 to turn it off).
+    - Check that the caller is not in the blocked numbers list and that "Silence Unknown Callers" (iPhone) or call screening is not on.
+    - Check that Airplane mode is off and the phone has signal.
+    - Ask the agent console to reset the line's voice settings (it sends a settings refresh to the phone), then restart the phone.
+  preconditions: Outgoing calls work, incoming calls do not reach the phone.
+  escalation: Escalate to L2 Voice Support if calls still go to voicemail after forwarding is off and settings were refreshed.
+
+- kb_id: KB-013
+  title: Cannot call international numbers
+  intent: call_quality
+  sub_intents: [cannot_call]
+  basis: corpus
+  symptoms:
+    - Calls to another country do not go through
+    - I can call local numbers but not international ones
+    - International call fails with an error message
+  steps:
+    - Ask the customer to dial in international format - plus sign (hold 0), country code, then the number without the leading 0.
+    - Check that the plan or an add-on includes international calling. If not, add the International Calling add-on or credits (KB-049).
+    - Check that international call barring is not turned on in the account features.
+    - Check the account status; overdue balances block international calls first (KB-039).
+    - If the customer is travelling, this is roaming - use KB-057.
+  preconditions: The customer is in their home country and calls international numbers.
+  escalation: Escalate to L2 Voice Support if international calling is enabled, the number format is correct and calls still fail to one specific country.

@@ -1,0 +1,97 @@
+# Topics that are deliberately NOT covered by the KB (taxonomy v1).
+# The generator must refuse (and recommend L2 escalation) for these questions.
+# Most topics come from real client requests in the talkmap corpus (basis: corpus).
+# `nearest_intent` is the taxonomy intent a classifier will probably predict, so these
+# queries are "hard negatives" for retrieval: an article of that intent will be found,
+# but it does not answer the question.
+# Used by: kb/COVERAGE.md (generated), P5 unanswerable eval set, P4 dev set (answerable: false).
+# v1 note: insurance claims, repair, accessories, recycling, apps, cloud, streaming, IoT,
+# mobile wallet and parental controls are now covered (KB-103..KB-120) and were removed here.
+
+- topic: Cyber insurance and identity theft insurance policies
+  nearest_intent: security_fraud
+  basis: corpus
+  reason: Cyber insurance is a separate insurance product with its own policy terms; agents transfer to the insurer.
+  examples:
+    - Does my cyber insurance cover me if my data is stolen while I'm abroad?
+    - I got hacked on my laptop, will my cyber insurance pay for it?
+- topic: Device financing credit decisions and credit limits
+  nearest_intent: equipment
+  basis: corpus
+  reason: KB-106 explains financing, but credit checks, credit limits and declined applications are decided only by the Credit team.
+  examples:
+    - Why was my credit check declined when I tried to finance a new phone?
+    - I want a credit limit increase so I can buy a new phone.
+- topic: Third-party app store payments and in-app purchases with a bank card
+  nearest_intent: payment
+  basis: corpus
+  reason: Payments made with the customer's own card in an app store are handled by the app store and the bank, not by Union Mobile billing.
+  examples:
+    - My card keeps getting declined when I buy coins in a game.
+- topic: Content inside third-party apps and games
+  nearest_intent: digital_services
+  basis: corpus
+  reason: Content moderation, game bugs and in-app accounts belong to the app developer.
+  examples:
+    - I want to report inappropriate content in a game I'm playing.
+    - My game has bugs and my saved progress disappeared.
+- topic: Business telephony (cloud PBX), device management and developer APIs
+  nearest_intent: account
+  basis: corpus
+  reason: Business products have dedicated account managers, contracts and technical teams.
+  examples:
+    - Call waiting doesn't work on our cloud-based PBX.
+    - How do I enroll our employees' devices in mobile device management?
+    - I want a refund for the developer API calls billed to my business account.
+- topic: Power outages, streetlights and other non-telecom utilities
+  nearest_intent: network_coverage
+  basis: corpus
+  reason: Not a telecom service; customer should contact the utility company.
+  examples:
+    - I'm calling to report a power outage at my house, it's been out for an hour.
+    - There's a streetlight near my house that has been out for days.
+- topic: Home internet, fiber, landline and router installation
+  nearest_intent: mobile_data
+  basis: general
+  reason: Fixed broadband and landlines are not part of the mobile taxonomy.
+  examples:
+    - When can a technician install fiber internet in my apartment?
+    - My home Wi-Fi router keeps rebooting, can you send a new one?
+- topic: Accessibility and assistive technology features
+  nearest_intent: device_support
+  basis: corpus
+  reason: Device-specific accessibility features (screen readers, TTY, hearing aid compatibility) are not covered.
+  examples:
+    - I'm having trouble with screen reader features on my phone, can you help?
+    - Do you have hearing aid compatible phones and settings for TTY?
+- topic: Emergency calling (911) failures
+  nearest_intent: call_quality
+  basis: general
+  reason: Safety-critical; must always be escalated immediately, never answered from a draft.
+  examples:
+    - My phone couldn't call 911 during an emergency last night.
+- topic: Legal and law-enforcement requests (call records, subpoenas)
+  nearest_intent: security_fraud
+  basis: general
+  reason: Handled only by the Legal team.
+  examples:
+    - My lawyer needs my call records from last year for a court case.
+- topic: Complaints about staff and formal complaint process
+  nearest_intent: other
+  basis: corpus
+  reason: Complaints are logged and routed to Customer Relations, no troubleshooting steps exist.
+  examples:
+    - I want to file a formal complaint about the rude representative I spoke with yesterday.
+- topic: Store hours, store appointments and jobs
+  nearest_intent: other
+  basis: corpus
+  reason: Store data changes and is not in the KB.
+  examples:
+    - What time does the Union Mobile store downtown close on Sunday?
+- topic: AR / VR headsets and other non-phone devices settings
+  nearest_intent: equipment
+  basis: corpus
+  reason: Settings of AR glasses, VR headsets, TVs and game consoles are supported by their makers; the KB covers phones and Union Mobile accessories only.
+  examples:
+    - How do I set up parental controls on my AR glasses?
+    - I can't find the Bluetooth option on my TV to connect my headset.

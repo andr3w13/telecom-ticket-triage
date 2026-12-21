@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Union Mobile | Рабочее место оператора</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,sans-serif;color:#192d38;background:#f2f5f6}
+header{background:#102f3b;color:white}header div,main{max-width:1220px;margin:auto;padding:18px 4%}
+header div{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+strong{font-size:19px;letter-spacing:-.5px}strong:before{content:"";display:inline-block;width:5px;height:18px;background:#65dfbb;box-shadow:8px -5px #65dfbb;transform:skew(-14deg);margin-right:19px;vertical-align:middle}
+header small{color:#b5dcd7}main{padding-top:30px}h1{font-size:29px;letter-spacing:-1px;margin:0 0 16px}
+h2{font-size:17px;margin:0 0 14px}p{margin:7px 0}section{background:white;border:1px solid #dce4e7;border-radius:15px;padding:22px;margin-bottom:16px}
+.layout{display:grid;grid-template-columns:minmax(310px, 2fr) minmax(0,3fr);gap:18px}
+button,textarea{font:inherit;border:1px solid #ccd9dc;border-radius:9px;background:white;color:inherit}
+button{cursor:pointer;font-size:13px;padding:8px 12px;font-weight:550}button:hover,.chosen{border-color:#007a65;background:#e1f6ef;color:#005e4d}
+#examples{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+textarea{padding:12px;width:100%;resize:vertical;margin:7px 0;display:block}
+#submit{background:#006854;color:white;padding:13px;width:100%;margin-top:15px;font-size:15px}
+#submit:disabled{opacity:.6;cursor:wait}small,summary,label{font-size:13px;color:#4d6470}summary{cursor:pointer}
+#message,.warn{color:#994500;font-size:14px}#message:empty{display:none}
+#intro{padding:50px 30px;color:#49616e;background:#e7eef0;border-style:dashed}
+#facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}#facts div{overflow-wrap:anywhere}
+#facts b{display:block;font-weight:600}#draft{border-top:4px solid #00846b}#draft.review{border-color:#cc8439}
+#response{white-space:pre-line;overflow-wrap:anywhere}a,.tag{display:inline-block;color:#006450;background:#e1f6ef;padding:4px 9px;margin:4px 6px 2px 0;border-radius:6px;font-size:13px}
+details.article{border-top:1px solid #e3e9ea;padding:12px 0}details.article summary{font-size:14px;font-weight:600;color:#203d48}
+details.article:target{background:#ecfaf6}ol{padding-left:24px}li{margin-bottom:8px}#performance{float:right}
+@media(max-width:770px){.layout{grid-template-columns:1fr;gap:0}section{padding:16px}h1{font-size:24px}}
+</style>
+<header><div><strong>Union Mobile</strong><small id="state">Помощник оператора</small></div></header>
+<main>
+<h1>Разбор обращения</h1>
+<nav id="examples"></nav>
+<div class="layout">
+<div><section><h2>Сообщение клиента</h2>
+<form id="request"><label for="text">Текст на английском языке</label>
+<textarea id="text" rows="6" required maxlength="4000"></textarea>
+<details id="history"><summary>Предыдущие реплики</summary>
+<label for="context">Каждая с новой строки, начиная с client: или agent:</label>
+<textarea id="context" rows="4" placeholder="client: My mobile data is slow."></textarea></details>
+<button id="submit">Обработать обращение</button><p role="alert" id="message"></p></form>
+<small>Первый запрос включает загрузку моделей. Используйте обезличенные примеры.</small></section>
+<section hidden id="analysis"><h2>Маршрутизация</h2><div id="facts"></div><p id="entities"></p><div id="notes"></div></section>
+</div>
+<div aria-live="polite">
+<section id="intro"><h2>Черновик и источники</h2>Выберите пример или введите сообщение. После обработки здесь появятся рекомендации для оператора и статьи с оценками поиска.</section>
+<div hidden id="output">
+<section id="draft"><small id="performance"></small><h2 id="title"></h2><p id="response"></p><p id="citations"></p>
+<small>Проверьте рекомендации перед отправкой. База знаний синтетическая.</small></section>
+<section><h2>Статьи базы знаний</h2><p><small id="threshold"></small></p><div id="articles"></div></section>
+</div></div></div></main>
+<script>
+const el=id=>document.getElementById(id);
+function add(parent,tag,text,css=""){
+ const node=document.createElement(tag);node.textContent=text;node.className=css;parent.append(node);return node
+}
+function reset(){
+ el("intro").hidden=false;el("output").hidden=el("analysis").hidden=true;el("message").textContent="";
+ document.querySelectorAll(".chosen").forEach(b=>b.classList.remove("chosen"))
+}
+function render(r){
+ el("intro").hidden=true;el("analysis").hidden=el("output").hidden=false;
+ const f=el("facts");f.replaceChildren();
+ for(const [k,v] of Object.entries({"Категория":r.intent,"Подкатегория":r.sub_intent,"Тональность":r.sentiment,
+ "Срочность":r.urgency,"Очередь":r.route?.queue,"Приоритет":r.route?.priority,
+ "Срок реакции":r.route?.sla_minutes!=null?r.route.sla_minutes+" мин":null,
+ "Уверенность P2":r.classification?.confidence?.toFixed(3)})){
+  const d=add(f,"div","");add(d,"small",k);add(d,"b",v??"Нет данных")
+ }
+ const entities=el("entities");entities.replaceChildren();add(entities,"small","Сущности ");
+ if(!r.entities.length) add(entities,"small",r.route?"не найдены":"недоступны");
+ r.entities.forEach(e=>add(entities,"span",e.label+" · "+e.text,"tag"));
+ const notes=el("notes");notes.replaceChildren();
+ for(const n of [...r.warnings,...(r.reasons||[])]) add(notes,"p",n,"warn");
+ if(r.requires_review) add(notes,"b","Нужна проверка оператора","warn");
+ const ok=r.status==="ok";
+ el("draft").classList.toggle("review",!ok);
+ el("title").textContent=ok?"Черновик ответа":"Требуется уточнение";
+ el("performance").textContent=r.latency_ms+" мс";
+ el("response").textContent=ok?r.draft_answer:r.refusal_reason+"\n\n"+r.clarification;
+ el("threshold").textContent="Порог поиска "+r.threshold.toFixed(3)+" · "+r.status;
+ const articles=el("articles");articles.replaceChildren();
+ if(!r.retrieved_articles.length) add(articles,"p","Совпадений нет.");
+ for(const a of r.retrieved_articles){
+  const d=add(articles,"details","","article");d.id=a.kb_id;
+  add(d,"summary",a.kb_id+" · "+a.score.toFixed(3)+" · "+a.title);
+  add(d,"small",a.accepted?"Выше порога":"Ниже порога");
+  if(a.preconditions)add(d,"p",a.preconditions);
+  const list=add(d,"ol","");for(const step of a.steps)add(list,"li",step);
+  if(a.escalation)add(d,"p",a.escalation)
+ }
+ const c=el("citations");c.replaceChildren();
+ for(const id of r.citations){const a=add(c,"a",id);a.href="#"+id;a.onclick=()=>{el(id).open=true}}
+}
+el("request").oninput=reset;
+el("request").onsubmit=async event=>{
+ event.preventDefault();el("submit").disabled=true;el("submit").textContent="Обработка…";el("message").textContent="";
+ el("output").hidden=el("analysis").hidden=true;
+ const fields=[el("text"),el("context"),...el("examples").children];fields.forEach(e=>e.disabled=true);
+ try{
+  const context=el("context").value.split(/\n/).filter(l=>l.trim()).map(line=>{
+   const match=line.trim().match(/^(agent|client):\s*(.+)$/i);
+   if(!match)throw Error("Укажите agent: или client: в начале реплики.");
+   return {speaker:match[1].toLowerCase(),text:match[2]}
+  });
+  const res=await fetch("/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:el("text").value,context})});
+  const data=await res.json();if(!res.ok)throw Error(data.error);render(data)
+ }catch(e){el("message").textContent=e.message}
+ finally{fields.forEach(e=>e.disabled=false);el("submit").disabled=false;el("submit").textContent="Обработать обращение"}
+};
+fetch("/health").then(r=>r.json()).then(s=>el("state").textContent=s.articles+" статей  ·  "+s.mode+"  ·  "+(s.generator==="mock"?"Экстрактивный ответ":s.generator));
+fetch("/examples").then(r=>r.json()).then(items=>{
+ for(const item of items){
+  const button=add(el("examples"),"button",item.name);
+  button.onclick=()=>{reset();button.className="chosen";el("text").value=item.text;
+   el("context").value=item.context.map(t=>t.speaker+": "+t.text).join("\n");el("history").open=!!item.context.length}
+ }
+ el("examples").firstChild.click()
+});
+</script>
+</html>
