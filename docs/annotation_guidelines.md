@@ -1,8 +1,6 @@
 # Гайдлайны разметки
 
-Если вы размечаете gold-лист, начните с [§6](#6-процесс-gold-разметки): там написано, что делать с файлом. Разделы 1–5 объясняют, какую метку ставить, к ним удобно возвращаться по ходу работы.
-
-Кто отвечает за правила: P1 (что размечаем, intent и sub-intent, процесс gold) и P3 (NER, urgency, sentiment, подробно в `docs/guidelines_ner_urgency.md`). Список классов лежит в `configs/taxonomy.yaml` (v1, ревизия 1.1). Те же правила зашиты в промпт LLM-разметки (`src/triage/labeling/prompt.py`), так что silver и gold размечаются одинаково. Если меняете правило здесь, поменяйте и промпт, а в `configs/labeling.yaml` поднимите `prompt_version`.
+Здесь описано, что размечаем и какие метки ставим. Правила для NER, urgency и sentiment подробно разобраны в `docs/guidelines_ner_urgency.md`. Список классов лежит в `configs/taxonomy.yaml` (v1, ревизия 1.1). Те же правила зашиты в промпт LLM-разметки (`src/triage/labeling/prompt.py`), так что silver и gold размечаются одинаково. Если меняете правило здесь, поменяйте и промпт, а в `configs/labeling.yaml` поднимите `prompt_version`.
 
 Примеры взяты из корпуса. Иногда они сокращены, персональные данные замаскированы. В корпусе много опечаток и слипшихся слов, исправлять их не нужно.
 
@@ -76,14 +74,14 @@
   - `roaming_not_working`: «I've been trying to use my phone abroad and it's not working»
   - `roaming_charges`: «I've been using my phone to navigate... I'm experiencing some unexpected or excessive charges» (клиент за границей)
 - `sim_esim`
-  - `replacement`: «My current SIM seems to be malfunctioning», «it says "Invalid SIM card"»
+  - `replacement`: «My current SIM seems to be malfunctioning», «it says „Invalid SIM card“»
   - `activation`: «I need to activate a new SIM»
 - `account`
   - `access_pin`: «I'm having trouble accessing my account online... my password is incorrect»
   - `account_management`: «I'm calling to cancel my mobile service. It's just too expensive for me.» и «I need some help managing the accounts on my family plan» (добавить или убрать пользователя)
 - `device_support`
   - `settings`: «my smartwatch... I can't seem to connect it to my phone» (сопряжение), «I just got a new smartphone and I'm not sure how to use some of the features» (новый телефон)
-  - `call_features`: «I'm having some issues with my call forwarding», «it just says "Welcome to Union Mobile" and then hangs up» (это голосовая почта)
+  - `call_features`: «I'm having some issues with my call forwarding», «it just says „Welcome to Union Mobile“ and then hangs up» (это голосовая почта)
 - `equipment`
   - `repair_warranty`: «I dropped my phone and the screen is cracked. I'd like to schedule a repair»
   - `insurance_claim`: «I need help with completing my insurance claim form»
@@ -129,18 +127,18 @@
 
 ## 3. Sentiment
 
-Правило взято у P3 (`docs/guidelines_ner_urgency.md`, §5) без изменений.
+Правило то же, что в `docs/guidelines_ner_urgency.md`, §5.
 
 - `negative`: клиент жалуется на проблему, которая его касается, даже если пишет вежливо. Сюда же раздражение, тревога и сарказм. «Hi, I'm having some trouble with my voicemail... It's really frustrating» → `negative`. Вежливое «Hi, I'm having trouble pairing my device, can you help?» тоже `negative`, ведь у клиента что-то сломалось.
 - `neutral`: вопрос, просьба, ответ на уточнение, факт без жалобы. «Can you tell me more about the trade-in process?», «It's an iPhone 12 Pro».
 - `positive`: благодарность или довольный клиент. «Wow, thank you so much! That's great customer service.»
 - Если в реплике и то и другое («thanks, but it still doesn't work»), ставим `negative`: проблема ещё не решена.
 
-Поэтому среди реплик с проблемой чаще всего будет `negative`, так и задумано. P3 объясняет это в своих правилах, где описан `negative_bump` в маршрутизации.
+Поэтому среди реплик с проблемой чаще всего будет `negative`, так и задумано. Как это учитывает маршрутизация (`negative_bump`), написано в `docs/guidelines_ner_urgency.md`, §5.
 
 ## 4. Urgency
 
-Полные определения и порядок проверки лежат в `docs/guidelines_ner_urgency.md`, §4 (P3). Проверяйте сверху вниз и остановитесь на первом подходящем уровне.
+Полные определения и порядок проверки лежат в `docs/guidelines_ner_urgency.md`, §4. Проверяйте сверху вниз и остановитесь на первом подходящем уровне.
 
 1. `critical`: украли или потеряли устройство, мошенничество или взлом, экстренный случай, связи нет совсем, клиент обращается повторно и явно раздражён.
 2. `high`: не работает основная услуга (звонки, интернет, SMS, SIM, оплата, роуминг, когда клиент за границей); спор о деньгах или неожиданное списание (от $100 и выше минимум `high`); повторное обращение без раздражения; клиент пишет «urgent» или «asap».
@@ -149,18 +147,18 @@
 
 Urgency оценивает проблему во всём диалоге, а не только в этой реплике. Если клиент раньше написал «no service at all», то его ответ «It's an iPhone 12» тоже получает `critical`.
 
-Для новых intent (пока не согласовано с P3): проблемы с `equipment` и `digital_services` обычно `medium`, вопросы о них `low`. Для `security_fraud`: `spam_scam` → `medium`, `account_compromised` → `critical`, `privacy_concern` без реального инцидента → `low`.
+Для новых intent: проблемы с `equipment` и `digital_services` обычно `medium`, вопросы о них `low`. Для `security_fraud`: `spam_scam` → `medium`, `account_compromised` → `critical`, `privacy_concern` без реального инцидента → `low`.
 
 ## 5. NER
 
-Все правила лежат в `docs/guidelines_ner_urgency.md`, §1–3 (P3). Коротко:
+Все правила лежат в `docs/guidelines_ner_urgency.md`, §1–3. Коротко:
 
 - типы: `SERVICE`, `DEVICE`, `TIME_PERIOD`, `LOCATION`, `AMOUNT`, `NETWORK_TECH`, `PLAN`;
 - притяжательные слова, артикли и предлоги в сущность не включаем («my iPhone» → `iPhone`);
 - одна сущность не может лежать внутри другой;
 - персональные данные и общие слова («service», «network», «signal», «account», «bill») не размечаем. А вот «phone», «tablet», «SIM card» — это `DEVICE`.
 
-В листе все сущности реплики пишутся в одну ячейку `entities`, через вертикальную черту:
+В CSV-листе ручной разметки все сущности реплики пишутся в одну ячейку `entities` через вертикальную черту:
 
 ```
 DEVICE: iPhone 12 Pro | TIME_PERIOD: yesterday | LOCATION: Japan
@@ -168,45 +166,14 @@ DEVICE: iPhone 12 Pro | TIME_PERIOD: yesterday | LOCATION: Japan
 
 Текст сущности копируйте из реплики буква в букву, иначе импорт её не найдёт. Позиции в тексте считает код. Если одна сущность встречается в реплике дважды, запишите её два раза.
 
-## 6. Процесс gold-разметки
+## 6. Ручная разметка gold
 
-**Что у вас есть.** У каждого свой лист `data/annotation/batch_N.csv`, где N — ваш номер (1–5), примерно 150 строк.
+**Как выбирать метку.** Сначала intent по таблице из §2, потом sub-intent из его списка. Если есть сомнения, смотрим «Спорные случаи». Потом sentiment (§3), urgency (§4) и сущности (§5). Значения пишутся точно как в таблицах, маленькими буквами, например `mobile_data`, `slow_speed`, `negative`, `high`. Импорт проверяет каждое значение и сообщает об опечатках.
 
-Удобнее всего размечать в `app/annotator.html`. Откройте этот файл двойным кликом в браузере и перетащите в него свой лист. Ничего устанавливать не нужно, файл никуда не отправляется. Строки показываются порциями, есть выпадающие списки, подсказки к каждому классу и разметка сущностей выделением мышью. Прогресс сохраняется в браузере. В конце нажмите «Скачать CSV» и сдайте скачанный файл.
+**Лист разметки.** Пример листа — `data/annotation/human_batch_1_partial.csv`. Колонки `row`, `id`, `text`, `context` и `pair` только для чтения. В `intent`, `sub_intent`, `sentiment`, `urgency`, `entities` пишется разметка, в `comment` — сомнения, а `done = 1` значит, что строка готова. Колонки `llm_intent`, `llm_sub_intent`, `llm_sentiment`, `llm_urgency`, `llm_entities` хранят ответ LLM для сравнения.
 
-Можно и по-старому, в Google Sheets или Excel (кодировка UTF-8). Ниже описаны колонки листа.
+Строки бывают двух видов. Если `pair` пустой, строка уже заполнена ответом LLM, и человек проверяет и исправляет каждую метку. Если в `pair` записаны номера двух листов (например, `2-4`), строка приходит без подсказки, и её независимо размечают два человека. По таким строкам считается согласие разметчиков (Cohen's κ), поэтому до сдачи их не обсуждают.
 
-**Колонки листа:**
+Что из этого получилось на деле, описано в `README.md`, раздел «Данные и разметка»: вручную проверено 50 строк test, остальные разметила вторая LLM по этим же гайдлайнам.
 
-| Колонка | Что с ней делать |
-|---|---|
-| `row`, `id`, `text`, `context` | только читать, не менять |
-| `pair` | только читать. Если не пустая, это строка пересечения (см. ниже) |
-| `intent`, `sub_intent`, `sentiment`, `urgency`, `entities` | ваша разметка |
-| `comment` | сомнения, если они есть |
-| `done` | поставьте `1`, когда закончили строку |
-| `llm_intent`, `llm_sub_intent`, `llm_sentiment`, `llm_urgency`, `llm_entities` | копия ответа LLM для сравнения, не трогать |
-
-**Два вида строк.**
-
-- Строка с пустым `pair` уже заполнена ответом LLM. Проверьте каждую метку и исправьте неверные. Если всё правильно, просто поставьте `done = 1`.
-- Строка, где в `pair` что-то написано, приходит без подсказки: колонки разметки пустые. Таких строк в каждом листе 60, их нужно заполнить самому с нуля.
-
-  Ту же строку размечает ещё один человек. В `pair` стоят номера двух листов, ваш и его. Например, вы размечаете `batch_2.csv` и видите `pair = 2-4`. Значит, точно такая же строка есть в `batch_4.csv`, и её владелец разметит её отдельно от вас.
-
-  Не обсуждайте эти строки с напарником, пока оба не сдали листы. Потом мы сравним, как два человека разметили одно и то же (это Cohen's κ). Если договориться заранее, сравнение ничего не покажет.
-
-**Как выбирать метку.** Сначала intent по таблице из §2, потом sub-intent из его списка. Если не уверены, загляните в «Спорные случаи». Потом sentiment (§3), urgency (§4) и сущности (§5). Пишите значения точно как в таблицах, маленькими буквами, например `mobile_data`, `slow_speed`, `negative`, `high`. Импорт проверяет каждое значение и сообщит об опечатках.
-
-**Сдача.** Сохраните файл как CSV (UTF-8) с тем же именем и отдайте тимлиду.
-
-**Что потом.**
-
-1. Тимлид запускает импорт. Он проверяет значения, считает κ и собирает `data/annotation/disagreements.csv` со строками, где напарники разошлись.
-2. По каждому расхождению тимлид решает, какая метка верная, и пишет её в `data/annotation/adjudication.csv` (колонки `id,intent,sub_intent,sentiment,urgency,entities`, пустая ячейка значит «оставить как есть»).
-3. Импорт запускается ещё раз и создаёт `data/processed/gold.jsonl`, из него получается test.
-4. Решения по спорным строкам добавляем в таблицу «Спорные случаи» в §2.
-
-**Время.** Около 2–2,5 часа на лист. Строки с подсказкой LLM проверяются быстро, на пустые уходит основное время.
-
-**Для защиты.** Подсказка LLM ускоряет работу, но человек часто соглашается с ней, даже когда она неверна. Поэтому согласие LLM с gold на подсказанных строках может выглядеть лучше, чем на самом деле. Строки пересечения мы специально оставили пустыми, так что κ по ним честный.
+**Подсказка LLM.** Она ускоряет работу, но человек часто соглашается с ней, даже когда она неверна. Поэтому на подсказанных строках согласие LLM с gold может выглядеть лучше, чем есть на самом деле. Строки пересечения специально оставлены пустыми, чтобы κ по ним был честным.

@@ -1,4 +1,4 @@
-# Retrieval + KB. Владелец: P4. Описание решений: docs/handoff/P4_kb_retrieval.md
+# Retrieval + KB. Описание решений: docs/modules/retrieval.md
 #
 # Все score, которые возвращает Retriever.search(), лежат в [0, 1] для любого метода
 # (см. раздел "Шкала score" в handoff). Порядок хитов = ранжирование; для порога отказа
@@ -9,7 +9,7 @@ kb_source_dir: kb/source        # редактируемые YAML-исходни
 coverage_path: kb/COVERAGE.md   # генерируется build-kb
 # build-kb проверяет intent/sub_intents статей и покрытие по этому файлу таксономии.
 taxonomy_path: configs/taxonomy.yaml
-kb_taxonomy_version: 1          # версия таксономии, под которую размечена KB (v1 от P1, docs/eda.md)
+kb_taxonomy_version: 1          # версия таксономии, под которую размечена KB (v1, docs/eda.md)
 
 top_k: 5
 # Метод по умолчанию для пайплайна: bm25 | dense | hybrid. Reranker включается отдельно (rerank.enabled).
@@ -79,9 +79,9 @@ intent_filter:
 
 # Порог отказа (лучший score ниже — нет подходящей статьи). Калибруется на dev (answerable vs
 # unanswerable), см. reports/metrics/retrieval_*.json -> metrics.refusal.
-# 30_p4, hybrid+intent: suggested 0.47 (AUROC 0.82, оставляет 91% отвечаемых, отказывает 65% неотвечаемых).
+# notebooks/30_p4_retrieval_eval, hybrid+intent: suggested 0.47 (AUROC 0.82, оставляет 91% отвечаемых, отказывает 65% неотвечаемых).
 # Порог считан при весах 1.0/1.0; при 0.5/1.0 шкала близкая, но стоит перепроверить в Colab.
-# Код его пока не читает: P5 переносит значение в generation.yaml -> refusal.min_retrieval_score
+# Пайплайн этот ключ не читает: порог отказа задаётся в generation.yaml -> refusal.min_retrieval_score (сейчас null)
 # (только для hybrid; у bm25-fallback своя шкала, порог 0.41).
 refusal_score_threshold: 0.47
 

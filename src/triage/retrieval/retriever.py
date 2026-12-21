@@ -297,7 +297,7 @@ class Retriever:
         return self.search(build_query(text, context, self.cfg.get("query")), intent=intent, k=k or self.top_k)
 
     def predict(self, text: str, context: list[dict] | None = None, intent: str | None = None) -> dict[str, Any]:
-        """Module interface from CLAUDE.md: ``{"query": str, "articles": [ArticleHit dicts]}``."""
+        """Common module interface: ``{"query": str, "articles": [ArticleHit dicts]}``."""
         query = build_query(text, context, self.cfg.get("query"))
         hits = self.search(query, intent=intent, k=self.top_k)
         return {"query": query, "articles": [h.model_dump() for h in hits]}

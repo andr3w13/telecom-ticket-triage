@@ -1,5 +1,5 @@
-# Sentiment, transformer. Схема конфига — общая с тренером P2
-# (triage.classification.train.train_transformer). Владелец конфига: P3.
+# Sentiment, transformer. Схема конфига — общая с тренером классификации
+# (triage.classification.train.train_transformer).
 task: sentiment
 label_field: sentiment
 model_type: transformer

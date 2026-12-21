@@ -162,7 +162,7 @@ def sub_intent_from_proba(proba: dict[str, float], intent: str | None = None) ->
 
 
 class ClassificationModule:
-    """Intent + sub-intent for the pipeline (module interface from CLAUDE.md: load/predict).
+    """Intent + sub-intent for the pipeline (common module interface: load/predict).
 
     Config (``configs/models/classification.yaml``)::
 

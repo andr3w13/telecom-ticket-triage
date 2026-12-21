@@ -1,4 +1,4 @@
-# LLM (silver) labeling config. Owner: P1. Runs ONLY in Colab on a GPU (notebooks/01_p1_llm_labeling.ipynb).
+# LLM (silver) labeling config. Runs ONLY in Colab on a GPU (notebooks/01_p1_llm_labeling.ipynb).
 #
 # Model choice: Qwen2.5-7B-Instruct (Apache-2.0, open on HF) - strong instruction following and reliable JSON
 # for its size, fits a T4 (16 GB) in 4-bit (~5.5 GB weights) or as the official AWQ checkpoint in vLLM.

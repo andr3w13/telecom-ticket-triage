@@ -1,4 +1,4 @@
-"""Intent / sub-intent classification (owner: P2).
+"""Intent / sub-intent classification.
 
 Main entry points:
 * ``features.build_input`` — shared input builder (message + context);

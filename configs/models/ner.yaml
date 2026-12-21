@@ -1,4 +1,4 @@
-# NER: конфиг для NERTagger.load(cfg) и для обучения (triage.ner.train). Владелец: P3.
+# NER: конфиг для NERTagger.load(cfg) и для обучения (triage.ner.train).
 task: ner
 entity_types: [SERVICE, DEVICE, TIME_PERIOD, LOCATION, AMOUNT, NETWORK_TECH, PLAN]
 

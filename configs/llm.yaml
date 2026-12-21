@@ -1,4 +1,4 @@
-# LLM для генерации черновиков. Владелец: P5.
+# LLM для генерации черновиков.
 # Открытая модель с Hugging Face, должна помещаться в Colab T4 (16 GB, без bf16).
 #
 # backend:
@@ -9,7 +9,7 @@
 backend: mock
 
 # Основная модель: Qwen2.5-7B-Instruct (Apache-2.0), 4-bit NF4 ~5.5 GB VRAM на T4.
-# Обоснование выбора — в docs/handoff/P5_generation_demo.md.
+# Обоснование выбора — в docs/modules/generation.md.
 model_id: Qwen/Qwen2.5-7B-Instruct
 load_in_4bit: true
 max_new_tokens: 256

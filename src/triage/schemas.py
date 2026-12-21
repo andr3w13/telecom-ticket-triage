@@ -1,4 +1,4 @@
-"""Data contracts (CLAUDE.md, section 6). Change only with team agreement."""
+"""Data contracts shared by all modules: labeled example, KB article, TriageResult."""
 
 from __future__ import annotations
 

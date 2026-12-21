@@ -123,7 +123,7 @@ class DraftGenerator:
         llm = LLMClient.from_config(llm_cfg if llm_cfg is not None else load_config("llm"))
         return cls(llm, gen_cfg if gen_cfg is not None else load_config("generation"))
 
-    # Module interface from CLAUDE.md: load(config) / predict(text, context) -> dict
+    # Common module interface: load(config) / predict(text, context) -> dict
     @classmethod
     def load(cls, config: dict | None = None) -> DraftGenerator:
         config = config or {}

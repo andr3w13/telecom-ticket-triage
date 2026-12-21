@@ -4,7 +4,7 @@ Design (defaults from configs/data.yaml -> annotation):
   * gold items = the ``pool == "gold"`` rows of silver_labeled.jsonl (600 turns, one per conversation);
   * 5 annotators -> 10 pairs; each pair double-labels ``overlap_per_pair`` (15) items -> 150 overlap items;
   * the remaining 450 items are split evenly (90 per person) -> 150 rows per person;
-  * sheets are pre-filled with the LLM labels (annotators correct them, as agreed in CLAUDE.md).
+  * sheets are pre-filled with the LLM labels (annotators correct them).
     Pre-filling anchors people on the LLM answer, so kappa is an optimistic estimate - see docs.
 
 Files:

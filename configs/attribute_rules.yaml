@@ -1,4 +1,4 @@
-# Правила для sentiment / urgency. Владелец: P3. Код: src/triage/attributes/rules.py
+# Правила для sentiment / urgency. Код: src/triage/attributes/rules.py
 # Определения уровней и примеры: docs/guidelines_ner_urgency.md.
 # Все regex без учёта регистра. Одинарные кавычки обязательны (в regex есть '\').
 

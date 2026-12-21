@@ -1,5 +1,5 @@
-# Urgency, transformer. Схема конфига — общая с тренером P2
-# (triage.classification.train.train_transformer). Владелец конфига: P3.
+# Urgency, transformer. Схема конфига — общая с тренером классификации
+# (triage.classification.train.train_transformer).
 # Правила-сигналы срочности применяются поверх в AttributesPredictor
 # (configs/models/attributes.yaml -> urgency_rules), абляция — в ноутбуке 20.
 task: urgency

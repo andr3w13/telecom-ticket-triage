@@ -1,4 +1,4 @@
-# Data pipeline config (owner: P1). All paths are relative to the repo root.
+# Data pipeline config. All paths are relative to the repo root.
 dataset: talkmap/telecom-conversation-corpus
 hf_repo_type: dataset
 raw_files:

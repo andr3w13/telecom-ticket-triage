@@ -1,4 +1,4 @@
-"""Sentiment and urgency classification (+ rule-based urgency signals). Owner: P3.
+"""Sentiment and urgency classification (+ rule-based urgency signals).
 
 Public API: ``AttributesPredictor.load(cfg).predict(text, context=None)``.
 """

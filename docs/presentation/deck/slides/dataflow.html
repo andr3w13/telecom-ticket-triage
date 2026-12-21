@@ -1,0 +1,27 @@
+<section id="dataflow" class="alt" data-transition="fade">
+<p class="eyebrow">P1 · Обработка данных</p>
+<h2>Как из корпуса получились train, val и test</h2>
+<!-- A 0,230,294,200  B 342,230,294,200  C1 684,0  D1 1026,0  E1 1368,0  C2 684,460  D2 1026,460  E2 1368,460 (all 294x200); fork junction x=660 -->
+<div style="position:relative; width:1664px; height:660px; margin-top:32px;">
+<p style="position:absolute; box-sizing:border-box; left:0px; top:230px; width:294px; height:200px; margin:0; padding:20px 12px; background:#F7F6F2; border:2px solid #D5D2C8; border-radius:12px; font-size:24px; line-height:1.4; text-align:center;"><span class="strong">1. Корпус → пул</span><br>200 000 диалогов,<br>из них случайные<br>100 000, seed 42</p>
+<p style="position:absolute; box-sizing:border-box; left:342px; top:230px; width:294px; height:200px; margin:0; padding:20px 12px; background:#F7F6F2; border:2px solid #D5D2C8; border-radius:12px; font-size:24px; line-height:1.4; text-align:center;"><span class="strong">2. Реплики клиента</span><br>маскируем PII,<br>убираем пустые,<br>черновая тема</p>
+<p style="position:absolute; box-sizing:border-box; left:684px; top:0px; width:294px; height:200px; margin:0; padding:20px 12px; background:#F7F6F2; border:2px solid #D5D2C8; border-radius:12px; font-size:24px; line-height:1.4; text-align:center;"><span class="strong">3a. Silver-сэмпл</span><br>3 900 реплик<br>из 1 900 диалогов,<br>стратификация</p>
+<p style="position:absolute; box-sizing:border-box; left:1026px; top:0px; width:294px; height:200px; margin:0; padding:20px 12px; background:#F7F6F2; border:2px solid #D5D2C8; border-radius:12px; font-size:24px; line-height:1.4; text-align:center;"><span class="strong">4a. Разметка LLM</span><br>Qwen2.5-7B, 4-bit,<br>JSON-схема<br>и гайдлайны</p>
+<p style="position:absolute; box-sizing:border-box; left:1368px; top:0px; width:294px; height:200px; margin:0; padding:20px 12px; background:#F7F6F2; border:2px solid #D5D2C8; border-radius:12px; font-size:24px; line-height:1.4; text-align:center;"><span class="strong">5a. train 3 315<br>val 553</span><br>обучение моделей<br>и подбор порогов</p>
+<p style="position:absolute; box-sizing:border-box; left:684px; top:460px; width:294px; height:200px; margin:0; padding:20px 12px; background:#F7F6F2; border:3px solid #B04A12; border-radius:12px; font-size:24px; line-height:1.4; text-align:center;"><span class="hl">3b. Gold-сэмпл</span><br>600 реплик,<br>по одной из 600<br>других диалогов</p>
+<p style="position:absolute; box-sizing:border-box; left:1026px; top:460px; width:294px; height:200px; margin:0; padding:20px 12px; background:#F7F6F2; border:3px solid #B04A12; border-radius:12px; font-size:24px; line-height:1.4; text-align:center;"><span class="hl">4b. Разметка test</span><br>Claude вслепую:<br>545 строк,<br>человек: 50</p>
+<p style="position:absolute; box-sizing:border-box; left:1368px; top:460px; width:294px; height:200px; margin:0; padding:20px 12px; background:#F7F6F2; border:3px solid #B04A12; border-radius:12px; font-size:24px; line-height:1.4; text-align:center;"><span class="hl">5b. test 595</span><br>только итоговые<br>метрики, ничего<br>не подбираем</p>
+<x-connector x1="294" y1="330" x2="342" y2="330" style="color:#14213D; border-width:3px"></x-connector>
+<x-connector x1="636" y1="330" x2="660" y2="330" head="none" style="color:#14213D; border-width:3px"></x-connector>
+<x-connector x1="660" y1="330" x2="660" y2="100" head="none" style="color:#14213D; border-width:3px"></x-connector>
+<x-connector x1="660" y1="100" x2="684" y2="100" style="color:#14213D; border-width:3px"></x-connector>
+<x-connector x1="660" y1="330" x2="660" y2="560" head="none" style="color:#B04A12; border-width:3px"></x-connector>
+<x-connector x1="660" y1="560" x2="684" y2="560" style="color:#B04A12; border-width:3px"></x-connector>
+<x-connector x1="978" y1="100" x2="1026" y2="100" style="color:#14213D; border-width:3px"></x-connector>
+<x-connector x1="1320" y1="100" x2="1368" y2="100" style="color:#14213D; border-width:3px"></x-connector>
+<x-connector x1="978" y1="560" x2="1026" y2="560" style="color:#B04A12; border-width:3px"></x-connector>
+<x-connector x1="1320" y1="560" x2="1368" y2="560" style="color:#B04A12; border-width:3px"></x-connector>
+<p style="position:absolute; left:0px; top:480px; width:610px; margin:0; font-size:24px; line-height:1.4;">Ветки расходятся до разметки: в test только диалоги, которых нет в train и val. Train и val тоже разделены по conversation_id.</p>
+</div>
+<aside>P1. Здесь путь данных от корпуса до обучения. Из 200 тысяч диалогов случайно взяли пул в 100 тысяч, seed 42. В нём оставили только реплики клиента, замаскировали PIN, телефоны и номера карт и выкинули пустые реплики вроде «да, спасибо». Ещё каждой реплике повесили черновую тему по ключевым словам, чтобы стратифицировать выборку и не потерять редкие классы. Потом данные идут по двум веткам, и расходятся они до разметки. Silver — это 3 900 реплик из 1 900 диалогов. Их разметила Qwen, из них получились train и val. Gold — 600 реплик, по одной из 600 других диалогов. Их вслепую разметил Claude, 50 строк проверил человек, и вышел test на 595 строк. Диалоги в ветках разные, поэтому утечки между обучением и тестом нет. На test мы ничего не подбирали, только посчитали на нём итоговые метрики.</aside>
+</section>

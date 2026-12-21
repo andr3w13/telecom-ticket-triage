@@ -1,4 +1,4 @@
-# Taxonomy v1 (proposed by P1 after EDA, see docs/eda.md). Becomes final after the team approves it at CP1.
+# Taxonomy v1, built after EDA (see docs/eda.md). Final version used for labeling and all models.
 #
 # Changes v0 -> v1 (why: docs/eda.md, section "Таксономия v1"):
 #   + equipment          NEW  (~16% of conversations: accessories, repair, insurance, trade-in, buying devices)

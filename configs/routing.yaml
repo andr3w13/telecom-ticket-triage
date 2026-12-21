@@ -1,4 +1,4 @@
-# Маршрутизация: intent -> очередь; urgency -> приоритет и SLA. Владелец: P3.
+# Маршрутизация: intent -> очередь; urgency -> приоритет и SLA.
 # Код: src/triage/routing.py (порядок применения правил описан в docstring модуля).
 
 levels: [low, medium, high, critical]   # по возрастанию срочности

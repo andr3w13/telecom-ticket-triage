@@ -1,9 +1,9 @@
-# Sentiment + urgency: конфиг для AttributesPredictor.load(cfg) и TF-IDF baseline. Владелец: P3.
+# Sentiment + urgency: конфиг для AttributesPredictor.load(cfg) и TF-IDF baseline.
 #
 # backend головы:
 #   rules       — словари из configs/attribute_rules.yaml (работает всегда, слабое качество)
 #   tfidf       — TF-IDF + LogReg (обучается локально за секунды: train-attributes)
-#   transformer — модель, обученная тренером P2 в Colab (TextClassifier из model_dir)
+#   transformer — модель, обученная общим тренером классификации в Colab (TextClassifier из model_dir)
 # Выбор по ноутбуку 20_p3 (test macro-F1, reports/metrics/*_transformer.json):
 #   sentiment RoBERTa 0.85 (TF-IDF 0.82); urgency RoBERTa 0.52 (TF-IDF 0.43).
 #   CPU p95 обеих голов вместе 27 ms. Веса: models/{sentiment,urgency}_transformer (Drive, папка p3/models).

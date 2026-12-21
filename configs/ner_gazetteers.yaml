@@ -1,4 +1,4 @@
-# Rule-based NER (regex + газеттиры). Владелец: P3.
+# Rule-based NER (regex + газеттиры).
 # Определения типов и границы спанов: docs/guidelines_ner_urgency.md.
 #
 # Как работает (src/triage/ner/rules.py):

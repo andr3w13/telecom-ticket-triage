@@ -1,6 +1,6 @@
 """Loading labeled examples and turning them into (input text, label) pairs.
 
-Expected data (contract "Размеченный пример", CLAUDE.md section 6):
+Expected data (contract "Размеченный пример", see triage.schemas):
 ``data/processed/{train,val,test}.jsonl``. For tests and smoke runs a single
 JSONL file with a ``split`` field can be used instead (config key ``data_path``).
 """
