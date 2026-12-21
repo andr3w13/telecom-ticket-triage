@@ -1,5 +1,7 @@
 # Intelligent Telecom Support Ticket Triage
 
+Презентация: [docs/presentation/slides.html](docs/presentation/slides.html).
+
 Система разбирает сообщение клиента телеком-оператора (можно вместе с историей диалога) и возвращает:
 
 - тему обращения (intent и sub-intent);
