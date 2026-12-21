@@ -1,0 +1,4 @@
+Error_type,Count,Share
+Both correct,361,0.6587591240875912
+Both wrong,129,0.2354014598540146
+"Correct intent, wrong sub-intent",58,0.10583941605839416

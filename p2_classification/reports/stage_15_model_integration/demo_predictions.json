@@ -1,0 +1,72 @@
+[
+  {
+    "intent": "call_quality",
+    "sub_intent": "call_quality/dropped_calls",
+    "confidence": 0.5203450322151184,
+    "consistent": true,
+    "mode": "quality",
+    "calibrated": true,
+    "threshold_passed": false,
+    "routing_recommendation": "human_review"
+  },
+  {
+    "intent": "billing",
+    "sub_intent": "billing/unexpected_charge",
+    "confidence": 0.43258848786354065,
+    "consistent": true,
+    "mode": "quality",
+    "calibrated": true,
+    "threshold_passed": false,
+    "routing_recommendation": "human_review"
+  },
+  {
+    "intent": "lost_stolen",
+    "sub_intent": "lost_stolen/device_blocking",
+    "confidence": 0.5003176331520081,
+    "consistent": true,
+    "mode": "quality",
+    "calibrated": true,
+    "threshold_passed": false,
+    "routing_recommendation": "human_review"
+  },
+  {
+    "intent": "security_fraud",
+    "sub_intent": "security_fraud/account_compromised",
+    "confidence": 0.4475499093532562,
+    "consistent": true,
+    "mode": "quality",
+    "calibrated": true,
+    "threshold_passed": false,
+    "routing_recommendation": "human_review"
+  },
+  {
+    "intent": "roaming",
+    "sub_intent": "roaming/activate_roaming",
+    "confidence": 0.5208249092102051,
+    "consistent": true,
+    "mode": "quality",
+    "calibrated": true,
+    "threshold_passed": false,
+    "routing_recommendation": "human_review"
+  },
+  {
+    "intent": "mobile_data",
+    "sub_intent": "mobile_data/no_internet",
+    "confidence": 0.45335623621940613,
+    "consistent": true,
+    "mode": "quality",
+    "calibrated": true,
+    "threshold_passed": false,
+    "routing_recommendation": "human_review"
+  },
+  {
+    "intent": "other",
+    "sub_intent": "other/thanks",
+    "confidence": 0.6516687273979187,
+    "consistent": true,
+    "mode": "quality",
+    "calibrated": true,
+    "threshold_passed": true,
+    "routing_recommendation": "auto_route_candidate"
+  }
+]

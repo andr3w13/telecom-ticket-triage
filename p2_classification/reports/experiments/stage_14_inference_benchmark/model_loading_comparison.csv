@@ -1,0 +1,4 @@
+Architecture,Load_time_sec,RSS_before_MiB,RSS_after_MiB,RSS_load_change_MiB,Additional_intent_load_time_sec,Memory_measurement_scope
+LinearSVC — with context,0.8657357000047341,2942.32421875,2996.60546875,54.28125,,
+RoBERTa — Bottom-up,0.5975584000116214,2942.42578125,3425.34765625,482.921875,,
+RoBERTa — Soft constraint,1.64241030003177,2808.765625,3284.69140625,475.92578125,1.0448519000201486,additional_intent_model

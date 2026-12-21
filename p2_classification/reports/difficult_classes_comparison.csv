@@ -1,0 +1,5 @@
+Sub-intent,Support,LogReg_F1,LinearSVC_F1,RoBERTa_F1
+network_coverage/no_signal,5.0,0.0,0.0,0.0
+mobile_data/no_internet,4.0,0.0,0.0,0.5
+account/account_management,3.0,0.0,0.0,0.3333333333333333
+network_coverage/outage,1.0,0.0,0.0,0.0

@@ -1,0 +1,4 @@
+Class,Train_support,Validation_support,Precision,Recall,F1
+network_coverage/no_signal,10,5,0.0,0.0,0.0
+network_coverage/outage,39,1,0.0,0.0,0.0
+security_fraud/spam_scam,27,3,0.0,0.0,0.0

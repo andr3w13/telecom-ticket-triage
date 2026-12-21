@@ -1,0 +1,9 @@
+Architecture,Model_size_MiB,Model_count
+LogReg — without context,16.27729034423828,2
+LinearSVC — without context,10.03515625,2
+LogReg — with context,53.90228748321533,2
+LinearSVC — with context,53.90202236175537,2
+RoBERTa — Independent,958.0125303268433,2
+RoBERTa — Bottom-up,479.0550184249878,1
+RoBERTa — Hard constraint,958.0125303268433,2
+RoBERTa — Soft constraint,958.0125303268433,2

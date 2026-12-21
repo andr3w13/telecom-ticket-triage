@@ -1,0 +1,5 @@
+Test,Passed,Message
+Empty text,True,Поле text не должно быть пустым
+Whitespace text,True,Поле text не должно быть пустым
+Missing text,True,Поле text должно быть строкой
+Invalid context,True,Поле context должно быть списком

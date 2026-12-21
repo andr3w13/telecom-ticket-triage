@@ -1,0 +1,6 @@
+ID,Conversation_ID,True_intent,Predicted_intent,True_sub_intent,Predicted_sub_intent,Intent_correct,Sub_correct,Confidence,Error_type,Context_turns,Message_words,Auto_accepted,Evaluation_subset
+c04a0272aa3d4ababb768d6e369f3754_13,c04a0272aa3d4ababb768d6e369f3754,security_fraud,account,security_fraud/account_compromised,account/access_pin,False,False,0.922783565580158,Both wrong,3,18,True,True
+ce5e7242140d4c98a9e3ca420f3b2568_7,ce5e7242140d4c98a9e3ca420f3b2568,security_fraud,account,security_fraud/account_compromised,account/access_pin,False,False,0.9015598927872602,Both wrong,3,20,True,True
+4931e32687c84c1883e32378c830aae1_3,4931e32687c84c1883e32378c830aae1,lost_stolen,lost_stolen,lost_stolen/device_blocking,lost_stolen/block_sim,True,False,0.8802374477526567,"Correct intent, wrong sub-intent",3,27,True,True
+4fabfad71fea4b94bd5f74e3624a137c_5,4fabfad71fea4b94bd5f74e3624a137c,billing,payment,billing/unexpected_charge,payment/payment_failed,False,False,0.8662240032623217,Both wrong,3,33,True,True
+85c36197379b4c3bb40abe5def2bbf44_3,85c36197379b4c3bb40abe5def2bbf44,other,digital_services,other/thanks,digital_services/iot_smart_home,False,False,0.8552183736327948,Both wrong,3,27,True,True

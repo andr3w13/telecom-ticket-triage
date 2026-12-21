@@ -1,0 +1,5 @@
+Task,Model,Grid_search_sec
+Intent,Logistic Regression,56.403693800093606
+Intent,LinearSVC,7.821686199924443
+Sub-intent,Logistic Regression,109.1427119
+Sub-intent,LinearSVC,17.632419500034302

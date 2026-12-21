@@ -1,0 +1,14 @@
+Check,Passed
+Ten trained models,True
+Eight compared architectures,True
+Three inference modes,True
+Standalone tests passed,True
+Model hashes verified,True
+Final report,True
+Integration contract,True
+Full notebook,True
+Clean notebook,True
+Full backup archive,True
+GitHub delivery archive,True
+Archives verified,True
+Gold evaluation status documented,True

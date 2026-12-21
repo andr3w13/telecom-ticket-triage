@@ -1,0 +1,16 @@
+{
+  "sample_size": 32,
+  "batch_sizes": [
+    1,
+    8,
+    16
+  ],
+  "warmup_runs": 2,
+  "repeats": 3,
+  "max_length": 256,
+  "max_context_turns": 3,
+  "max_turn_chars": 300,
+  "device": "cpu",
+  "cpu_threads": 2,
+  "seed": 42
+}

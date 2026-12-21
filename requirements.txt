@@ -1,7 +1,15 @@
+# Python 3.13.x для P2 (scikit-learn 1.6.1)
+# Для повторного запуска P1 используйте исходное окружение venv с Python 3.14.3.
 huggingface_hub
 matplotlib
 numpy
 pandas
 pyarrow
-scikit-learn
+scikit-learn==1.6.1
 joblib
+psutil==7.2.2
+nbformat==5.11.1
+
+# PyTorch с CUDA 13.0 для обучения на NVIDIA GPU
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1+cu130

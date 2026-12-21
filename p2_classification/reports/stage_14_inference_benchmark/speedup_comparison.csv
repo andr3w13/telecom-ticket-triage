@@ -1,0 +1,4 @@
+Architecture,Mean_batch_latency_ms,Throughput_messages_sec,Speedup_vs_soft
+LinearSVC — with context,4.264133334800135,234.5142427510117,79.1578664114628
+RoBERTa — Bottom-up,171.40474062216526,5.834144355460637,1.9692553172775284
+RoBERTa — Soft constraint,337.53969687677454,2.9626144991327332,1.0

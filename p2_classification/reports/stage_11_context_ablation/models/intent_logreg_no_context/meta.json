@@ -1,0 +1,39 @@
+{
+  "task": "intent",
+  "model_type": "tfidf_logreg",
+  "label_field": "intent",
+  "label_prefix_field": null,
+  "use_context": false,
+  "max_context_turns": 0,
+  "preprocessing": "build_input_normalized",
+  "labels": [
+    "account",
+    "billing",
+    "call_quality",
+    "device_support",
+    "digital_services",
+    "equipment",
+    "lost_stolen",
+    "messaging",
+    "mobile_data",
+    "network_coverage",
+    "other",
+    "payment",
+    "plan_change",
+    "roaming",
+    "security_fraud",
+    "sim_esim"
+  ],
+  "C": 5.0,
+  "seed": 42,
+  "metrics": {
+    "accuracy": 0.5529197080291971,
+    "precision_macro": 0.5158810607036408,
+    "recall_macro": 0.52843559596612,
+    "f1_macro": 0.5095143080675058,
+    "f1_macro_all_classes": 0.5095143080675058,
+    "f1_macro_present_classes": 0.5095143080675058,
+    "f1_weighted": 0.5561391137649018
+  },
+  "fingerprint": "6b1710d0ee360d36bac00da809e1f5140c4e9f7ba932070cd5d7a5adca7b9447"
+}

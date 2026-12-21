@@ -1,0 +1,7 @@
+ID,Conversation_ID,True_intent,Predicted_intent,True_sub_intent,Predicted_sub_intent,Intent_correct,Sub_correct,Confidence,Error_type,Context_turns,Message_words,Auto_accepted,Evaluation_subset,Length_group
+c04a0272aa3d4ababb768d6e369f3754_13,c04a0272aa3d4ababb768d6e369f3754,security_fraud,account,security_fraud/account_compromised,account/access_pin,False,False,0.922783565580158,Both wrong,3,18,True,True,11–20
+ce5e7242140d4c98a9e3ca420f3b2568_7,ce5e7242140d4c98a9e3ca420f3b2568,security_fraud,account,security_fraud/account_compromised,account/access_pin,False,False,0.9015598927872602,Both wrong,3,20,True,True,11–20
+4931e32687c84c1883e32378c830aae1_3,4931e32687c84c1883e32378c830aae1,lost_stolen,lost_stolen,lost_stolen/device_blocking,lost_stolen/block_sim,True,False,0.8802374477526567,"Correct intent, wrong sub-intent",3,27,True,True,21–40
+4fabfad71fea4b94bd5f74e3624a137c_5,4fabfad71fea4b94bd5f74e3624a137c,billing,payment,billing/unexpected_charge,payment/payment_failed,False,False,0.8662240032623217,Both wrong,3,33,True,True,21–40
+5d14026413bd4a458fedf0b542a622ae_7,5d14026413bd4a458fedf0b542a622ae,network_coverage,call_quality,network_coverage/no_signal,call_quality/cannot_call,False,False,0.8539830788128069,Both wrong,3,21,True,False,21–40
+850bb93ae43f4300ad5d76f96bfd3dcb_5,850bb93ae43f4300ad5d76f96bfd3dcb,lost_stolen,sim_esim,lost_stolen/device_blocking,sim_esim/replacement,False,False,0.8508443582162799,Both wrong,3,30,True,False,21–40

@@ -1,0 +1,8 @@
+Text,intent,sub_intent,confidence,consistent,mode,calibrated,threshold_passed,routing_recommendation
+My calls keep dropping after a few seconds.,call_quality,call_quality/dropped_calls,0.5203450322151184,True,quality,True,False,human_review
+I was charged twice for my monthly plan.,billing,billing/unexpected_charge,0.43258848786354065,True,quality,True,False,human_review
+My phone was stolen and I need to block my SIM card.,lost_stolen,lost_stolen/device_blocking,0.5003176331520081,True,quality,True,False,human_review
+I think someone has gained access to my account.,security_fraud,security_fraud/account_compromised,0.4475499093532562,True,quality,True,False,human_review
+I am traveling abroad next week and want to activate roaming.,roaming,roaming/activate_roaming,0.5208249092102051,True,quality,True,False,human_review
+"Yes, I have already tried that.",mobile_data,mobile_data/no_internet,0.45335623621940613,True,quality,True,False,human_review
+Thank you for your help.,other,other/thanks,0.6516687273979187,True,quality,True,True,auto_route_candidate

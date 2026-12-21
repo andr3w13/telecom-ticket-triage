@@ -1,0 +1,21 @@
+ID,Conversation_ID,True_intent,Predicted_intent,True_sub_intent,Predicted_sub_intent,Intent_correct,Sub_correct,Confidence,Error_type,Context_turns,Message_words,Auto_accepted,Evaluation_subset
+c04a0272aa3d4ababb768d6e369f3754_13,c04a0272aa3d4ababb768d6e369f3754,security_fraud,account,security_fraud/account_compromised,account/access_pin,False,False,0.7076286338603994,Both wrong,3,18,True,True
+ce5e7242140d4c98a9e3ca420f3b2568_7,ce5e7242140d4c98a9e3ca420f3b2568,security_fraud,account,security_fraud/account_compromised,account/access_pin,False,False,0.6884972215552373,Both wrong,3,20,True,True
+563766ab215b45efa922fcef1e49d16c_3,563766ab215b45efa922fcef1e49d16c,digital_services,messaging,digital_services/apps_issue,messaging/sms_not_sent,False,False,0.6589850316011868,Both wrong,3,28,True,False
+850bb93ae43f4300ad5d76f96bfd3dcb_5,850bb93ae43f4300ad5d76f96bfd3dcb,lost_stolen,sim_esim,lost_stolen/device_blocking,sim_esim/replacement,False,False,0.6532487998483099,Both wrong,3,30,True,False
+8d42e7b7e4cf4dbdbf73d29653767cf8_10,8d42e7b7e4cf4dbdbf73d29653767cf8,other,account,other/thanks,account/access_pin,False,False,0.6485524684552794,Both wrong,3,17,True,True
+ed8c1bc5d9774e77bfa581f1787b31d3_10,ed8c1bc5d9774e77bfa581f1787b31d3,billing,other,billing/bill_explanation,other/thanks,False,False,0.6438390183615861,Both wrong,3,15,True,False
+06c71b9011d24e938314e89e75535015_17,06c71b9011d24e938314e89e75535015,plan_change,other,plan_change/plan_info,other/thanks,False,False,0.6355424293250163,Both wrong,3,6,True,False
+4fabfad71fea4b94bd5f74e3624a137c_5,4fabfad71fea4b94bd5f74e3624a137c,billing,payment,billing/unexpected_charge,payment/payment_failed,False,False,0.6348540981074682,Both wrong,3,33,True,True
+4931e32687c84c1883e32378c830aae1_3,4931e32687c84c1883e32378c830aae1,lost_stolen,lost_stolen,lost_stolen/device_blocking,lost_stolen/block_sim,True,False,0.6328722751878136,"Correct intent, wrong sub-intent",3,27,True,True
+5e61a54cf55c4ac4aa23608febba9eb9_5,5e61a54cf55c4ac4aa23608febba9eb9,billing,payment,billing/unexpected_charge,payment/payment_failed,False,False,0.6218956149641416,Both wrong,3,11,True,True
+1bc8086b0f2e402786ae9b1d1fcf86a5_15,1bc8086b0f2e402786ae9b1d1fcf86a5,billing,other,billing/bill_explanation,other/thanks,False,False,0.6149224232888799,Both wrong,3,11,True,True
+3cce2938aef04de7bc741de54cd1dac2_13,3cce2938aef04de7bc741de54cd1dac2,plan_change,other,plan_change/add_on,other/thanks,False,False,0.6069452049417796,Both wrong,3,19,True,True
+a6ec6415b0494631a8533d2d818a3688_0,a6ec6415b0494631a8533d2d818a3688,account,account,account/account_management,account/access_pin,True,False,0.6055333216684156,"Correct intent, wrong sub-intent",0,29,True,True
+0001c1a140c3495aaaca7711c59b4bc4_3,0001c1a140c3495aaaca7711c59b4bc4,digital_services,payment,digital_services/mobile_payments,payment/payment_failed,False,False,0.6006875217089434,Both wrong,3,29,True,False
+0f5ffc42f659491e8c6972f399419f3c_9,0f5ffc42f659491e8c6972f399419f3c,lost_stolen,lost_stolen,lost_stolen/block_sim,lost_stolen/device_blocking,True,False,0.5765647661755297,"Correct intent, wrong sub-intent",3,18,True,True
+3364a76173904272b21a7f7af1b00c6e_7,3364a76173904272b21a7f7af1b00c6e,device_support,device_support,device_support/settings,device_support/hotspot,True,False,0.5751236409684426,"Correct intent, wrong sub-intent",3,13,True,False
+a6ec6415b0494631a8533d2d818a3688_2,a6ec6415b0494631a8533d2d818a3688,account,account,account/account_management,account/access_pin,True,False,0.572374543691816,"Correct intent, wrong sub-intent",2,18,True,True
+479f1c967ca84ce2bf5a1ec26eb91122_11,479f1c967ca84ce2bf5a1ec26eb91122,equipment,lost_stolen,equipment/repair_warranty,lost_stolen/device_blocking,False,False,0.5653021806429247,Both wrong,3,11,True,True
+bbc9b07bfb384ccdbf16c03f8d450455_7,bbc9b07bfb384ccdbf16c03f8d450455,payment,payment,payment/payment_failed,payment/payment_setup,True,False,0.5628359732512517,"Correct intent, wrong sub-intent",3,15,True,True
+094da7b5c5894d9a9b64e0f3c840876b_9,094da7b5c5894d9a9b64e0f3c840876b,messaging,messaging,messaging/sms_not_sent,messaging/sms_not_received,True,False,0.5505891590826686,"Correct intent, wrong sub-intent",3,8,True,True

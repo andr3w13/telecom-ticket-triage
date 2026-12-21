@@ -1,0 +1,11 @@
+# Добавьте эти правила в существующий .gitignore репозитория после проверки.
+/p2_classification/models/
+**/__pycache__/
+**/.ipynb_checkpoints/
+*.pyc
+*.safetensors
+*.joblib
+*.ckpt
+*.zip
+.env
+.venv/

@@ -1,0 +1,18 @@
+{
+  "method": "temperature_scaling",
+  "intent_temperature": 1.2305836727461141,
+  "sub_intent_temperature": 1.1391941328270168,
+  "hierarchical_temperature": 5.865423513453972,
+  "hierarchy_method": "Soft constraint",
+  "hierarchy_alpha": 5.0,
+  "confidence_threshold": 0.55,
+  "target_selective_accuracy": 0.85,
+  "min_calibration_accepted": 30,
+  "calibration_size": 276,
+  "evaluation_size": 272,
+  "group_field": "conversation_id",
+  "calibration_bins": 10,
+  "seed": 42,
+  "source_split": "silver_validation",
+  "inference_mode": "original_soft_constraint_then_joint_temperature"
+}

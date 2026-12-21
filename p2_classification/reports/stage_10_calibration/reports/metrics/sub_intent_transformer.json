@@ -1,0 +1,51 @@
+{
+  "task": "sub_intent",
+  "model": "roberta-base",
+  "split": "val",
+  "train_size": 3320,
+  "val_size": 548,
+  "config": {
+    "task": "sub_intent",
+    "label_field": "sub_intent",
+    "label_prefix_field": "intent",
+    "use_context": true,
+    "max_context_turns": 3,
+    "seed": 42,
+    "model_type": "transformer",
+    "model_name": "roberta-base",
+    "max_length": 256,
+    "batch_size": 16,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "class_weighting": "balanced",
+    "max_class_weight": 10.0,
+    "fp16": true,
+    "keep_checkpoints": false,
+    "epochs": 10,
+    "lr": 3e-05,
+    "early_stopping_patience": 3,
+    "output_dir": "models/sub_intent_transformer",
+    "metrics_path": "reports/metrics/sub_intent_transformer.json"
+  },
+  "metrics": {
+    "accuracy": 0.656934306569343,
+    "precision_macro": 0.5519240854773236,
+    "recall_macro": 0.586925091971866,
+    "f1_macro": 0.5554008000920228,
+    "f1_macro_all_classes": 0.5317667234923622,
+    "f1_macro_present_classes": 0.5680235455486596,
+    "f1_weighted": 0.6607115865438921
+  },
+  "best_checkpoint": "d:\\МИФИ_учеба\\3_семестр\\06_практика_мт_мифи\\project__ticket\\p2_classification\\models\\sub_intent_transformer\\checkpoints\\checkpoint-1664",
+  "best_metric": 0.5554008000920228,
+  "training_time_sec": 861.6832941999892,
+  "completed_epochs": 10.0,
+  "training_metrics": {
+    "train_runtime": 860.7868,
+    "train_samples_per_second": 38.569,
+    "train_steps_per_second": 2.416,
+    "total_flos": 3329929943479680.0,
+    "train_loss": 1.1627827722865802,
+    "epoch": 10.0
+  }
+}

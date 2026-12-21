@@ -1,6 +1,6 @@
 {
   "method": "Soft constraint",
-  "alpha": 0.5,
+  "alpha": 5.0,
   "intent_model": "models/intent_transformer",
   "sub_intent_model": "models/sub_intent_transformer",
   "intent_to_sub_intents": {

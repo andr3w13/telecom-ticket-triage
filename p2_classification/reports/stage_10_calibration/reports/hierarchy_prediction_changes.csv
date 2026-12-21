@@ -1,0 +1,3 @@
+Method,Changed_predictions,Fixed_errors,New_errors,Both_correct,Both_wrong
+Hard constraint,92,25,35,325,163
+Soft constraint,75,22,25,335,166
