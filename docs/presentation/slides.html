@@ -146,12 +146,12 @@ section.cover { justify-content: center; }
 
 </style></head><body>
 <section id="cover" class="dark cover" data-transition="fade">
-<p class="eyebrow">Хакатон МИФИ · защита проекта</p>
+<p class="eyebrow" data-fit="shrink">Telecom data &amp; ai Хакатон мтс · NLP · мифи&nbsp;</p>
 <h1>Intelligent Telecom<br>Support Ticket Triage</h1>
 <p class="lead">На входе — сообщение клиента оператора связи. На выходе — тема, срочность, сущности, маршрут, статьи базы знаний и черновик ответа для агента.</p>
-<div class="cover-foot">
-<p>Команда: [P1 — имя] · [P2 — имя] · [P3 — имя] · [P4 — имя] · [P5 — имя]</p>
-<p class="mono">github.com/andr3w13/telecom-ticket-triage</p>
+<div class="cover-foot" style="align-items:baseline;">
+<p style="font-size:20px; white-space:nowrap;">Команда: студенты гр. М25-555 Репко А.А., Рассохин В.Р., Федотов А.М., Ткаченко С.А., Ильиченко В.Г.</p>
+<p class="mono" style="font-size:20px; white-space:nowrap;">github.com/andr3w13/telecom-ticket-triage</p>
 </div>
 <aside>P1. Здравствуйте, мы команда [название]. Наш проект — автоматическая сортировка обращений в поддержку оператора связи. Система читает сообщение клиента и сразу подсказывает агенту, о чём обращение и насколько оно срочное, в какую очередь его отправить и какие статьи базы знаний помогут. Ещё она предлагает черновик ответа со ссылками на эти статьи. Дальше расскажем, как мы обошлись без единой готовой метки в данных, и покажем цифры, в том числе там, где система пока не дотягивает.</aside>
 </section>
@@ -187,14 +187,15 @@ section.cover { justify-content: center; }
 <div class="body" style="flex-direction:column;gap:24px;">
 <table class="tbl compact">
 <tr><th>Модуль</th><th>Что отдаёт</th><th>Чем</th><th>Кто</th></tr>
-<tr><td class="m">classification</td><td>intent, sub-intent и уверенность</td><td class="muted">RoBERTa-base; sub-intent только внутри своего intent</td><td class="m">P2</td></tr>
-<tr><td class="m">attributes</td><td>sentiment, urgency</td><td class="muted">RoBERTa-base</td><td class="m">P3</td></tr>
-<tr><td class="m">ner</td><td>7 типов сущностей</td><td class="muted">regex + словари (газеттиры)</td><td class="m">P3</td></tr>
-<tr><td class="m">routing</td><td>очередь, приоритет, SLA</td><td class="muted">таблица в configs/routing.yaml</td><td class="m">P3</td></tr>
-<tr><td class="m">retrieval</td><td>топ-5 статей из 120</td><td class="muted">BM25 + bge-base, слияние RRF, буст по intent</td><td class="m">P4</td></tr>
-<tr><td class="m">generation</td><td>черновик с [KB-xxx] или отказ</td><td class="muted">Qwen2.5-7B в 4-bit + NLI-проверка предложений</td><td class="m">P5</td></tr>
+<tr><td class="m">data, pipeline</td><td>данные, разметка, сборка TriageResult</td><td class="muted">маскирование PII, сплиты, запасные варианты</td><td style="white-space:nowrap;"><span class="m">P1</span> · Репко А.А.</td></tr>
+<tr><td class="m">classification</td><td>intent, sub-intent и уверенность</td><td class="muted">RoBERTa-base; sub-intent только внутри своего intent</td><td style="white-space:nowrap;"><span class="m">P2</span> · Рассохин В.Р.</td></tr>
+<tr><td class="m">attributes</td><td>sentiment, urgency</td><td class="muted">RoBERTa-base</td><td style="white-space:nowrap;"><span class="m">P3</span> · Федотов А.М.</td></tr>
+<tr><td class="m">ner</td><td>7 типов сущностей</td><td class="muted">regex + словари (газеттиры)</td><td style="white-space:nowrap;"><span class="m">P3</span> · Федотов А.М.</td></tr>
+<tr><td class="m">routing</td><td>очередь, приоритет, SLA</td><td class="muted">таблица в configs/routing.yaml</td><td style="white-space:nowrap;"><span class="m">P3</span> · Федотов А.М.</td></tr>
+<tr><td class="m">retrieval</td><td>топ-5 статей из 120</td><td class="muted">BM25 + bge-base, слияние RRF, буст по intent</td><td style="white-space:nowrap;"><span class="m">P4</span> · Ткаченко С.А.</td></tr>
+<tr><td class="m">generation</td><td>черновик с [KB-xxx] или отказ</td><td class="muted">Qwen2.5-7B в 4-bit + NLI-проверка предложений</td><td style="white-space:nowrap;"><span class="m">P5</span> · Ильиченко В.Г.</td></tr>
 </table>
-<p class="small">Вход: реплика клиента и до трёх предыдущих реплик диалога; PIN, телефоны и номера карт маскируются. Каждый модуль загружается отдельно: если весов нет, включается запасной вариант, и демо не падает.</p>
+<p class="small">Вход: реплика клиента и до трёх предыдущих реплик диалога. Если весов модуля нет, включается запасной вариант, и демо не падает.</p>
 </div>
 <aside>P1. Система состоит из шести независимых модулей с общим контрактом: у каждого есть load и predict, а на выходе собирается один объект TriageResult. Тему классифицирует RoBERTa, причём sub-intent выбирается только среди дочерних для предсказанного intent, чтобы не было пар вроде «роуминг / возврат денег». Тон и срочность тоже определяет RoBERTa. Сущности ищем правилами, а почему так, P3 расскажет чуть позже. Маршрут берётся из таблицы в конфиге. Поиск гибридный: BM25 плюс плотные эмбеддинги. Черновик пишет Qwen 7B, и отдельная NLI-модель проверяет каждое его предложение. Если какой-то модуль не загрузился, пайплайн переключается на запасной вариант, так что демо работает даже без весов.</aside>
 </section>
@@ -204,14 +205,14 @@ section.cover { justify-content: center; }
 <h2>200 000 диалогов и ни одной метки</h2>
 <div class="body" style="flex-direction:column;gap:24px;">
 <div class="row">
-<div class="card rise" style="flex:1;"><p class="num">200 000</p><p class="num-note">синтетических диалогов, talkmap, MIT</p></div>
-<div class="card rise d1" style="flex:1;"><p class="num">3.73 млн</p><p class="num-note">реплик, английский, много шума</p></div>
-<div class="card rise d2" style="flex:1;"><p class="num">4 500</p><p class="num-note">реплик клиента из 2 500 диалогов</p></div>
+<div class="card rise" style="flex:1;"><p class="num">200 000</p><p class="num-note">синтетических диалогов (talkmap, MIT)</p></div>
+<div class="card rise d1" style="flex:1;"><p class="num">3.73 млн</p><p class="num-note">реплик (английский, много шума)</p></div>
+<div class="card rise d2" style="flex:1;"><p class="num">4 500</p><p class="num-note">реплик клиента из&nbsp;<br>2 500 диалогов</p></div>
 <div class="card rise d3" style="flex:1;"><p class="num">16 / 47</p><p class="num-note">intent / sub-intent в таксономии</p></div>
 </div>
 <div class="row">
 <div class="card rise d4" style="flex:1;"><h3>Единица разметки</h3><p>Реплика клиента и до трёх предыдущих реплик. Приветствия и «my PIN is…» отфильтрованы. Выборка стратифицирована по предварительной теме, чтобы не потерять редкие классы.</p></div>
-<div class="card rise d5" style="flex:1;"><h3>Таксономия после EDA</h3><p>Классические темы покрывают только около 40% диалогов. Добавили equipment, digital_services, security_fraud. Убрали number_porting: в корпусе он не встретился.</p></div>
+<div class="card rise d5" style="flex:1;"><h3>Таксономия после EDA</h3><p>Классические темы покрывают только около 40% диалогов. Добавили equipment, digital_services, security_fraud, убрали number_porting (в корпусе он не встретился).</p></div>
 </div>
 </div>
 <aside>P1. Датасет — 200 тысяч синтетических диалогов вымышленного оператора Union Mobile, почти 4 миллиона реплик. Разметки в нём нет никакой. Текст шумный: опечатки, оборванные фразы, агенты иногда сами себе противоречат. За единицу мы взяли реплику клиента вместе с тремя предыдущими репликами, потому что фразу «нет, всё ещё не работает» без контекста не классифицируешь. После EDA выяснилось, что классические телеком-темы занимают только около 40% корпуса. Остальное — оборудование, страховка, цифровые сервисы, мошенничество. Поэтому мы расширили таксономию до 16 тем и 47 подтем, а перенос номера убрали: в корпусе его просто нет.</aside>
@@ -249,7 +250,7 @@ section.cover { justify-content: center; }
 <div class="card flag rise d1">
 <p class="card-label">Test · 595 реплик из других диалогов</p>
 <p class="val">50 проверил человек, 545 вслепую разметил Claude Opus 5.5</p>
-<p>Командную разметку не успели. Claude не видел ответов Qwen, источник строки записан в данных.</p>
+<p>Claude не видел ответов Qwen, источник строки записан в данных.</p>
 </div>
 </div>
 <div class="col">
@@ -346,7 +347,7 @@ section.cover { justify-content: center; }
 <tr><td>val</td><td class="r m">0.618</td><td class="r m">0.576</td><td class="r m no">−0.042</td></tr>
 <tr><td>test</td><td class="r m">0.519</td><td class="r m">0.555</td><td class="r m yes">+0.036</td></tr>
 </table>
-<p class="small">Решали по val, поэтому правила выключены. Подбирать что-либо на test нельзя.</p>
+<p class="small">Решали по val, поэтому правила выключены.</p>
 </div>
 </div>
 </div>
@@ -492,7 +493,7 @@ section.cover { justify-content: center; }
 <div class="card ink rise d1" style="border-color:#2C3B5E;"><p class="card-label">Дальше 2</p><p>Сквозная оценка генерации на всей базе из 120 статей</p></div>
 <div class="card ink rise d2" style="border-color:#2C3B5E;"><p class="card-label">Дальше 3</p><p>ONNX и дистилляция, чтобы уложиться в 300 ms</p></div>
 </div>
-<p class="mono small" style="margin-top:auto;">github.com/andr3w13/telecom-ticket-triage · Спасибо! Ждём вопросов.</p>
+<p class="mono small" style="margin-top:auto;">github.com/andr3w13/telecom-ticket-triage</p>
 </div>
 <aside>P1. Подведу итог. Система работает от начала до конца: все модули собраны в один пайплайн, демо и API запускаются без GPU, метрики и инструкции по воспроизведению лежат в репозитории. Что делать дальше: разметить тест вручную и посчитать согласие между людьми, оценить генерацию вместе с поиском по полной базе и ускорить классификаторы. Спасибо, готовы ответить на вопросы.</aside>
 </section>

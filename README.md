@@ -1,6 +1,6 @@
 # Intelligent Telecom Support Ticket Triage
 
-Презентация: [docs/presentation/slides.html](docs/presentation/slides.html).
+Презентация: [docs/presentation/slides.html](docs/presentation/slides.html). Видео работы веб-приложения: [Яндекс Диск](https://disk.yandex.ru/i/pq1Okq_uLR5jDA).
 
 Система разбирает сообщение клиента телеком-оператора (можно вместе с историей диалога) и возвращает:
 
@@ -99,7 +99,25 @@ pip install -e .
 python -m triage.cli demo --text "my internet has been super slow since monday on my iphone 13"
 ```
 
-Демо-интерфейс: `streamlit run app/streamlit_app.py`. API: `uvicorn triage.api.main:app --reload`, затем `POST /triage`. API не падает на пустом, слишком длинном или неанглийском вводе, а возвращает понятную ошибку.
+### Веб-интерфейс
+
+После установки из корня репозитория (с активированным `.venv`) выполните:
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+Интерфейс откроется в браузере на http://localhost:8501. Первый запуск занимает до минуты, пока загружаются модели. Дальше:
+
+1. Выберите пример из списка «Пример для демо» или впишите своё сообщение на английском. Историю диалога можно добавить в соседнее поле, по одной реплике на строку: `agent: ...` или `client: ...`.
+2. Нажмите «Обработать». Интерфейс покажет intent и sub-intent, тональность, срочность, маршрут, найденные сущности, статьи базы знаний и черновик ответа.
+3. В боковой панели выбирается, кто пишет черновик: `mock` собирает его из шагов статьи без LLM и работает на любой машине, `cache` берёт готовые ответы Qwen из `data/cache/llm/`, `transformers` запускает Qwen по-настоящему и требует GPU.
+
+Если порт 8501 занят, добавьте `--server.port 8502`.
+
+### API
+
+`uvicorn triage.api.main:app --reload`, затем `POST /triage`. API не падает на пустом, слишком длинном или неанглийском вводе, а возвращает понятную ошибку.
 
 Без весов (см. следующий раздел) всё тоже запускается, но на запасных вариантах. Черновик по умолчанию строит экстрактивный mock (`configs/llm.yaml → backend: mock`). Реальной LLM нужен GPU: `TRIAGE_LLM_BACKEND=transformers`. Чтобы показать демо без GPU, можно включить `TRIAGE_LLM_BACKEND=cache`: тогда ответы Qwen берутся из кеша `data/cache/llm/`. Сейчас кеш покрывает eval-набор генерации и примеры для демо, в git он не входит (`data/cache/` в `.gitignore`).
 

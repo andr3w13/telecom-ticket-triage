@@ -4,14 +4,15 @@
 <div class="body" style="flex-direction:column;gap:24px;">
 <table class="tbl compact">
 <tr><th>Модуль</th><th>Что отдаёт</th><th>Чем</th><th>Кто</th></tr>
-<tr><td class="m">classification</td><td>intent, sub-intent и уверенность</td><td class="muted">RoBERTa-base; sub-intent только внутри своего intent</td><td class="m">P2</td></tr>
-<tr><td class="m">attributes</td><td>sentiment, urgency</td><td class="muted">RoBERTa-base</td><td class="m">P3</td></tr>
-<tr><td class="m">ner</td><td>7 типов сущностей</td><td class="muted">regex + словари (газеттиры)</td><td class="m">P3</td></tr>
-<tr><td class="m">routing</td><td>очередь, приоритет, SLA</td><td class="muted">таблица в configs/routing.yaml</td><td class="m">P3</td></tr>
-<tr><td class="m">retrieval</td><td>топ-5 статей из 120</td><td class="muted">BM25 + bge-base, слияние RRF, буст по intent</td><td class="m">P4</td></tr>
-<tr><td class="m">generation</td><td>черновик с [KB-xxx] или отказ</td><td class="muted">Qwen2.5-7B в 4-bit + NLI-проверка предложений</td><td class="m">P5</td></tr>
+<tr><td class="m">data, pipeline</td><td>данные, разметка, сборка TriageResult</td><td class="muted">маскирование PII, сплиты, запасные варианты</td><td style="white-space:nowrap;"><span class="m">P1</span> · Репко А.А.</td></tr>
+<tr><td class="m">classification</td><td>intent, sub-intent и уверенность</td><td class="muted">RoBERTa-base; sub-intent только внутри своего intent</td><td style="white-space:nowrap;"><span class="m">P2</span> · Рассохин В.Р.</td></tr>
+<tr><td class="m">attributes</td><td>sentiment, urgency</td><td class="muted">RoBERTa-base</td><td style="white-space:nowrap;"><span class="m">P3</span> · Федотов А.М.</td></tr>
+<tr><td class="m">ner</td><td>7 типов сущностей</td><td class="muted">regex + словари (газеттиры)</td><td style="white-space:nowrap;"><span class="m">P3</span> · Федотов А.М.</td></tr>
+<tr><td class="m">routing</td><td>очередь, приоритет, SLA</td><td class="muted">таблица в configs/routing.yaml</td><td style="white-space:nowrap;"><span class="m">P3</span> · Федотов А.М.</td></tr>
+<tr><td class="m">retrieval</td><td>топ-5 статей из 120</td><td class="muted">BM25 + bge-base, слияние RRF, буст по intent</td><td style="white-space:nowrap;"><span class="m">P4</span> · Ткаченко С.А.</td></tr>
+<tr><td class="m">generation</td><td>черновик с [KB-xxx] или отказ</td><td class="muted">Qwen2.5-7B в 4-bit + NLI-проверка предложений</td><td style="white-space:nowrap;"><span class="m">P5</span> · Ильиченко В.Г.</td></tr>
 </table>
-<p class="small">Вход: реплика клиента и до трёх предыдущих реплик диалога; PIN, телефоны и номера карт маскируются. Каждый модуль загружается отдельно: если весов нет, включается запасной вариант, и демо не падает.</p>
+<p class="small">Вход: реплика клиента и до трёх предыдущих реплик диалога. Если весов модуля нет, включается запасной вариант, и демо не падает.</p>
 </div>
 <aside>P1. Система состоит из шести независимых модулей с общим контрактом: у каждого есть load и predict, а на выходе собирается один объект TriageResult. Тему классифицирует RoBERTa, причём sub-intent выбирается только среди дочерних для предсказанного intent, чтобы не было пар вроде «роуминг / возврат денег». Тон и срочность тоже определяет RoBERTa. Сущности ищем правилами, а почему так, P3 расскажет чуть позже. Маршрут берётся из таблицы в конфиге. Поиск гибридный: BM25 плюс плотные эмбеддинги. Черновик пишет Qwen 7B, и отдельная NLI-модель проверяет каждое его предложение. Если какой-то модуль не загрузился, пайплайн переключается на запасной вариант, так что демо работает даже без весов.</aside>
 </section>
