@@ -1,120 +1,479 @@
 <!doctype html>
 <html lang="ru">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Union Mobile | Рабочее место оператора</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Разбор обращения · Union Mobile</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,sans-serif;color:#192d38;background:#f2f5f6}
-header{background:#102f3b;color:white}header div,main{max-width:1220px;margin:auto;padding:18px 4%}
-header div{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-strong{font-size:19px;letter-spacing:-.5px}strong:before{content:"";display:inline-block;width:5px;height:18px;background:#65dfbb;box-shadow:8px -5px #65dfbb;transform:skew(-14deg);margin-right:19px;vertical-align:middle}
-header small{color:#b5dcd7}main{padding-top:30px}h1{font-size:29px;letter-spacing:-1px;margin:0 0 16px}
-h2{font-size:17px;margin:0 0 14px}p{margin:7px 0}section{background:white;border:1px solid #dce4e7;border-radius:15px;padding:22px;margin-bottom:16px}
-.layout{display:grid;grid-template-columns:minmax(310px, 2fr) minmax(0,3fr);gap:18px}
-button,textarea{font:inherit;border:1px solid #ccd9dc;border-radius:9px;background:white;color:inherit}
-button{cursor:pointer;font-size:13px;padding:8px 12px;font-weight:550}button:hover,.chosen{border-color:#007a65;background:#e1f6ef;color:#005e4d}
-#examples{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
-textarea{padding:12px;width:100%;resize:vertical;margin:7px 0;display:block}
-#submit{background:#006854;color:white;padding:13px;width:100%;margin-top:15px;font-size:15px}
-#submit:disabled{opacity:.6;cursor:wait}small,summary,label{font-size:13px;color:#4d6470}summary{cursor:pointer}
-#message,.warn{color:#994500;font-size:14px}#message:empty{display:none}
-#intro{padding:50px 30px;color:#49616e;background:#e7eef0;border-style:dashed}
-#facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}#facts div{overflow-wrap:anywhere}
-#facts b{display:block;font-weight:600}#draft{border-top:4px solid #00846b}#draft.review{border-color:#cc8439}
-#response{white-space:pre-line;overflow-wrap:anywhere}a,.tag{display:inline-block;color:#006450;background:#e1f6ef;padding:4px 9px;margin:4px 6px 2px 0;border-radius:6px;font-size:13px}
-details.article{border-top:1px solid #e3e9ea;padding:12px 0}details.article summary{font-size:14px;font-weight:600;color:#203d48}
-details.article:target{background:#ecfaf6}ol{padding-left:24px}li{margin-bottom:8px}#performance{float:right}
-@media(max-width:770px){.layout{grid-template-columns:1fr;gap:0}section{padding:16px}h1{font-size:24px}}
+:root{--ink:#132f39;--muted:#536b74;--line:#dce5e7;--teal:#006b5a;--wash:#e3f6f0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f3f6f7;color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1190px;margin:auto;padding:0 30px}
+header{background:#0e303b;color:white}
+header .wrap,.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header .wrap{min-height:64px;padding-block:12px}
+.brand{display:flex;gap:12px;align-items:center;font-size:19px;font-weight:700;letter-spacing:-.4px}
+#state{font-size:13px;color:#c2e1df}
+main{padding-block:24px 44px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,3vw,32px);letter-spacing:-.85px}
+h2{font-size:18px;letter-spacing:-.25px}
+small,.hint{font-size:13px;color:var(--muted)}
+button,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{border:1px solid #cfdcde;background:white;border-radius:9px;font-weight:600;padding:9px 14px;font-size:14px}
+button:hover,.picked{background:var(--wash);border-color:#65ae9d;color:#005345}
+button:disabled{cursor:wait;opacity:.65}
+:focus-visible{outline:3px solid #4489dc;outline-offset:3px}
+.ghost{padding:5px 9px;color:var(--teal);border-color:transparent;background:transparent;font-size:13px}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:15px 0 19px}
+nav button{padding:7px 11px;font-size:13px;border-radius:20px}
+nav small{margin-right:4px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:16px;align-items:start}
+section{background:white;border:1px solid var(--line);border-radius:15px;padding:20px 22px;box-shadow:0 2px 5px #102e3504}
+section>.row:first-child{margin-bottom:14px}
+.num{display:inline-grid;place-items:center;color:var(--teal);font:600 13px/1.5 ui-monospace,monospace;background:var(--wash);border-radius:7px;width:29px;height:27px;vertical-align:1px;margin-right:9px}
+textarea{display:block;width:100%;border:1px solid #bfcfd3;border-radius:10px;resize:vertical;padding:13px 15px;margin:6px 0;line-height:1.55}
+#text{font-size:17px;min-height:150px}
+label{font-size:13px;color:var(--muted)}
+#submit{background:var(--teal);color:white;font-size:15px;display:block;width:100%;padding:12px;border:none;margin:15px 0 9px}
+#submit:hover{background:#005346}
+#history{margin-top:4px;font-size:14px}
+#history summary{font-weight:600;color:var(--teal);padding:4px 0}
+#history label{display:block;margin-top:8px}
+#marked{margin:14px 0 18px;font-size:19px;line-height:1.95;overflow-wrap:anywhere}
+mark,.chip{background:var(--bg,#e5edf0);color:var(--fg,#274354);border-radius:5px}
+mark{padding:2px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-bottom:2px solid var(--fg,#274354)}
+.DEVICE{--fg:#1851ad;--bg:#e4efff}.SERVICE{--fg:#006154;--bg:#d1f5ea}
+.NETWORK_TECH{--fg:#6936aa;--bg:#efe5ff}.LOCATION{--fg:#9b4609;--bg:#ffead4}
+.TIME_PERIOD{--fg:#9a2559;--bg:#fce3ed}.AMOUNT{--fg:#5d640e;--bg:#f0f3c7}
+.PLAN{--fg:#844f29;--bg:#efdfce}
+.chip{display:inline-block;padding:3px 7px;font-weight:600;font-size:13px;margin:2px 5px 2px 0;overflow-wrap:anywhere}
+#entities{margin:7px 0 15px}
+#facts{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;margin:0}
+#facts div{border-top:1px solid var(--line);padding:9px 0;min-width:0}
+dt{font-size:13px;color:var(--muted)}
+dd{margin:2px 0 0;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+dd code{display:block;margin-top:2px;color:var(--muted);font:12px/1.5 Consolas,monospace}
+#route{background:#f0f6f7;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;padding:11px 14px;border-radius:9px;margin:8px 0 0}
+#route dd{font-size:15px}
+.bad{color:#a03134}.good{color:#006a53}
+#note{margin-top:10px;font-size:13px}
+#note:empty{display:none}
+.warn,#error{color:#894308;background:#fff3df;padding:9px 12px;margin-top:10px;border-radius:8px;font-size:14px}
+#error:empty{display:none}
+#intro{color:var(--muted);background:linear-gradient(130deg,#fff,#eff9f8)}
+#intro h2{color:var(--ink)}
+#intro ol{padding:0;list-style:none;margin:16px 0 0}
+#intro li{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+#intro .num{flex-shrink:0;margin:0}
+#results{margin-top:16px}
+#answer{border-top:3px solid var(--teal)}
+#answer.review{border-top-color:#cd781d}
+#response{white-space:pre-line;overflow-wrap:anywhere;font-size:16px;line-height:1.65}
+#citations{margin:12px 0}
+a{display:inline-block;background:var(--wash);color:var(--teal);font:600 13px Consolas,monospace;padding:5px 9px;border-radius:6px;margin-right:6px}
+.article{padding:12px 0;border-top:1px solid var(--line);scroll-margin-top:18px}
+.article summary{font-size:14px;font-weight:600}
+.article:target{background:#eefbf6}
+.article ol{padding-left:23px}
+.article li{margin:8px 0}
+.article p{margin-top:7px;font-size:14px}
+.score{float:right;margin-left:7px;font:600 14px/1.6 Consolas,monospace}
+#articles{margin-top:12px}
+#articles:empty:after{content:"Совпадений нет.";color:var(--muted)}
+@media(max-width:800px){.wrap{padding-inline:14px}.grid{grid-template-columns:1fr}section{padding:16px}main{padding-top:15px}#results{display:flex;flex-direction:column}#results section{width:100%}#answer{order:-1}nav button{font-size:12px}dd{font-size:15px}}
+#modes{display:inline-flex;border:1px solid var(--line);background:white;border-radius:12px;padding:4px;margin:0 0 16px}
+#modes button{border:0}
+#modes .picked,#runBatch{background:var(--teal);color:white}
+#sources{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;border:0}
+#sources label{display:flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--line);border-radius:9px;cursor:pointer;font-weight:600;font-size:14px}
+#sources label:has(input:checked){background:var(--wash);border-color:#65ae9d;color:#005345}
+#sources input{accent-color:var(--teal);margin:0}
+#testOptions .countRow{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#testOptions label{color:var(--ink);font-size:15px;font-weight:600}
+#testCount{width:95px;padding:8px 10px;border-radius:8px;border:1px solid #afc9c5;font:inherit;color:inherit}
+#batchPanel section{margin-top:16px}
+.uploads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}
+.uploads>div{border:1px dashed #aec7c9;background:#f8fbfb;border-radius:10px;padding:14px;min-width:0}
+.uploads label{color:var(--ink);font-size:15px;font-weight:600}
+.uploads input{display:block;width:100%;margin:16px 0 8px;font:inherit;font-size:13px}
+.uploads input::file-selector-button{cursor:pointer;background:white;color:var(--teal);border:1px solid #afc9c5;border-radius:7px;padding:8px 12px;margin-right:10px}
+#batchPanel .hint{margin:10px 0}
+#batchProgress{width:100%;accent-color:var(--teal);margin-top:12px}
+#batchState{overflow-wrap:anywhere}
+#batchReport section{box-shadow:none;border-radius:9px}
+#batchReport h2{font-size:19px}
+.reportTable{overflow-x:auto;margin:16px 0}
+#batchPanel .reportTable table{font-variant-numeric:tabular-nums;border-top:2px solid #47616b;border-bottom:1px solid #47616b}
+.reportTable caption{text-align:left;padding:0 0 9px;color:#203e4a;font-size:15px;font-weight:600}
+#batchPanel .reportTable th,#batchPanel .reportTable td{min-width:0;max-width:none;vertical-align:middle;text-align:right;overflow-wrap:normal;padding:10px 13px}
+#batchPanel .reportTable th{position:static;background:#f1f4f6;font-weight:600}
+#batchPanel .reportTable :is(th,td):first-child{width:36%;min-width:205px;text-align:left;font-weight:600}
+#batchPanel .reportTable tbody tr:last-child td{border-bottom:none}
+#batchPanel #batchStats :is(th,td):first-child{width:29%}
+#batchPanel #batchStats :is(th,td):nth-child(2){width:18%;min-width:105px}
+#batchPanel #batchStats :is(th,td):last-child{text-align:left;min-width:260px}
+#batchPanel #batchStats td:last-child{font-size:13px;color:#435b65}
+#metricTable{overflow-x:auto;font-variant-numeric:tabular-nums}
+#batchPanel #metricTable :is(th,td){vertical-align:middle;overflow-wrap:normal;min-width:0}
+#batchPanel #metricTable th:first-child{width:30%}
+#batchPanel #metricTable th:nth-child(2){width:20%}
+#batchPanel #metricTable td:last-child{min-width:180px}
+#metricTable td:last-child span{display:inline-block;max-width:100%}
+.scrollTable{overflow:auto;max-height:460px}
+#batchPanel table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}
+#batchPanel th,#batchPanel td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+#batchPanel th{position:sticky;top:0;background:#edf4f4}
+#batchPanel td{overflow-wrap:anywhere;min-width:105px}
+#batchPanel td:first-child{max-width:210px}
+#batchPanel td:last-child{min-width:200px}
+#metricTable [data-metric]{cursor:help}
+#metricTable [data-metric]:is(:hover,:focus-visible){color:var(--teal);background:var(--wash)}
+#metricTooltip{position:fixed;z-index:1000;pointer-events:none;width:min(330px,calc(100vw - 24px));padding:12px 15px;border-radius:8px;background:#123642;color:white;font-size:13px;line-height:1.5;box-shadow:0 5px 18px #0e303b25}
+#metricTooltip strong{display:block;color:#bceee2;margin-bottom:4px}
+#rowTable table{table-layout:fixed;min-width:1020px}
+#rowTable th:first-child{width:11%}
+#rowTable th:nth-child(2){width:19%}
+#rowTable th:nth-child(3),#rowTable th:nth-child(4){width:17%}
+#rowTable th:nth-child(5){width:16%}
+#rowTable small{display:block;margin-top:7px;font-size:12px}
+#rowTable .category{font-weight:600}
+#rowTable .mismatch{background:#fff0df;color:#8a3706;border-radius:4px;padding:1px 3px;font-weight:600}
+#rowTable .match{color:var(--teal)}
+#rowTable .difference{color:#8a3706;white-space:pre-line}
+#rowTable .difference+.difference{margin-top:8px}
 </style>
-<header><div><strong>Union Mobile</strong><small id="state">Помощник оператора</small></div></header>
-<main>
-<h1>Разбор обращения</h1>
-<nav id="examples"></nav>
-<div class="layout">
-<div><section><h2>Сообщение клиента</h2>
-<form id="request"><label for="text">Текст на английском языке</label>
-<textarea id="text" rows="6" required maxlength="4000"></textarea>
-<details id="history"><summary>Предыдущие реплики</summary>
-<label for="context">Каждая с новой строки, начиная с client: или agent:</label>
-<textarea id="context" rows="4" placeholder="client: My mobile data is slow."></textarea></details>
-<button id="submit">Обработать обращение</button><p role="alert" id="message"></p></form>
-<small>Первый запрос включает загрузку моделей. Используйте обезличенные примеры.</small></section>
-<section hidden id="analysis"><h2>Маршрутизация</h2><div id="facts"></div><p id="entities"></p><div id="notes"></div></section>
-</div>
-<div aria-live="polite">
-<section id="intro"><h2>Черновик и источники</h2>Выберите пример или введите сообщение. После обработки здесь появятся рекомендации для оператора и статьи с оценками поиска.</section>
-<div hidden id="output">
-<section id="draft"><small id="performance"></small><h2 id="title"></h2><p id="response"></p><p id="citations"></p>
-<small>Проверьте рекомендации перед отправкой. База знаний синтетическая.</small></section>
-<section><h2>Статьи базы знаний</h2><p><small id="threshold"></small></p><div id="articles"></div></section>
-</div></div></div></main>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 21V12M12 25V5M20 22V9M28 19V13" fill="none" stroke="#73e6cb" stroke-linecap="round" stroke-width="4"/></svg>Union Mobile</div>
+  <span id="state">Локальный анализ</span>
+</div></header>
+<main><div class="wrap">
+  <div id="modes" role="group" aria-label="Режим обработки">
+    <button id="singleMode" class="picked" aria-pressed="true">Одно обращение</button>
+    <button id="batchMode" aria-pressed="false">Пакетная обработка</button>
+  </div>
+  <div id="singlePanel">
+  <div class="row"><h1>Разбор обращения</h1><button id="clear" class="ghost">Новое обращение</button></div>
+  <nav id="examples" aria-label="Примеры сообщений"><small>Примеры</small></nav>
+  <div class="grid">
+    <section>
+      <div class="row"><h2><span class="num">01</span>Сообщение клиента</h2><button id="edit" class="ghost" hidden>Изменить</button></div>
+      <form id="request">
+        <div class="row"><label for="text">Текст на английском языке</label><small id="counter">0 / 4000</small></div>
+        <textarea id="text" lang="en" rows="5" maxlength="4000" required placeholder="My mobile data is very slow in London since Monday."></textarea>
+        <details id="history">
+          <summary>Добавить контекст диалога</summary>
+          <label for="context">По одной реплике на строку с указанием роли client или agent</label>
+          <textarea id="context" rows="3" placeholder="client: My phone has no signal.&#10;agent: Where are you now?"></textarea>
+        </details>
+        <button id="submit">Разобрать сообщение</button>
+        <small id="help" role="status">Первый запрос включает загрузку моделей. Используйте обезличенные примеры.</small>
+      </form>
+      <p id="error" role="alert"></p>
+      <div id="highlight" hidden>
+        <p id="marked" lang="en"></p>
+        <strong>Именованные сущности</strong>
+        <div id="entities"></div>
+        <small>Показан текст после маскирования персональных данных.</small>
+      </div>
+    </section>
+    <section id="intro">
+      <h2>Результат обработки</h2>
+      <p style="margin-top:8px">Вставьте сообщение или выберите пример. Нажмите «Разобрать сообщение» или Ctrl + Enter.</p>
+      <ol>
+        <li><span class="num">02</span>Категория, тональность, срочность и маршрут</li>
+        <li><span class="num">03</span>Инструкции из базы знаний и оценки поиска</li>
+        <li><span class="num">04</span>Черновик ответа со ссылками или уточняющий вопрос</li>
+      </ol>
+    </section>
+    <section id="analysis" hidden aria-live="polite">
+      <div class="row"><h2><span class="num">02</span>Классификация и маршрут</h2><small id="latency"></small></div>
+      <dl id="facts"></dl>
+      <dl id="route"></dl>
+      <div id="note"></div>
+    </section>
+  </div>
+  <div class="grid" id="results" hidden>
+    <section>
+      <div class="row"><h2><span class="num">03</span>Поиск инструкций</h2><small id="threshold"></small></div>
+      <div id="articles"></div>
+    </section>
+    <section id="answer">
+      <div class="row"><h2><span class="num">04</span><span id="title"></span></h2><button id="copy" class="ghost">Копировать</button></div>
+      <p id="reason" class="warn" hidden></p>
+      <p id="response" lang="en"></p>
+      <div id="citations"></div>
+      <small id="method"></small>
+    </section>
+  </div>
+  </div>
+  <div id="batchPanel" hidden>
+    <div class="row"><h1>Пакетная обработка</h1><button id="resetBatch" class="ghost">Сбросить</button></div>
+    <section>
+      <div class="row"><h2>Источник данных</h2><small id="uploadLimit" hidden>JSON или JSONL · до 32 МБ на запрос</small></div>
+      <fieldset id="sources" aria-label="Источник данных">
+        <label><input type="radio" name="source" id="testSource" checked>Тестовая выборка Gold</label>
+        <label><input type="radio" name="source" id="fileSource">Загрузить файлы</label>
+      </fieldset>
+      <div id="testOptions">
+        <div class="countRow">
+          <label for="testCount">Число обращений</label>
+          <input id="testCount" type="number" min="1" step="1" value="5" required aria-describedby="testHint">
+          <button id="allTests" class="ghost" disabled>Выбрать все</button>
+        </div>
+        <p class="hint" id="testHint">Определение объёма тестовой выборки…</p>
+      </div>
+      <div id="fileOptions" hidden>
+      <div class="uploads">
+        <div>
+          <div class="row"><label for="ticketsFile">01 · Обращения</label><button class="ghost" id="sampleTickets">Скачать пример</button></div>
+          <input id="ticketsFile" type="file" accept=".json,.jsonl,.ndjson">
+          <small>Для каждого обращения укажите id и text. Можно добавить context и эталонные метки.</small>
+        </div>
+        <div>
+          <div class="row"><label for="answersFile">02 · Эталонные ответы</label><button class="ghost" id="sampleAnswers">Скачать пример</button></div>
+          <input id="answersFile" type="file" accept=".json,.jsonl,.ndjson">
+          <small>Необязательно. Укажите тот же id и метки или текст ответа в поле answer.</small>
+        </div>
+      </div>
+      <p class="hint">Загрузите файл с обращениями. Если у вас есть правильные ответы, загрузите их во второе поле. Система сопоставит обращения и ответы по ID и рассчитает метрики качества. Без правильных ответов будет доступна только статистика обработки.</p>
+      </div>
+      <div class="row"><div><button id="runBatch">Обработать обращения</button> <button id="cancelBatch" hidden>Остановить</button></div>
+      <span id="batchState" role="status" aria-live="polite"></span></div>
+      <progress id="batchProgress" hidden></progress>
+    </section>
+    <div id="batchReport" hidden>
+      <section>
+        <div class="row"><h2>Результаты пакетной обработки обращений</h2><div><button id="downloadExcel">Скачать Excel</button> <button id="downloadJSON">Скачать JSON</button></div></div>
+        <div id="batchStats" class="reportTable"></div>
+        <p class="hint" id="alignment"></p>
+      </section>
+      <section id="qualitySection" hidden>
+        <h2>Оценка качества по эталонной разметке</h2>
+        <div id="metricTable"></div>
+        <p class="hint">Для каждой задачи учитываются только обращения с прогнозом и эталоном. Пояснения доступны при наведении на название задачи, число обращений или метрику.</p>
+      </section>
+      <section>
+        <div class="row"><h2>Сопоставление прогнозов с эталонной разметкой</h2><label><input type="checkbox" id="onlyIssues"> Только расхождения и замечания</label></div>
+        <div id="rowTable" class="scrollTable"></div>
+        <small id="previewNote"></small>
+      </section>
+    </div>
+  </div>
+</div></main>
 <script>
-const el=id=>document.getElementById(id);
-function add(parent,tag,text,css=""){
- const node=document.createElement(tag);node.textContent=text;node.className=css;parent.append(node);return node
-}
-function reset(){
- el("intro").hidden=false;el("output").hidden=el("analysis").hidden=true;el("message").textContent="";
- document.querySelectorAll(".chosen").forEach(b=>b.classList.remove("chosen"))
-}
-function render(r){
- el("intro").hidden=true;el("analysis").hidden=el("output").hidden=false;
- const f=el("facts");f.replaceChildren();
- for(const [k,v] of Object.entries({"Категория":r.intent,"Подкатегория":r.sub_intent,"Тональность":r.sentiment,
- "Срочность":r.urgency,"Очередь":r.route?.queue,"Приоритет":r.route?.priority,
- "Срок реакции":r.route?.sla_minutes!=null?r.route.sla_minutes+" мин":null,
- "Уверенность P2":r.classification?.confidence?.toFixed(3)})){
-  const d=add(f,"div","");add(d,"small",k);add(d,"b",v??"Нет данных")
- }
- const entities=el("entities");entities.replaceChildren();add(entities,"small","Сущности ");
- if(!r.entities.length) add(entities,"small",r.route?"не найдены":"недоступны");
- r.entities.forEach(e=>add(entities,"span",e.label+" · "+e.text,"tag"));
- const notes=el("notes");notes.replaceChildren();
- for(const n of [...r.warnings,...(r.reasons||[])]) add(notes,"p",n,"warn");
- if(r.requires_review) add(notes,"b","Нужна проверка оператора","warn");
- const ok=r.status==="ok";
- el("draft").classList.toggle("review",!ok);
- el("title").textContent=ok?"Черновик ответа":"Требуется уточнение";
- el("performance").textContent=r.latency_ms+" мс";
- el("response").textContent=ok?r.draft_answer:r.refusal_reason+"\n\n"+r.clarification;
- el("threshold").textContent="Порог поиска "+r.threshold.toFixed(3)+" · "+r.status;
- const articles=el("articles");articles.replaceChildren();
- if(!r.retrieved_articles.length) add(articles,"p","Совпадений нет.");
- for(const a of r.retrieved_articles){
-  const d=add(articles,"details","","article");d.id=a.kb_id;
-  add(d,"summary",a.kb_id+" · "+a.score.toFixed(3)+" · "+a.title);
-  add(d,"small",a.accepted?"Выше порога":"Ниже порога");
-  if(a.preconditions)add(d,"p",a.preconditions);
-  const list=add(d,"ol","");for(const step of a.steps)add(list,"li",step);
-  if(a.escalation)add(d,"p",a.escalation)
- }
- const c=el("citations");c.replaceChildren();
- for(const id of r.citations){const a=add(c,"a",id);a.href="#"+id;a.onclick=()=>{el(id).open=true}}
-}
-el("request").oninput=reset;
-el("request").onsubmit=async event=>{
- event.preventDefault();el("submit").disabled=true;el("submit").textContent="Обработка…";el("message").textContent="";
- el("output").hidden=el("analysis").hidden=true;
- const fields=[el("text"),el("context"),...el("examples").children];fields.forEach(e=>e.disabled=true);
- try{
-  const context=el("context").value.split(/\n/).filter(l=>l.trim()).map(line=>{
-   const match=line.trim().match(/^(agent|client):\s*(.+)$/i);
-   if(!match)throw Error("Укажите agent: или client: в начале реплики.");
-   return {speaker:match[1].toLowerCase(),text:match[2]}
-  });
-  const res=await fetch("/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:el("text").value,context})});
-  const data=await res.json();if(!res.ok)throw Error(data.error);render(data)
- }catch(e){el("message").textContent=e.message}
- finally{fields.forEach(e=>e.disabled=false);el("submit").disabled=false;el("submit").textContent="Обработать обращение"}
+
+const byId = id => document.getElementById(id);
+const form = byId("request");
+const input = byId("text");
+const historyBox = byId("context");
+const names = {
+  network_coverage:"Покрытие сети",call_quality:"Качество звонков",mobile_data:"Мобильный интернет",
+  messaging:"Сообщения",billing:"Начисления",payment:"Оплата",plan_change:"Тарифы и опции",
+  roaming:"Роуминг",sim_esim:"SIM и eSIM",account:"Учётная запись",device_support:"Настройка устройств",
+  equipment:"Оборудование",digital_services:"Цифровые сервисы",security_fraud:"Безопасность и мошенничество",
+  lost_stolen:"Утеря или кража",other:"Прочее",
+  no_signal:"Отсутствие сигнала",weak_signal_area:"Слабый сигнал",outage:"Сбой сети",
+  dropped_calls:"Обрывы звонков",poor_audio:"Плохое качество звука",cannot_call:"Звонки недоступны",
+  no_internet:"Нет доступа к интернету",slow_speed:"Низкая скорость",data_limit:"Лимит трафика",
+  sms_not_sent:"Ошибка отправки SMS",sms_not_received:"Ошибка получения SMS",
+  unexpected_charge:"Неожиданное списание",bill_explanation:"Разъяснение начислений",refund:"Возврат средств",
+  payment_failed:"Ошибка оплаты",payment_setup:"Настройка оплаты",switch_plan:"Смена тарифа",
+  add_on:"Подключение опций",plan_info:"Условия тарифа",activate_roaming:"Подключение роуминга",
+  roaming_not_working:"Роуминг не работает",roaming_charges:"Начисления за роуминг",
+  activation:"Активация SIM",replacement:"Замена SIM",access_pin:"Доступ и PIN-код",
+  account_management:"Управление учётной записью",settings:"Настройки",hotspot:"Раздача интернета",
+  call_features:"Функции звонков",purchase_upgrade:"Покупка или обновление",accessories:"Аксессуары",
+  repair_warranty:"Ремонт и гарантия",insurance_claim:"Страховой случай",trade_in_return:"Обмен или возврат",
+  streaming_tv:"Видео и телевидение",cloud_storage:"Облачное хранилище",iot_smart_home:"Умный дом",
+  apps_issue:"Проблема с приложением",mobile_payments:"Мобильные платежи",security_services:"Сервисы защиты",
+  spam_scam:"Спам и мошенничество",account_compromised:"Взлом учётной записи",privacy_concern:"Конфиденциальность",
+  block_sim:"Блокировка SIM",device_blocking:"Блокировка устройства",thanks:"Благодарность",off_topic:"Вне тематики",
+  negative:"Негативная",positive:"Позитивная",neutral:"Нейтральная",
+  low:"Низкая",medium:"Средняя",high:"Высокая",critical:"Критическая",
+  DEVICE:"Устройство",SERVICE:"Услуга",TIME_PERIOD:"Время",NETWORK_TECH:"Технология связи",
+  AMOUNT:"Сумма или объём",LOCATION:"Местоположение",PLAN:"Тариф"
 };
-fetch("/health").then(r=>r.json()).then(s=>el("state").textContent=s.articles+" статей  ·  "+s.mode+"  ·  "+(s.generator==="mock"?"Экстрактивный ответ":s.generator));
-fetch("/examples").then(r=>r.json()).then(items=>{
- for(const item of items){
-  const button=add(el("examples"),"button",item.name);
-  button.onclick=()=>{reset();button.className="chosen";el("text").value=item.text;
-   el("context").value=item.context.map(t=>t.speaker+": "+t.text).join("\n");el("history").open=!!item.context.length}
- }
- el("examples").firstChild.click()
-});
+
+function add(parent, tag, text, cls="") {
+  const node = document.createElement(tag);
+  node.className = cls;
+  node.textContent = text;
+  parent.append(node);
+  return node;
+}
+
+function edit() {
+  for (const id of ["highlight","analysis","results","edit"]) byId(id).hidden=true;
+  byId("intro").hidden=form.hidden=false;
+  byId("error").textContent="";
+  byId("counter").textContent=input.value.length+" / 4000";
+  document.querySelector(".picked")?.classList.remove("picked");
+}
+
+function fill(example) {
+  input.value=example.text;
+  historyBox.value=example.context.map(t=>t.speaker+": "+t.text).join("\n");
+  byId("history").open=!!example.context.length;
+  edit();
+  input.focus();
+}
+byId("clear").onclick=()=>fill({text:"",context:[]});
+byId("edit").onclick=()=>{ edit(); input.focus(); };
+form.oninput=edit;
+form.onkeydown=event=>{
+  if ((event.ctrlKey || event.metaKey) && event.key==="Enter") {
+    event.preventDefault();
+    if (!input.disabled) form.requestSubmit();
+  }
+};
+
+// Индексы Python обозначают символы Unicode, а не позиции UTF-16.
+function highlight(result) {
+  const text=Array.from(result.text);
+  const line=byId("marked"), legend=byId("entities");
+  line.replaceChildren();
+  legend.replaceChildren();
+  let cursor=0;
+  for (const e of [...result.entities].sort((a,b)=>a.start-b.start)) {
+    if (e.start<cursor || e.end<=e.start || e.end>text.length) continue;
+    line.append(text.slice(cursor,e.start).join(""));
+    const span=text.slice(e.start,e.end).join("");
+    const kind=names[e.label] || e.label;
+    const mark=add(line,"mark",span,e.label);
+    mark.title=kind+" · "+e.label;
+    add(legend,"span",kind+" · "+span,"chip "+e.label).title=e.label;
+    cursor=e.end;
+  }
+  line.append(text.slice(cursor).join(""));
+  if (!legend.children.length) add(legend,"small",result.route?"Сущности не найдены.":"Извлечение сущностей недоступно.");
+}
+
+function field(parent,title,value,cls="") {
+  const group=add(parent,"div","");
+  add(group,"dt",title);
+  const data=add(group,"dd",names[value] || value || "Нет данных",cls);
+  if (names[value]) add(data,"code",value);
+}
+
+function render(r) {
+  highlight(r);
+  const facts=byId("facts"),route=byId("route"),note=byId("note");
+  [facts,route,note].forEach(node=>node.replaceChildren());
+  field(facts,"Категория",r.intent);
+  field(facts,"Подкатегория",r.sub_intent);
+  field(facts,"Тональность",r.sentiment,r.sentiment==="negative"?"bad":r.sentiment==="positive"?"good":"");
+  field(facts,"Срочность",r.urgency,["high","critical"].includes(r.urgency)?"bad":"");
+  field(route,"Подразделение",r.route?.queue);
+  field(route,"Приоритет",r.route?.priority);
+  field(route,"Срок реакции",r.route?.sla_minutes!=null?r.route.sla_minutes+" мин":null);
+  for(const warning of r.warnings) add(note,"p",warning,"warn");
+  if(r.requires_review && r.route) add(note,"p","Маршрут требует подтверждения оператором.","warn");
+  if(r.reasons?.length) {
+    const details=add(note,"details","");
+    add(details,"summary","Основания для выбора маршрута");
+    for(const reason of r.reasons) add(details,"p",reason);
+  }
+  byId("latency").textContent=(r.latency_ms/1000).toLocaleString("ru",{maximumFractionDigits:2})+" с";
+
+  byId("threshold").textContent="Порог "+r.threshold.toFixed(3);
+  const sources=byId("articles");
+  sources.replaceChildren();
+  for(const a of r.retrieved_articles) {
+    const card=add(sources,"details","","article");
+    card.id=a.kb_id;
+    const summary=add(card,"summary","");
+    add(summary,"span",a.score.toFixed(3),"score"+(a.accepted?" good":""));
+    summary.append(a.kb_id+" · "+a.title);
+    add(card,"small",a.accepted?"Проходит порог":"Ниже порога");
+    if(a.preconditions) add(card,"p",a.preconditions);
+    const list=add(card,"ol","");
+    for(const step of a.steps) add(list,"li",step);
+    if(a.escalation) add(card,"p",a.escalation);
+  }
+
+  const ok=r.status==="ok";
+  byId("answer").classList.toggle("review",!ok);
+  byId("title").textContent=ok?"Черновик ответа":"Уточняющий вопрос";
+  byId("reason").hidden=ok;
+  byId("reason").textContent=r.refusal_reason || "";
+  byId("response").textContent=ok?r.draft_answer:r.clarification;
+  byId("copy").textContent="Копировать";
+  const links=byId("citations");
+  links.replaceChildren();
+  for(const id of new Set(r.citations)) {
+    const link=add(links,"a",id);
+    link.href="#"+id;
+    link.onclick=()=>{ byId(id).open=true; };
+  }
+  byId("method").textContent=ok
+    ? (r.generator==="mock"?"Ответ из инструкций":r.generator)+" · Проверьте текст и ссылки перед отправкой."
+    : "Инструкция не предложена. Требуется уточнение у клиента.";
+  form.hidden=byId("intro").hidden=true;
+  for(const id of ["highlight","analysis","results","edit"]) byId(id).hidden=false;
+}
+
+byId("copy").onclick=async()=>{
+  try {
+    await navigator.clipboard.writeText(byId("response").textContent);
+    byId("copy").textContent="Скопировано";
+  } catch {
+    const range=document.createRange();
+    range.selectNodeContents(byId("response"));
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    byId("copy").textContent="Нажмите Ctrl+C";
+  }
+};
+
+form.onsubmit=async event=>{
+  event.preventDefault();
+  const help=byId("help"), submit=byId("submit");
+  const controls=document.querySelectorAll("#singlePanel textarea,#singlePanel button,#batchMode");
+  const label=help.textContent;
+  byId("error").textContent="";
+  try {
+    if(!input.value.trim()) throw Error("Введите сообщение клиента.");
+    const context=historyBox.value.split(/\n/).filter(line=>line.trim()).map(line=>{
+      const match=line.trim().match(/^(agent|client):\s*(.+)$/i);
+      if(!match) throw Error("Начните каждую реплику с agent: или client:.");
+      return {speaker:match[1].toLowerCase(),text:match[2]};
+    });
+    if(context.length>20 || context.some(t=>t.text.length>2000)) throw Error("Допустимо до 20 реплик по 2 000 символов.");
+    const body=JSON.stringify({text:input.value,context});
+    controls.forEach(node=>node.disabled=true);
+    submit.textContent="Анализ сообщения…";
+    help.textContent="При первом запросе загрузка локальных весов может занять некоторое время.";
+    const res=await fetch("/predict",{method:"POST",headers:{"Content-Type":"application/json"},body});
+    const data=await res.json();
+    if(!res.ok) throw Error(data.error);
+    render(data);
+  } catch(e) {
+    byId("error").textContent=e.message==="Failed to fetch"?"Нет связи с сервером. Проверьте запуск P5.":e.message;
+  } finally {
+    controls.forEach(node=>node.disabled=false);
+    submit.textContent="Разобрать сообщение";
+    help.textContent=label;
+  }
+};
+
+const serverInfo = fetch("/health").then(r=>r.json());
+async function init() {
+  const [state,examples]=await Promise.all([serverInfo,fetch("/examples").then(r=>r.json())]);
+  byId("state").textContent=[state.articles+" статей",state.search.toUpperCase(),
+      state.mode==="retrieval"?"Только поиск и ответ":"P2 + P3",state.generator==="mock"?"Экстрактивный ответ":state.generator].join("  ·  ");
+  for(const item of examples) {
+    const button=add(byId("examples"),"button",item.name);
+    button.onclick=()=>{fill(item);button.classList.add("picked")};
+  }
+}
+init().catch(()=>{byId("error").textContent="Откройте страницу через локальный сервер P5."});
 </script>
+<script src="/batch.js"></script>
+</body>
 </html>

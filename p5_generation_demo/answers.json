@@ -1,0 +1,15 @@
+[
+  {
+    "id": "T-02",
+    "intent": "other",
+    "sub_intent": "off_topic",
+    "answerable": false
+  },
+  {
+    "id": "T-01",
+    "intent": "mobile_data",
+    "sub_intent": "slow_speed",
+    "answerable": true,
+    "answer": "Check signal strength and try restarting your phone."
+  }
+]

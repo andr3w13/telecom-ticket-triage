@@ -41,11 +41,11 @@ def refusal(reason):
 
 
 class Pipeline:
-    def __init__(self, mode="main", use_models=True, llm_cfg=None, gen_cfg=None):
+    def __init__(self, mode="main", use_models=True, llm_cfg=None, gen_cfg=None, *, bm25=False):
         self.mode = mode
         self.use_models = use_models
         self.search = (
-            KnowledgeSearch.from_main() if use_models and mode == "main" else KnowledgeSearch()
+            KnowledgeSearch.from_main() if use_models and mode == "main" and not bm25 else KnowledgeSearch()
         )
         self.generator = DraftGenerator.from_config(llm_cfg=llm_cfg, gen_cfg=gen_cfg)
         self.limits = load_config("generation")["api"]
